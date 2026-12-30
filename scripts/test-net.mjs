@@ -7,7 +7,7 @@ import WebSocket from 'ws';
 
 let base = process.argv[2], local;
 if (!base) {
-  local = (await import('../api/room.js')).default;
+  local = (await import('./room.mjs')).default;
   await new Promise(r => local.listen(0, '127.0.0.1', r));
   base = `http://127.0.0.1:${local.address().port}`;
 }

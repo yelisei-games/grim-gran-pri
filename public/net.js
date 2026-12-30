@@ -1,5 +1,7 @@
 // Мережева кімната для сайту. Має ті самі методи, що й кімната всередині Claude:
 // presence(зміни), peers(), connected(), onPeers(функція).
+// Порожня адреса означає, що мережу на сайті вимкнено. Локально працює сервер зі scripts/room.mjs.
+window.ROOM_URL = ['localhost', '127.0.0.1'].includes(location.hostname) ? 'ws://' + location.host + '/api/room' : '';
 function webRoom() {
   const RENEW = 270000;   // Vercel закриває з'єднання через 5 хвилин, тож міняємо його раніше
   const IDLE = 600000;    // 10 хвилин без дій: від'єднуємось, щоб не витрачати безкоштовний ліміт
@@ -15,7 +17,7 @@ function webRoom() {
   function open() {
     clearTimeout(retry);
     if (joining || asleep) return;
-    const s = joining = new WebSocket(location.origin.replace(/^http/, 'ws') + '/api/room');
+    const s = joining = new WebSocket(window.ROOM_URL);
     const late = setTimeout(() => s.close(), 10000);
     s.onopen = () => s.send(JSON.stringify({ t: 'hi', key, p: mine }));
     s.onmessage = e => {
