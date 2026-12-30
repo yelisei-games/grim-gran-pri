@@ -265,6 +265,7 @@ const frame=now=>{if(root.hidden)return;requestAnimationFrame(frame);if(lite&&no
 addEventListener('resize',()=>{if(!root.hidden){size();draw(0)}});size();draw(0);requestAnimationFrame(frame)}
 return{icon}})();
 </script>
+<script src="/net.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>if(window.THREE)SP.p(70,'Будуємо трасу');else document.getElementById('ltxt').textContent='Не вдалося завантажити 3D. Перевірте інтернет і відкрийте гру ще раз.'</script>
 <script>
@@ -981,7 +982,7 @@ function loop(now){requestAnimationFrame(loop);if(gone||!($('splash').hidden||$(
 if(hzS.length<45){if(rafP)hzS.push(now-rafP);rafP=now;if(hzS.length==45)hz=1000/[...hzS].sort((a,b)=>a-b)[22]}
 const cap=autoCap||(cfg.cap==60&&hz>70&&hz<100?0:cfg.cap);if(cap){if(now<nextT-3)return;nextT=Math.max(nextT+1000/cap,now)}
 const raw=(now-last)/1000||0,dt=Math.min(.05,raw);last=now;fc++;fpsN++;fpsT+=raw;if(fpsT>=.5){const f=fpsN/fpsT;fpsN=fpsT=0;setT($('fps'),cfg.fps?Math.round(f)+' FPS · '+R.info.render.calls+' викл. · '+(R.info.render.triangles/1000|0)+'k':'');adapt(f)}
-R.info.reset();if(run&&!paused)for(let left=Math.min(.1,raw);left>1e-4;left-=.034)step(Math.min(.034,left));
+R.info.reset();if(run&&!paused)for(let left=Math.min(net?Math.max(cd,0)+.3:.1,raw);left>1e-4;left-=.034)step(Math.min(.034,left));
 const gar=$('garg').style.display=='flex',lobby=!run||gar,W=$('c').clientWidth,H=$('c').clientHeight,port=W<H,cock=view==2&&!lobby,B=document.body.classList;B.toggle('lobby',!run);B.toggle('gar',gar);B.toggle('cock',cock);
 if(R.domElement.width!==Math.floor(W*R.getPixelRatio())||R.domElement.height!==Math.floor(H*R.getPixelRatio()))R.setSize(W,H,false);
 if(au){const n=au.x.currentTime,E=ENG[cfg.eng],h=(45+rpm*150)*E[8];au.o[0].frequency.setTargetAtTime(h,n,.03);au.o[1].frequency.setTargetAtTime(h*E[9],n,.03);au.f.frequency.setTargetAtTime((300+rpm*1500)*E[12],n,.05);au.g.gain.setTargetAtTime(run&&!paused&&cfg.snd?(K.gas?.09:.045)*(E[10]=='sine'?1.8:1):0,n,.05);au.sq.gain.setTargetAtTime(run&&!paused&&cfg.snd&&squeal?.15:0,n,.05);const v=Math.hypot(me.vx,me.vz),curb=run&&v>5&&Math.abs(Math.abs((me.x-P[me.i].x)*D[me.i].z-(me.z-P[me.i].z)*D[me.i].x)-7.7)<.9;au.wg.gain.setTargetAtTime(run&&cfg.snd&&!paused?Math.min(.3,v*v/25000)+(curb&&Math.sin(n*90)>0?.35:0)+(WX[wx].wet?.08:0):0,n,.02);au.wf.frequency.setTargetAtTime(curb?180:300+v*10,n,.05)}
@@ -1081,7 +1082,7 @@ const start=()=>{releaseKeys();if(Object.keys(pv).length){pv={};showBuild();labe
 $('go').onclick=()=>{audio();start();if(net&&room){room.presence({go:{k:Math.random(),t:cfg.t,rc:myRoom},rc:myRoom||null}).catch(()=>{});setTimeout(()=>room.presence({go:null}).catch(()=>{}),2500)}};
 /* ---------- лобі, друзі, приватні кімнати ---------- */
 const ok=i=>/^GP-[A-Z0-9]{4,8}$/.test(i),okRoom=c=>typeof c=='string'&&/^[A-Z0-9]{4,6}$/.test(c);
-let toastT,told=new Set(),inv={},invite=null,netState=window.claude&&window.claude.use?'wait':'off',lastPub='',lastList='',inRoom=new Set();
+let toastT,told=new Set(),inv={},invite=null,useRoom=window.claude&&window.claude.use?()=>window.claude.use('room'):window.webRoom&&location.protocol!='file:'?async()=>webRoom():null,netState=useRoom?'wait':'off',lastPub='',lastList='',inRoom=new Set();
 const netAt=Date.now(),answered=new Set(),seen=new Set();
 function toast(text,btn){const e=$('toast'),b=e.lastChild;e.firstChild.textContent=text;b.hidden=!btn;if(btn){b.textContent=btn[0];b.onclick=()=>{btn[1]();e.hidden=true}}e.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>e.hidden=true,4500)}
 function norm(){if(!Array.isArray(cfg.fr))cfg.fr=[];if(!Array.isArray(cfg.no))cfg.no=[];if(!cfg.fn||typeof cfg.fn!='object')cfg.fn={}}
@@ -1105,7 +1106,7 @@ function closeAll(){if($('garg').style.display=='flex')$('g_x').onclick();show('
 function setRoom(c){if(c==myRoom)return;if(run)$('s_home').onclick();myRoom=c;inv={};net=!!c;inRoom=new Set();setNum();if(!net&&room)room.presence({s:null}).catch(()=>{});pub();onlineUpd()}
 function invitePlayer(id){if(!room){toast('Мережа тут недоступна');return}if(!myRoom)setRoom(newCode());inv={...inv,[id]:Date.now()};const k=Object.keys(inv);if(k.length>10)delete inv[k[0]];pub();toast('Запрошення надіслано');friends()}
 function remoteStart(g){closeAll();if(Number.isInteger(g.t)&&TR[g.t]&&g.t!=cfg.t){cfg.t=g.t;keep();load(cfg.t);applyQ();reset();labels()}start();toast('Гонку почато!')}
-if(netState=='wait')window.claude.use('room').then(r=>{if(!r){netState='off';return}room=r;netState='on';keep();pub();
+if(netState=='wait')useRoom().then(r=>{if(!r){netState='off';return}room=r;netState='on';keep();pub();
 r.onPeers(c=>{for(const p of c.peers){const g=p.presence.go;if(p.sameTab||p.kind!='viewer'||!g||typeof g.k!='number')continue;const key=p.peer+':'+g.k;if(seen.has(key))continue;seen.add(key);if(net&&!run&&!gone&&$('splash').hidden&&(g.rc||'')==myRoom)remoteStart(g)}onlineUpd()},()=>{room=null;netState='off';onlineUpd()});onlineUpd()}).catch(()=>{netState='off'});
 setInterval(()=>{pub();$('st').textContent=!net?'':room&&room.connected()?(myRoom?'Кімната '+myRoom+' · гравців: '+(1+inRoom.size):'Гравців у мережі: '+(1+online().size))+'. Старт натискає будь-хто.':'Мережа тут поки недоступна.';if($('frs').style.display=='flex')friends()},700);
 const MD=['Гонка','Тайм-атака','На виліт','Дрифт'];
@@ -1218,7 +1219,7 @@ $('ml').onclick=e=>{const ph=e.target.closest('[data-ph]'),rm=e.target.closest('
 if(ph){phN=+ph.dataset.ph;$('phf').value='';$('phf').click()}else if(rm){try{localStorage.removeItem('gp-ph'+rm.dataset.rm)}catch(x){}maps();labels()}else if(c){cfg.t=+c.dataset.t;keep();load(cfg.t);applyQ();reset();labels();show('maps')}};
 $('phf').onchange=e=>{const f=e.target.files[0];if(!f)return;const bad=()=>toast('Не вдалося відкрити це фото'),r=new FileReader();r.onerror=bad;r.onload=()=>{const im=new Image();im.onerror=bad;im.onload=()=>{const c=document.createElement('canvas');c.width=480;c.height=270;const g=c.getContext('2d'),k=Math.max(480/im.width,270/im.height);g.drawImage(im,(480-im.width*k)/2,(270-im.height*k)/2,im.width*k,im.height*k);try{localStorage.setItem('gp-ph'+phN,c.toDataURL('image/jpeg',.78))}catch(x){toast('Немає місця для фото');return}maps();labels()};im.src=r.result};r.readAsDataURL(f)};
 function friends(){norm();keep();const on=online(),live=!!(room&&room.connected()),cnt=cfg.fr.filter(i=>on.has(i)).length;
-const status=netState=='wait'&&Date.now()-netAt<12000?'⏳ Підключаюся до мережі…':live?'🟢 Ви в мережі · зараз у грі: '+(on.size+1)+' · друзів у мережі: '+cnt:netState=='off'&&!window.claude?'🔴 Гра з друзями по мережі на цьому сайті поки недоступна. Гонка проти ботів працює.':'🔴 Лобі не підключене. Натисніть «Увійти» вгорі сторінки, увійдіть у Claude й оновіть сторінку. Друг теж має увійти й отримати від власника гри запрошення на email (кнопка «Share»).';
+const status=netState=='wait'&&Date.now()-netAt<12000?'⏳ Підключаюся до мережі…':live?'🟢 Ви в мережі · зараз у грі: '+(on.size+1)+' · друзів у мережі: '+cnt:!window.claude?'🟡 Підключаюся до мережі… Якщо це триває довго, перевірте інтернет.':'🔴 Лобі не підключене. Натисніть «Увійти» вгорі сторінки, увійдіть у Claude й оновіть сторінку. Друг теж має увійти й отримати від власника гри запрошення на email (кнопка «Share»).';
 const rows=[...new Set([...cfg.fr.filter(ok),...on.keys()])].map(id=>{const p=on.get(id),fr=cfg.fr.includes(id),here=!!(p&&myRoom&&p.rc==myRoom);return{id,fr,on:!!p,here,sent:!!inv[id]&&Date.now()-inv[id]<30000,nm:nick(p)||nick({nm:cfg.fn[id]})||(fr?'Друг':'Гравець'),st:!p?'не в мережі':here?(p.st=='race'?'їде у вашій кімнаті':'у вашій кімнаті'):p.st=='race'?'в мережі, на трасі':'в мережі, у меню'}}).sort((a,b)=>b.on-a.on||b.fr-a.fr);
 const sig=JSON.stringify([status,myRoom,rows,cfg.id,cfg.name]);if(sig==lastList)return;lastList=sig;
 $('fcount').textContent=status;$('myid').textContent='Ваш ID: '+cfg.id;if(document.activeElement!=$('nick'))$('nick').value=cfg.name||'';

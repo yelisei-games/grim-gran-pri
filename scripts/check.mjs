@@ -21,6 +21,14 @@ for (const m of html.matchAll(/<script(\s[^>]*)?>([\s\S]*?)<\/script>/g)) {
     errors.push(`скрипт №${count}: ${e.message}\n${String(e.stack).split('\n')[0]}`);
   }
 }
+for (const name of fs.readdirSync(new URL('../public/', import.meta.url)).filter(n => n.endsWith('.js'))) {
+  count++;
+  try {
+    new vm.Script(fs.readFileSync(new URL('../public/' + name, import.meta.url), 'utf8'), { filename: name });
+  } catch (e) {
+    errors.push(`${name}: ${e.message}`);
+  }
+}
 if (!count) errors.push('не знайдено жодного скрипта гри');
 
 if (errors.length) {
