@@ -1,6 +1,6 @@
 // Мережева кімната для сайту. Має ті самі методи, що й кімната всередині Claude:
 // presence(зміни), peers(), connected(), onPeers(функція).
-// Порожня адреса означає, що мережу на сайті вимкнено. Локально працює сервер зі scripts/room.mjs.
+// Порожня адреса означає, що гра з'єднує гравців напряму (p2pRoom в index.html). Локально працює сервер зі scripts/room.mjs.
 window.ROOM_URL = ['localhost', '127.0.0.1'].includes(location.hostname) ? 'ws://' + location.host + '/api/room' : '';
 function webRoom() {
   const RENEW = 270000;   // Vercel закриває з'єднання через 5 хвилин, тож міняємо його раніше

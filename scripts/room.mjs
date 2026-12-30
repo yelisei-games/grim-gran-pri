@@ -37,7 +37,7 @@ function sendAll(v) { send(v, { t: 'all', instance, peers: [...players.values()]
 function clean(d) {
   const out = {};
   if (d && typeof d === 'object' && !Array.isArray(d)) for (const key of Object.keys(d)) if (KEYS.has(key)) out[key] = d[key];
-  if (out.s != null && !(Array.isArray(out.s) && out.s.length === 5 && out.s.every(Number.isFinite))) delete out.s;
+  if (out.s != null && !(Array.isArray(out.s) && (out.s.length === 5 || out.s.length === 8) && out.s.every(Number.isFinite))) delete out.s;
   return out;
 }
 
