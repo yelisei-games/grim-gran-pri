@@ -1,0 +1,8 @@
+.vercel/
+node_modules/
+.env*
+.claude/settings.local.json
+.claude/worktrees/
+*.log
+Thumbs.db
+.DS_Store
