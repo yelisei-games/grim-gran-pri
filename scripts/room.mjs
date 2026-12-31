@@ -6,7 +6,7 @@ import { WebSocketServer } from 'ws';
 
 const MAX_PLAYERS = 80, MAX_MESSAGE = 4096, MAX_PRESENCE = 6000, MAX_PER_SECOND = 40;
 // Поля, які гра справді надсилає. Решту відкидаємо.
-const KEYS = new Set(['id', 'n', 'nm', 'k', 'fr', 'rc', 'st', 'inv', 'go', 's']);
+const KEYS = new Set(['id', 'n', 'nm', 'av', 'k', 'fr', 'rc', 'st', 'inv', 'go', 's']);
 const instance = randomBytes(3).toString('hex');
 const players = new Map(); // публічний номер -> { ws, peer, p }
 
@@ -21,7 +21,7 @@ const room = c => c.p.rc || '';
 
 // Що гравець viewer має право знати про гравця c.
 function view(c, viewer) {
-  const { id, n, nm, k, fr, inv, st, go, s } = c.p, out = { id, n, nm, k, st };
+  const { id, n, nm, av, k, fr, inv, st, go, s } = c.p, out = { id, n, nm, av, k, st };
   const same = room(c) === room(viewer), me = viewer.p.id;
   const invited = !!(inv && typeof me === 'string' && Object.hasOwn(inv, me));
   out.rc = same || invited ? c.p.rc : '*'; // '*' означає «в іншій кімнаті»
