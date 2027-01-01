@@ -139,7 +139,7 @@ if(!me_.length)return;h+=`<div class="cd"><b>${T_[0]} ${md}</b><div class="rec">
 if(!/data-race/.test(h))h+='<div class="cd">Поки порожньо. Проїдьте хоч одне коло.</div>'}
 else if(p=='res')h=resH;
 h+=`<button class="o" data-x="1">${p=='res'?'🏠 Меню':'Назад'}</button>`;gx.innerHTML=h;gx.style.display='flex';gx.scrollTop=0}
-const close=()=>{gx.style.display='none';pg='';hubUI();labels()};
+const close=()=>{gx.style.display='none';if(!run)$('menu').style.display='';pg='';hubUI();labels()};
 gx.onclick=async e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const q=b.dataset;
 if(q.x)close();else if(q.vo){cfg.vo=cfg.vo===0?1:0;keep();page('story');if(cfg.vo)say('max','Радіо працює?')}else if(q.up){if(!G.up)return;G.up=0;G.u[+q.up]++;save();chime();nextEp()}else if(q.play)mission(+q.play);else if(q.gift){if(G.got)return;const s=num(G.streak),v=GIFT[s%7];G.streak=G.last===today()-1||!s?s+1:1;G.last=today();G.got=1;sv.money+=v;save();chime();confetti();page('day')}
 else if(q.dtrk){gx.style.display='none';mode=0;track(G.dt,G.dx);labels();start()}else if(q.skin18){ownPaint();Object.assign(cfg,{c1:0x0a1030,c2:0xffd23f,fin:2,liv:18,skin:1});keep();showBuild();sendLook();toast('⚡ Одягнено!');close()}
@@ -179,6 +179,8 @@ if(!quick){await film(q.a,q.n,q.gpn);if(mi!==me_||!back)return}
 if(q.pre){document.body.classList.add('replay');run=true;paused=true;cin={sh:'grid',t:0,s:0,end(){},next(){}};paused=false;await new Promise(r=>ask(q.pre,r));cin=null;document.body.classList.remove('replay');if(mi!==me_||!back)return}
 const ty=cfg.ty;wx=q.w;setWx();reset();cfg.ty=ty;run=true;paused=false;$('menu').style.display='none';t0Run=performance.now();if(ctl==3)startTilt();toast('🎯 '+goal(q))}
 function restore(){if(!back)return;const b=back;back=null;Object.assign(cfg,b.c);delete cfg.brb;mode=b.mode;count=b.count;wx=b.wx;if(cfg.t!=b.t){cfg.t=b.t;lazy=1}keep();buildMe();showBuild();labels()}
+/* запобіжник: поза гонкою меню завжди має бути на місці */
+let lost=0;setInterval(()=>{lost=!run&&!cin&&!rp&&!choice&&!gone&&$('menu').style.display=='none'&&gx.style.display!='flex'?lost+1:0;if(lost>2){lost=0;if(back){restore();mi=-1}document.body.classList.remove('replay');$('menu').style.display='';labels()}},250);
 let lazy=0,rcar=null;
 /* ---------- гачки гри ---------- */
 let pts=0,sty=0,mul=1,cT=0,cN='',dr_=0,dmg0=0,rk0=0,nears=0,passes=0,bestC=1,arr=0,esc_=0,topD=0,sir=0,hist=[],hi=null,pend=null,fT=0,cops=[],rec=[],recT=0,gho=null;
@@ -238,7 +240,7 @@ h=`<h2>${last?'🏆 Сезон пройдено!':'🏁 '+q.n}</h2><div class="b
 else{const tip=q.m==1?'Гальмуйте до повороту, а не в ньому.':i==3?'Оберіть дощову гуму або заїдьте на піт-стоп, коли почнеться дощ.':i==4?'Пошкодження сповільнюють. Бокси лагодять машину повністю.':i==8?'Якщо віддаєте титул Ліні, не обганяйте її. Якщо ні, фінішуйте першим.':'Тримайтеся за суперником, у повітряному мішку ви швидші, і витрачайте нітро на прямих.';save();h=`<h2>${q.m==0?r+' місце. ':''}Не вийшло</h2><div class="cd">🎯 ${goal(q)}<br>💡 ${tip}<br>💰 +${pr}</div><button class="main" data-again="1">⟲ Спробувати ще</button>${btns}<button data-g2="1">📖 Сезон</button>`;restore()}
 resH=h;page('res')})()}
 gx.addEventListener('click',e=>{if(e.target.closest('[data-g2]'))page('story')});
-function quit(){noAsk();rpl.hidden=true;if(rp)endReplay(1);if(back){restore();mi=-1}hubUI()}
+function quit(){if(cin)cin.end();noAsk();rpl.hidden=true;if(rp)endReplay(1);if(back){restore();mi=-1}hubUI()}
 /* ---------- привиди ---------- */
 const ghost_=n=>{try{const g=JSON.parse(localStorage.getItem('gp-gh'+n));return g&&Array.isArray(g.d)&&g.d.length>10?g:null}catch(e){return null}},own_=n=>!!ghost_(n);
 const frG=()=>{try{const a=JSON.parse(localStorage.getItem('gp-gf'));return Array.isArray(a)?a:[]}catch(e){return[]}},saveFr=g=>{const a=frG().filter(q=>!(q.n==g.n&&q.t==g.t));a.unshift({...g,m:undefined});try{localStorage.setItem('gp-gf',JSON.stringify(a.slice(0,12)))}catch(e){}save()};
