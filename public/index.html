@@ -262,7 +262,7 @@ body.edit #pad,body.edit #ers{display:block!important;visibility:visible!importa
 @media(prefers-reduced-motion:reduce){#splash.live .g2::before,#splash.live .g2::after,#splash .g1::after,#spflash,#splash.live #enter{animation:none!important}}
 #splash.ny #sptag{color:#fff;text-shadow:0 0 8px #ff3b3b,0 0 18px #ffd23f,0 2px 4px #000;font-size:min(4.6vw,2.6vh,19px)}
 </style></head><body>
-<div id="splash"><canvas id="spc"></canvas><div id="spshade"></div><div id="spflash"></div><div id="sphead"><h1><span class="g1" data-t="ПЕРУН">ПЕРУН</span><span class="g2">GP</span></h1><p id="sptag">ГОНКИ, ДЕ ГРИМИТЬ АСФАЛЬТ</p></div><p id="spcar"></p><div id="spfoot"><div id="lights"><i></i><i></i><i></i><i></i><i></i></div><div id="load"><b></b></div><p id="ltxt">Завантаження…</p><button id="enter">▶ ПОЇХАЛИ!</button><p id="spfeat">61 МАШИНА · 14 ТРАС · ГОНКИ З ДРУЗЯМИ</p><button id="inst0" hidden>📲 Встановити гру</button></div></div>
+<div id="splash"><canvas id="spc"></canvas><div id="spshade"></div><div id="spflash"></div><div id="sphead"><h1><span class="g1" data-t="ПЕРУН">ПЕРУН</span><span class="g2">GP</span></h1><p id="sptag">ГОНКИ, ДЕ ГРИМИТЬ АСФАЛЬТ</p></div><p id="spcar"></p><div id="spfoot"><div id="lights"><i></i><i></i><i></i><i></i><i></i></div><div id="load"><b></b></div><p id="ltxt">Завантаження…</p><button id="enter">▶ ПОЇХАЛИ!</button><p id="spfeat">62 МАШИНИ · 14 ТРАС · ГОНКИ З ДРУЗЯМИ</p><button id="inst0" hidden>📲 Встановити гру</button></div></div>
 <div id="toast" hidden role="status"><span></span><button></button></div>
 <canvas id="c"></canvas><div id="fx"></div><div id="flash"></div>
 <div class="p" id="info"></div><canvas id="map" width="330" height="330"></canvas>
@@ -582,30 +582,30 @@ const ROADS={coupe:[1.03,1.03,1.05,1.04],sedan:[1,1,1.02,1.04],hatch:[.97,1.06,1
 const RD={W:.95,y0:.3,hb:.86,hh:.74,hn:.62,ht:.9,rh:1.4,wb:.75,rf:.15,rr:-.7,gb:-1.35,zF:2.5,zR:-2.35,wr:.45,e:3,ws:1,nose:'std',tail:'std',gh:'std',gr:'slats',lamp:'slit',tl:'sq',f:''};
 [['BMW Купе','coupe',{zF:2.6,zR:-2.25,hb:.82,hh:.72,hn:.6,ht:.86,rh:1.28,wb:.55,rf:-.1,rr:-.65,gb:-1.7,ws:.92,nose:'shark',gr:'twin',lamp:'angry',tl:'L',f:'splitter lip e2 sidevents bulge skirts',sk:[0x0d2a6b,0x00bcd4,2,9]}],
 ['BMW Позашляховик','suv',{zF:2.45,zR:-2.3,W:1,y0:.46,hb:1.12,hh:1.02,hn:.9,ht:1.14,rh:1.8,wb:.85,rf:.35,rr:-.5,gb:-1.98,wr:.55,nose:'blunt',tail:'kamm',gr:'twin',lamp:'slit',tl:'thin',f:'cladding roofwing e2 runningboard',sk:[0x111111,0xff6f00,1,10]},0,1],
-['BMW Седан','sedan',{zF:2.6,zR:-2.55,hb:.86,hh:.76,hn:.66,ht:.9,rh:1.42,wb:.8,rf:.2,rr:-.75,gb:-1.45,nose:'shark',gr:'twin',lamp:'quad',tl:'L',f:'e2 skirts chromeline lip',sk:[0xffffff,0x1565c0,4,13]}],
-['Audi Седан','sedan',{zF:2.55,zR:-2.4,W:.96,hb:.88,hh:.78,hn:.7,ht:1,rh:1.36,wb:.95,rf:.25,rr:-.8,gb:-1.75,nose:'blunt',tail:'kamm',gr:'hex',lamp:'slit',tl:'bar',f:'e2 lip crease',sk:[0x9e9e9e,0xd7191c,2,3]}],
+['BMW Седан','sedan',{zF:2.6,zR:-2.55,hb:.86,hh:.76,hn:.66,ht:.9,rh:1.42,wb:.8,rf:.2,rr:-.75,gb:-1.45,nose:'shark',gr:'twin',lamp:'quad',tl:'L',f:'e2 skirts chromeline lip',sk:[0x12357a,0xffffff,2,0]}],
+['Audi Седан','sedan',{zF:2.55,zR:-2.4,W:.96,hb:.88,hh:.78,hn:.7,ht:1,rh:1.36,wb:.95,rf:.25,rr:-.8,gb:-1.75,nose:'blunt',tail:'kamm',gr:'hex',lamp:'slit',tl:'bar',f:'e2 lip crease',sk:[0x8a9097,0x111111,2,0]}],
 ['Audi Спорткар','sport',{zF:2.45,zR:-2.15,W:1.07,y0:.22,hb:.72,hh:.54,hn:.4,ht:.88,rh:1.1,wb:1.1,rf:.35,rr:-.2,gb:-1.45,wr:.48,ws:.9,nose:'wedge',tail:'kamm',gh:'bubble',gr:'hex',lamp:'angry',tl:'thin',f:'blade diffuser e2 splitter',sk:[0xd7191c,0x111111,2,14]},4000],
 ['Audi Універсал','wagon',{zF:2.55,zR:-2.55,W:.98,hb:.86,hh:.76,hn:.66,ht:1,rh:1.44,wb:.85,rf:.25,rr:-1.9,gb:-2.4,nose:'blunt',tail:'blunt',gr:'hex',lamp:'slit',tl:'thin',f:'rails roofwing e4 flares skirts',sk:[0x00897b,0xffffff,2,11]}],
 ['Mercedes Седан','sedan',{zF:2.75,zR:-2.65,W:.97,hb:.9,hh:.82,hn:.72,ht:.82,rh:1.42,wb:.75,rf:.05,rr:-.85,gb:-1.55,e:2.3,nose:'round',tail:'taper',gr:'wide',lamp:'oval',tl:'bar',f:'chromeline e2 bulge',sk:[0x111111,0x9e9e9e,2,11]}],
 ['Mercedes Позашляховик','suv',{zF:2.15,zR:-2.1,W:1,y0:.52,hb:1.26,hh:1.22,hn:1.18,ht:1.3,rh:2.12,wb:.75,rf:.64,rr:-1.85,gb:-1.96,wr:.57,e:3.2,nose:'blunt',tail:'blunt',gr:'tall',lamp:'round',tl:'vert',f:'spare runningboard rack flares es fenderlamps',sk:[0x2e7d32,0x111111,1,8]},3000,1],
-['Mercedes Купе','coupe',{zF:2.9,zR:-2.15,W:1,hb:.82,hh:.74,hn:.56,ht:.82,rh:1.22,wb:.15,rf:-.5,rr:-.9,gb:-1.75,ws:.9,nose:'long',tail:'taper',gr:'tall',lamp:'angry',tl:'thin',f:'bulge sidevents e2 diffuser vents',sk:[0x9e9e9e,0x111111,3,1]},2500],
-['Toyota Купе','coupe',{zF:2.45,zR:-2.15,W:.96,hb:.8,hh:.66,hn:.54,ht:.94,rh:1.22,wb:.4,rf:-.25,rr:-.6,gb:-1.6,ws:.86,nose:'point',tail:'kamm',gr:'mouth',lamp:'vert',tl:'sq2',f:'duck bubble e2 sidevents',sk:[0xffd23f,0x111111,0,9]}],
+['Mercedes Купе','coupe',{zF:2.9,zR:-2.15,W:1,hb:.82,hh:.74,hn:.56,ht:.82,rh:1.22,wb:.15,rf:-.5,rr:-.9,gb:-1.75,ws:.9,nose:'long',tail:'taper',gr:'tall',lamp:'angry',tl:'thin',f:'bulge sidevents e2 diffuser vents',sk:[0x3a3f46,0xd7191c,2,0]},2500],
+['Toyota Купе','coupe',{zF:2.45,zR:-2.15,W:.96,hb:.8,hh:.66,hn:.54,ht:.94,rh:1.22,wb:.4,rf:-.25,rr:-.6,gb:-1.6,ws:.86,nose:'point',tail:'kamm',gr:'mouth',lamp:'vert',tl:'sq2',f:'duck bubble e2 sidevents',sk:[0xf2b600,0x111111,0,0]}],
 ['Toyota Пікап','pickup',{zF:2.55,zR:-2.75,W:.99,y0:.52,hb:1.12,hh:1.04,hn:.98,ht:.8,rh:1.92,wb:1,rf:.55,rr:-.55,gb:-.72,wr:.58,e:3.2,nose:'blunt',tail:'blunt',gr:'hex',lamp:'sq',tl:'vert',bed:1,f:'bull rollbar mudflaps runningboard flares e1',sk:[0x8a5a2b,0x111111,1,8]},0,1],
 ['Toyota Седан','sedan',{zF:2.45,zR:-2.35,W:.9,hb:.9,hh:.8,hn:.66,ht:.96,rh:1.52,wb:.9,rf:.25,rr:-.65,gb:-1.35,e:2.4,nose:'round',tail:'std',gr:'mouth',lamp:'oval',tl:'oval',f:'e1',sk:[0x00bcd4,0xffffff,2,7]}],
 ['Honda Хетчбек','hatch',{zF:2.3,zR:-1.95,W:.95,y0:.28,hb:.9,hh:.74,hn:.58,ht:1.06,rh:1.46,wb:.98,rf:.35,rr:-1.05,gb:-1.78,nose:'wedge',tail:'kamm',gr:'mouth',lamp:'slit',tl:'C',f:'bigwing vents splitter ec flares skirts',sk:[0xffffff,0xd7191c,0,13]}],
 ['Honda Купе','coupe',{zF:2.45,zR:-2.2,W:.92,y0:.25,hb:.74,hh:.62,hn:.5,ht:.84,rh:1.2,wb:.7,rf:.05,rr:-.55,gb:-1.55,nose:'wedge',tail:'std',gr:'none',lamp:'popup',tl:'bar',f:'lip e1 crease',sk:[0x8e24aa,0x00e5ff,4,11]}],
-['Nissan Спорткар','sport',{zF:2.45,zR:-2.3,W:1.04,y0:.27,hb:.86,hh:.76,hn:.62,ht:.98,rh:1.3,wb:.6,rf:-.05,rr:-.7,gb:-1.6,wr:.48,e:3.2,nose:'blunt',tail:'kamm',gr:'hex',lamp:'angry',tl:'r4',f:'wing vents e4 skirts diffuser splitter',sk:[0x1565c0,0xffffff,2,15]},3500],
+['Nissan Спорткар','sport',{zF:2.45,zR:-2.3,W:1.04,y0:.27,hb:.86,hh:.76,hn:.62,ht:.98,rh:1.3,wb:.6,rf:-.05,rr:-.7,gb:-1.6,wr:.48,e:3.2,nose:'blunt',tail:'kamm',gr:'hex',lamp:'angry',tl:'r4',f:'wing vents e4 skirts diffuser splitter',sk:[0x1747a8,0xffffff,2,0]},3500],
 ['Nissan Дрифт','coupe',{zF:2.55,zR:-2.3,W:.94,y0:.22,hb:.8,hh:.68,hn:.56,ht:.86,rh:1.26,wb:.5,rf:-.05,rr:-.75,gb:-1.5,nose:'wedge',tail:'std',gr:'mouth',lamp:'popup',tl:'bar',f:'wide bigwing scoop es splitter canards',sk:[0x111111,0xe91e63,0,12]},2000],
 ['Mazda Родстер','roadster',{zF:2.3,zR:-1.95,W:.9,hb:.8,hh:.68,hn:.52,ht:.82,rh:1.2,wb:.5,rr:-.6,gb:-1.2,e:2.3,ws:.93,nose:'round',tail:'round',gr:'mouth',lamp:'popup',tl:'oval',open:1,f:'humps duck e2',sk:[0xd7191c,0xffffff,0,2]}],
 ['Mazda Купе','coupe',{zF:2.55,zR:-2.15,W:.98,y0:.25,hb:.78,hh:.64,hn:.48,ht:.82,rh:1.18,wb:.35,rf:-.3,rr:-.6,gb:-1.75,e:2,ws:.82,nose:'point',tail:'round',gh:'dome',gr:'mouth',lamp:'slit',tl:'C',f:'lip ec sidevents',sk:[0x0d2a6b,0xff6f00,4,5]}],
 ['Subaru Ралі','sedan',{zF:2.4,zR:-2.25,W:.95,y0:.4,hb:.96,hh:.86,hn:.72,ht:1.02,rh:1.54,wb:.85,rf:.25,rr:-.75,gb:-1.45,wr:.47,gr:'hex',lamp:'oval',tl:'sq',f:'scoop bigwing flares fogs mudflaps e1',sk:[0x1565c0,0xffd23f,2,9]},2500,1],
 ['Mitsubishi Ралі','sedan',{zF:2.55,zR:-2.35,W:.96,y0:.36,hb:.9,hh:.8,hn:.68,ht:1,rh:1.44,wb:.95,rf:.3,rr:-.65,gb:-1.3,e:3.2,nose:'shark',tail:'blunt',gr:'x',lamp:'angry',tl:'tri',f:'vents whale splitter mudflaps vg e1 flares',sk:[0xd7191c,0xffffff,0,13]},2500,1],
-['Ford Маслкар','muscle',{zF:2.8,zR:-2.35,W:1.01,hb:.92,hh:.86,hn:.78,ht:.96,rh:1.34,wb:.25,rf:-.35,rr:-.8,gb:-2.02,wr:.5,nose:'long',tail:'kamm',gr:'mouth',lamp:'round',tl:'tri',f:'louvres scoop sidevents e2 duck',sk:[0xff6f00,0x111111,0,2]}],
+['Ford Маслкар','muscle',{zF:2.8,zR:-2.35,W:1.01,hb:.92,hh:.86,hn:.78,ht:.96,rh:1.34,wb:.25,rf:-.35,rr:-.8,gb:-2.02,wr:.5,nose:'long',tail:'kamm',gr:'mouth',lamp:'round',tl:'tri',f:'louvres scoop sidevents e2 duck',sk:[0xc8102e,0xffffff,0,2]}],
 ['Ford Пікап','pickup',{zF:2.75,zR:-2.85,W:1.04,y0:.6,hb:1.24,hh:1.2,hn:1.14,ht:.9,rh:2.1,wb:1.05,rf:.68,rr:0,gb:-.1,wr:.63,e:3.2,nose:'blunt',tail:'blunt',gr:'band',lamp:'sq',tl:'vert',bed:1,f:'stacks runningboard markers chromeline flares',sk:[0x111111,0xff6f00,0,5]},0,1],
 ['Chevrolet Спорткар','sport',{zF:2.5,zR:-2.2,W:1.09,y0:.21,hb:.7,hh:.54,hn:.38,ht:.98,rh:1.12,wb:1.15,rf:.45,rr:-.05,gb:-.85,wr:.5,ws:.84,nose:'point',tail:'kamm',gh:'bubble',gr:'none',lamp:'slit',tl:'sq2',f:'intake deckvents wing e4 splitter diffuser',sk:[0xffd23f,0x111111,2,14]},4500],
-['Chevrolet Маслкар','muscle',{zF:2.7,zR:-2.6,W:1,hb:.9,hh:.86,hn:.8,ht:.88,rh:1.38,wb:.4,rf:-.1,rr:-.75,gb:-1.15,wr:.49,e:3.2,nose:'blunt',tail:'blunt',gr:'band',lamp:'quad',tl:'r4',f:'bulge es lip chromeline',sk:[0x1565c0,0xffffff,0,2]},1500],
-['Dodge Маслкар','muscle',{zF:2.7,zR:-2.5,W:1.07,hb:.98,hh:.92,hn:.84,ht:1,rh:1.38,wb:.2,rf:-.35,rr:-.95,gb:-1.65,wr:.53,nose:'blunt',tail:'kamm',gr:'band',lamp:'quad',tl:'bar',f:'wide shaker duck e2 splitter',sk:[0x8e24aa,0x111111,2,1]},3000],
-['Porsche Спорткар','coupe',{zF:2.3,zR:-2.3,W:.98,hb:.78,hh:.56,hn:.46,ht:.78,rh:1.26,wb:.75,rf:.15,rr:-.4,gb:-2.05,e:2.2,ws:.88,wr:.5,nose:'round',tail:'round',gh:'dome',gr:'none',lamp:'fender',tl:'bar',f:'fenders whale e2',sk:[0x8bc34a,0x111111,0,3]},5000],
+['Chevrolet Маслкар','muscle',{zF:2.7,zR:-2.6,W:1,hb:.9,hh:.86,hn:.8,ht:.88,rh:1.38,wb:.4,rf:-.1,rr:-.75,gb:-1.15,wr:.49,e:3.2,nose:'blunt',tail:'blunt',gr:'band',lamp:'quad',tl:'r4',f:'bulge es lip chromeline',sk:[0xd8dde2,0x111111,2,2]},1500],
+['Dodge Маслкар','muscle',{zF:2.7,zR:-2.5,W:1.07,hb:.98,hh:.92,hn:.84,ht:1,rh:1.38,wb:.2,rf:-.35,rr:-.95,gb:-1.65,wr:.53,nose:'blunt',tail:'kamm',gr:'band',lamp:'quad',tl:'bar',f:'wide shaker duck e2 splitter',sk:[0x5b1f8a,0x111111,2,1]},3000],
+['Porsche Спорткар','coupe',{zF:2.3,zR:-2.3,W:.98,hb:.78,hh:.56,hn:.46,ht:.78,rh:1.26,wb:.75,rf:.15,rr:-.4,gb:-2.05,e:2.2,ws:.88,wr:.5,nose:'round',tail:'round',gh:'dome',gr:'none',lamp:'fender',tl:'bar',f:'fenders whale e2',sk:[0xc3c8cd,0xd7191c,2,0]},5000],
 ['Volkswagen Хетчбек','hatch',{zF:2.15,zR:-1.9,W:.9,hb:.92,hh:.82,hn:.72,ht:1.04,rh:1.54,wb:.85,rf:.3,rr:-1.4,gb:-1.75,e:3.2,nose:'blunt',tail:'blunt',gr:'slats',lamp:'oval',tl:'sq',f:'roofwing e2 chromeline',sk:[0xd7191c,0x111111,2,3]}],
 ['Volkswagen Ретро','retro',{zF:2.05,zR:-2.05,W:.82,y0:.34,hb:.86,hh:.74,hn:.54,ht:.66,rh:1.54,wb:.62,rf:.2,rr:-.5,gb:-1.55,wr:.45,e:2,nose:'round',tail:'round',gh:'dome',gr:'none',lamp:'fender',tl:'oval',f:'pontoon runningboard e2 chromeline',sk:[0x00bcd4,0xffffff,0,11]}],
 ['Škoda Ліфтбек','wagon',{zF:2.55,zR:-2.5,W:.94,hb:.88,hh:.78,hn:.68,ht:1,rh:1.46,wb:.85,rf:.2,rr:-.85,gb:-2.15,e:2.6,tail:'kamm',gr:'tall',lamp:'sq',tl:'C',f:'e1 chromeline lip',sk:[0x2e7d32,0xffffff,2,1]}],
@@ -620,6 +620,40 @@ const RD={W:.95,y0:.3,hb:.86,hh:.74,hn:.62,ht:.9,rh:1.4,wb:.75,rf:.15,rr:-.7,gb:
 ].forEach(([n,t,o,p,off])=>CARS.push({n,s:ROADS[t],p:p||0,off:off||0,r:Object.assign({},RD,o),sk:o.sk}));
 [['BMW Формула',12,[1.07,1.03,1.06,1.05],5500,[0xffffff,0x1565c0,0,11],'fin canards'],['Mercedes Формула',0,[1.08,1.02,1.05,1.06],5500,[0x111111,0x00bcd4,2,13],'tee pods'],['Honda Формула',13,[1.07,1.05,1.02,1.01],4500,[0xffffff,0xd7191c,0,1],'fin scoop'],['Toyota Ле-Ман',14,[1.08,1.02,1.04,1.05],6500,[0xd7191c,0xffffff,0,9],'lights canards'],['Audi Ле-Ман',3,[1.08,.98,.99,1.02],6500,[0x9e9e9e,0xd7191c,3,3],'lights fin'],['McLaren Формула',12,[1.09,1.03,1.06,1.05],7500,[0xff6f00,0x111111,2,15],'tee canards pods']
 ].forEach(([n,b,st,p,sk,x])=>CARS.push({n,s:st,p,b,sk,x}));
+/* ===== сучасні кузови: суцільна поверхня з вирізаними арками, скло, фари й решітки лягають точно по формі ===== */
+const MODERN={
+'BMW Седан':{d4:1,zF:2.48,zR:-2.48,zf:1.66,zr:-1.32,rw:.365,W:.95,y0:.2,t:[[-2.48,.93],[-2.36,1.07],[-1.9,1.09],[-1.1,1.03],[.8,.98],[1.1,.985],[1.75,.94],[2.2,.86],[2.48,.72]],g:[[-2.02,1.08],[-1.45,1.28],[-.85,1.43],[-.1,1.475],[.25,1.43],[1.12,.985]],
+fr:[['k',[[.05,.44],[.36,.42]],[[.05,.79],[.33,.77]]],['k',[[.0,.23],[.6,.22]],[[.0,.36],[.5,.35]]],['k',[[.68,.26],[.93,.3]],[[.7,.46],[.92,.48]]],['h',[[.44,.645],[.95,.675]],[[.43,.765],[.93,.77]]]],drl:[[[.5,.68],[.88,.695]]],
+bk:[['r',[[.42,.80],[.96,.78]],[[.42,.91],[.95,.94]]],['k',[[0,.22],[.72,.22]],[[0,.4],[.62,.4]]]],f:'e4'},
+'Mercedes Купе':{zF:2.4,zR:-2.35,zf:1.62,zr:-1.22,rw:.365,W:.94,y0:.19,t:[[-2.35,.84],[-2.22,1.0],[-1.8,1.05],[-1,1.01],[.7,.95],[1,.955],[1.7,.92],[2.15,.84],[2.4,.68]],g:[[-2.0,1.03],[-1.5,1.2],[-.85,1.36],[-.15,1.4],[.2,1.35],[1.05,.955]],
+fr:[['k',[[0,.42],[.44,.42]],[[0,.74],[.52,.7]]],['k',[[0,.2],[.55,.2]],[[0,.33],[.5,.33]]],['k',[[.62,.23],[.94,.27]],[[.66,.44],[.92,.46]]],['h',[[.58,.6],[.96,.68]],[[.55,.735],[.94,.78]]]],bars:[0,.44,.44,.72,11],drl:[[[.6,.72],[.9,.76]]],
+bk:[['r',[[.5,.78],[.94,.79]],[[.48,.88],[.94,.9]]],['k',[[0,.2],[.7,.2]],[[0,.36],[.6,.36]]]],f:'e4 lip'},
+'Audi Седан':{d4:1,zF:2.5,zR:-2.5,zf:1.6,zr:-1.33,rw:.38,W:.975,y0:.18,t:[[-2.5,.92],[-2.36,1.07],[-1.9,1.08],[-1.1,1.02],[.8,.955],[1.1,.96],[1.75,.92],[2.25,.83],[2.5,.69]],g:[[-2.3,1.075],[-1.7,1.24],[-.95,1.39],[-.15,1.43],[.25,1.38],[1.15,.96]],
+fr:[['k',[[0,.3],[.5,.3]],[[0,.72],[.56,.64]]],['k',[[.6,.22],[.95,.25]],[[.66,.52],[.93,.52]]],['h',[[.6,.62],[.96,.67]],[[.58,.735],[.95,.76]]]],drl:[[[.64,.64],[.64,.72]],[[.72,.65],[.72,.73]],[[.8,.66],[.8,.74]],[[.88,.67],[.88,.745]]],
+bk:[['r',[[0,.845],[.96,.84]],[[0,.885],[.95,.91]]],['k',[[0,.2],[.75,.2]],[[0,.42],[.65,.4]]]],f:'e2 duck'},
+'Nissan Спорткар':{zF:2.36,zR:-2.34,zf:1.5,zr:-1.28,rw:.375,W:.95,y0:.17,t:[[-2.34,.93],[-2.26,1.08],[-1.8,1.08],[-1,1.03],[.6,.95],[.9,.955],[1.55,.93],[2.1,.84],[2.36,.7]],g:[[-2.05,1.07],[-1.6,1.18],[-.85,1.34],[-.25,1.37],[.1,1.33],[.95,.955]],
+fr:[['k',[[0,.3],[.46,.32]],[[0,.66],[.6,.58]]],['k',[[0,.18],[.8,.18]],[[0,.26],[.75,.26]]],['k',[[.7,.28],[.93,.3]],[[.74,.46],[.92,.48]]],['h',[[.64,.6],[.95,.68]],[[.6,.7],[.93,.84]]]],drl:[[[.68,.64],[.9,.73]]],
+bk:[['o',.58,.83,.085],['o',.82,.82,.07],['k',[[0,.18],[.8,.18]],[[0,.38],[.66,.38]]]],f:'e4 wing vents'},
+'Toyota Купе':{zF:2.19,zR:-2.19,zf:1.3,zr:-1.17,rw:.36,W:.93,y0:.17,t:[[-2.19,.9],[-2.1,1.05],[-1.7,1.04],[-1,.98],[.3,.92],[.6,.925],[1.3,.93],[1.85,.8],[2.19,.6]],g:[[-1.9,1.03],[-1.5,1.13],[-.85,1.27],[-.35,1.295],[-.05,1.25],[.68,.925]],
+fr:[['k',[[0,.25],[.34,.25]],[[0,.45],[.4,.47]]],['k',[[.46,.2],[.95,.25]],[[.5,.46],[.9,.5]]],['h',[[.6,.58],[.94,.64]],[[.62,.67],[.9,.78]]]],drl:[[[.64,.6],[.9,.66]]],
+bk:[['r',[[.5,.78],[.94,.8]],[[.56,.86],[.95,.9]]],['k',[[0,.18],[.75,.18]],[[0,.46],[.35,.46]]]],f:'e2 duck bubble'},
+'Porsche Спорткар':{zF:2.24,zR:-2.27,zf:1.25,zr:-1.2,rw:.365,W:.945,y0:.17,t:[[-2.27,.8],[-2.15,.94],[-1.75,1.02],[-1,1.0],[.55,.93],[.85,.93],[1.25,.86],[1.8,.74],[2.24,.56]],g:[[-2.0,.97],[-1.5,1.13],[-.85,1.27],[-.2,1.305],[.15,1.25],[.92,.925]],fen:.1,
+fr:[['k',[[0,.2],[.5,.2]],[[0,.33],[.5,.33]]],['k',[[.58,.22],[.95,.26]],[[.6,.4],[.9,.42]]]],orb:[.72,.74,.135],
+bk:[['r',[[0,.79],[.95,.77]],[[0,.825],[.94,.83]]],['k',[[0,.18],[.75,.18]],[[0,.34],[.6,.34]]]],f:'e2 whale'},
+'Ford Маслкар':{zF:2.4,zR:-2.39,zf:1.55,zr:-1.17,rw:.37,W:.955,y0:.19,t:[[-2.39,.95],[-2.32,1.08],[-1.8,1.08],[-1,1.01],[.5,.97],[.85,.975],[1.6,.97],[2.2,.89],[2.4,.78]],g:[[-2.0,1.07],[-1.5,1.2],[-.85,1.35],[-.3,1.38],[.0,1.34],[.92,.975]],
+fr:[['k',[[0,.5],[.58,.52]],[[0,.77],[.54,.75]]],['k',[[0,.2],[.7,.2]],[[0,.38],[.62,.38]]],['h',[[.62,.64],[.96,.7]],[[.6,.75],[.95,.8]]]],drl:[[[.68,.67],[.68,.74]],[[.76,.68],[.76,.755]],[[.84,.69],[.84,.765]]],
+bk:[['k',[[0,.72],[.88,.72]],[[0,.95],[.88,.95]]],['r',[[.42,.75],[.49,.75]],[[.42,.92],[.49,.92]]],['r',[[.55,.75],[.62,.75]],[[.55,.92],[.62,.92]]],['r',[[.68,.75],[.75,.75]],[[.68,.92],[.75,.92]]],['k',[[0,.2],[.7,.2]],[[0,.36],[.6,.36]]]],f:'e4 vents lip'},
+'Dodge Маслкар':{d4:1,zF:2.5,zR:-2.6,zf:1.62,zr:-1.43,rw:.38,W:.975,y0:.2,t:[[-2.6,.97],[-2.5,1.1],[-1.95,1.1],[-1.1,1.04],[.75,1.0],[1.1,1.005],[1.8,.98],[2.3,.9],[2.5,.78]],g:[[-2.1,1.09],[-1.55,1.29],[-.9,1.44],[-.2,1.48],[.15,1.43],[1.12,1.005]],
+fr:[['k',[[0,.58],[.95,.6]],[[0,.77],[.93,.78]]],['k',[[0,.22],[.75,.22]],[[0,.44],[.62,.44]]]],drl:[[[.55,.635],[.55,.74]],[[.62,.635],[.9,.645]],[[.62,.74],[.9,.745]],[[.9,.645],[.9,.745]]],lampq:[.72,.69,.045],
+bk:[['r',[[0,.845],[.93,.84]],[[0,.875],[.93,.87]]],['r',[[0,.97],[.93,.96]],[[0,.995],[.93,.985]]],['r',[[.89,.84],[.93,.84]],[[.89,.985],[.93,.985]]],['k',[[0,.875],[.89,.87]],[[0,.97],[.89,.96]]],['k',[[0,.2],[.7,.2]],[[0,.36],[.6,.36]]]],f:'e2 scoop lip'},
+'Chevrolet Маслкар':{zF:2.39,zR:-2.39,zf:1.5,zr:-1.31,rw:.38,W:.95,y0:.18,t:[[-2.39,.97],[-2.32,1.1],[-1.8,1.1],[-1,1.04],[.5,.99],[.85,.995],[1.6,.97],[2.15,.87],[2.39,.74]],g:[[-1.95,1.09],[-1.5,1.2],[-.85,1.32],[-.3,1.345],[.0,1.31],[.92,.995]],
+fr:[['k',[[0,.56],[.94,.6]],[[0,.69],[.92,.73]]],['k',[[0,.22],[.74,.22]],[[0,.49],[.66,.49]]]],drl:[[[.66,.63],[.9,.65]]],lampq:[.74,.66,.04],
+bk:[['r',[[.42,.82],[.64,.82]],[[.42,.93],[.64,.93]]],['r',[[.7,.82],[.92,.82]],[[.7,.93],[.92,.93]]],['k',[[0,.18],[.7,.18]],[[0,.36],[.6,.36]]]],f:'e2 bulge duck'},
+'Перун Гроза':{zF:2.3,zR:-2.25,zf:1.38,zr:-1.24,rw:.365,W:.97,y0:.14,t:[[-2.25,.8],[-2.15,.98],[-1.6,1.0],[-.9,.94],[.8,.8],[1.15,.79],[1.45,.77],[1.95,.62],[2.3,.42]],g:[[-2.05,.985],[-1.5,1.04],[-.5,1.15],[.0,1.165],[.3,1.12],[1.42,.77]],fen:.07,
+fr:[['k',[[.1,.17],[.5,.17]],[[.05,.3],[.42,.34]]],['k',[[.56,.18],[.96,.22]],[[.52,.36],[.93,.42]]],['h',[[.55,.45],[.95,.52]],[[.5,.5],[.92,.63]]]],drl:[[[.6,.475],[.76,.52]],[[.76,.52],[.9,.53]]],
+bk:[['k',[[0,.5],[.95,.5]],[[0,.76],[.94,.78]]],['r',[[.5,.66],[.72,.7]],[[.5,.7],[.72,.745]]],['r',[[.72,.7],[.93,.66]],[[.72,.745],[.93,.7]]],['k',[[0,.14],[.9,.14]],[[0,.36],[.8,.36]]]],f:'ec wing',air:1}};
+CARS.push({n:'Перун Гроза',s:[1.09,1.06,1.06,1.06],p:6500,off:0,sk:[0xffc400,0x111111,2,0],r:Object.assign({},RD)});
+for(const c of CARS){const m=MODERN[c.n];if(!m)continue;const g=m.g,zA=g[g.length-1][0],pk=g.reduce((a,b)=>b[1]>a[1]?b:a);Object.assign(c.r,{m:1,hb:m.t[4][1]-.05,hh:m.t[6][1]-.09,hn:m.t[7][1]-.07,ht:m.t[2][1]-.04,rh:pk[1]-.04,wb:zA-.05,sk_:0,rf:g[g.length-2][0],rr:g[1][0],gb:g[0][0],wr:m.rw/.87},m)}
 const BR=CARS.map(c=>c.n),STN=['Швидкість','Розгін','Керування','Гальма'];
 const bars=s=>s.map((v,i)=>`<span class="st">${STN[i]}<i><b style="width:${Math.round(clamp((v-.75)/.5,.08,1)*100)}%"></b></i></span>`).join('');
 const COL=[0xd7191c,0x1565c0,0xffd23f,0x2e7d32,0xffffff,0x111111,0xff6f00,0x8e24aa];
@@ -630,7 +664,7 @@ const STICK=['Без','Блискавка','Зірка','Вогонь','Коро
 /* zПеред, zЗад, колія, радіуси, ширини */
 const WHEELS=[[1.75,-1.55,1.05,.42,.47,.4,.55],[1.7,-1.45,.98,.45,.49,.26,.34],[1.75,-1.55,1.07,.42,.46,.4,.52],[1.65,-1.5,.98,.42,.45,.4,.46],[1.7,-1.45,1.08,.42,.52,.38,.66],[1.78,-1.6,1.05,.46,.48,.42,.56],[1.75,-1.35,.92,.5,.52,.2,.24],[1.6,-1.5,1,.45,.47,.36,.44],[1.65,-1.45,1.02,.43,.5,.36,.52],[1.55,-1.4,1.08,.55,.6,.42,.52],[1.7,-1.55,1,.44,.46,.36,.44],[1.35,-1.15,.88,.28,.32,.24,.36],[1.75,-1.55,1.04,.42,.46,.4,.54],[1.75,-1.55,1.05,.42,.45,.38,.5],[1.68,-1.6,.95,.43,.45,.36,.44],[1.62,-1.55,.98,.44,.46,.36,.44],[1.38,-1.3,.9,.44,.44,.32,.32],[1.68,-1.6,1,.44,.46,.38,.44]];
 const shapeOf=br=>{const c=CARS[br];return c.r?br:c.b??br};
-for(let i=WHEELS.length;i<CARS.length;i++){const q=CARS[i].r;WHEELS.push(q?[q.zF-.8,q.zR+.8,q.W-.1,.39,q.wr*.87,.32,.36]:WHEELS[CARS[i].b])}
+for(let i=WHEELS.length;i<CARS.length;i++){const q=CARS[i].r;WHEELS.push(q&&q.m?[q.zf,q.zr,q.W-.145,q.rw,q.rw,.26,.27]:q?[q.zF-.8,q.zR+.8,q.W-.1,.39,q.wr*.87,.32,.36]:WHEELS[CARS[i].b])}
 function rbox(w,h,d,r){const g=new T.BoxGeometry(2,2,2,4,4,4),p=g.attributes.position,n=g.attributes.normal,H=[w/2,h/2,d/2];r=Math.min(r,...H)*.95;
 for(let i=0;i<p.count;i++){const v=[p.getX(i),p.getY(i),p.getZ(i)].map((u,k)=>{const a=Math.abs(u),f=H[k]-r;return Math.sign(u)*(a<=.5?a*2*f:f+(a-.5)*2*r)}),c=v.map((x,k)=>clamp(x,r-H[k],H[k]-r)),e=v.map((x,k)=>x-c[k]),l=Math.hypot(...e)||1;p.setXYZ(i,...c.map((x,k)=>x+e[k]/l*r));n.setXYZ(i,e[0]/l,e[1]/l,e[2]/l)}return g}
 function cbox(w,h,d,c,x,y,z,p,e){return mesh(rbox(w,h,d,.025),c,x,y,z,p,e)}
@@ -882,6 +916,52 @@ const rh=q.rh+.04,z=(q.rf+q.rr)/2+.15,W=q.W;const rod=(a,b,r)=>{const d=new T.Ve
 for(const x of[-1,1]){const p=[x*W*.72,rh-.12,z],m=[x*(W*.9),rh+.34,z-.02],e=[x*(W*.96),rh+.66,z-.1];rod(p,m,.055);rod(m,e,.042);rod(m,[x*(W*1.14),rh+.5,z],.032);rod([x*W*.93,rh+.5,z-.06],[x*(W*.76),rh+.72,z-.02],.028)}
 mesh(new T.SphereGeometry(.17,14,10),0xff1f2d,0,q.y0+.36,q.zF+.13,g,{emissive:0x99000a})}
 return{on,season,year,greet,deco,dress,hat,fireworks,lights,bulb,treeGeo,snowGeo,giftGeo,treeLights,sign}})();
+/* гладка крива через опорні точки */
+const mono=(P_)=>{const n=P_.length,d=[],m=[];for(let i=0;i<n-1;i++)d.push((P_[i+1][1]-P_[i][1])/(P_[i+1][0]-P_[i][0]));m.push(d[0]);for(let i=1;i<n-1;i++)m.push(d[i-1]*d[i]<=0?0:2*d[i-1]*d[i]/(d[i-1]+d[i]));m.push(d[n-2]);return x=>{if(x<=P_[0][0])return P_[0][1];if(x>=P_[n-1][0])return P_[n-1][1];let i=0;while(x>P_[i+1][0])i++;const h=P_[i+1][0]-P_[i][0],t=(x-P_[i][0])/h,a=t*t*(3-2*t);return P_[i][1]*(1-a)+P_[i+1][1]*a+h*(m[i]*t*(1-t)*(1-t)-m[i+1]*t*t*(1-t))}};
+function modernBody(q,A){const{b,cp,Rr,c,k,chrome,lamp,hero,dy,g,glass,disc}=A,{W,zF,zR,zf,zr,rw}=q,y0=q.y0+dy,Ra=rw+.05,ss=(a,b_,x)=>{const t=clamp((x-a)/(b_-a),0,1);return t*t*(3-2*t)},
+T0=mono(q.t),H0=mono(q.g),zA=q.g[q.g.length-1][0],zD=q.g[0][0],top=z=>T0(z)+dy,gt=z=>H0(z)+dy,bump=(z,zw)=>Math.max(0,1-((z-zw)/(Ra+.28))**2)**1.5,
+wd=z=>{const f=ss(zf-.1,zF,z),r=ss(zr+.1,zR,z);return W*(.955-.085*f*f-.06*r*r)+W*.045*Math.max(bump(z,zf),bump(z,zr)*1.1)},
+pr=y=>1-.055*((y-dy-.6)/.36)**2*(y-dy<.6?1:.8),side=(z,y)=>wd(z)*pr(y),
+front=(x,y)=>zF-.34*Math.abs(x/W)**2.7-.16*Math.max(0,(y-dy-.52)/.3)**2-.1*Math.max(0,(.34-(y-dy))/.2)**2,rear=(x,y)=>zR+.24*Math.abs(x/W)**3+.1*Math.max(0,(y-dy-.72)/.28)**2+.22*Math.max(0,(.42-(y-dy))/.25)**1.5,
+bend=(x,y,z)=>z+(front(x,y)-zF)*ss(zf+Ra+.02,zF,z)+(rear(x,y)-zR)*ss(zr-Ra-.02,zR,z),
+fen=q.fen||0,tb=(x,z)=>{const w=wd(z),u=Math.abs(x)/w,f=fen*Math.max(bump(z,zf),bump(z,zr)*.5)*Math.exp(-(((u-.76)/.17)**2));return top(z)+f-.035*u*u-.012*Math.exp(-(((u-.42)/.07)**2))*ss(zA,zA+.3,z)},
+geo=(V_,I)=>{const G_=new T.BufferGeometry();G_.setAttribute('position',new T.Float32BufferAttribute(V_,3));G_.setIndex(I);G_.computeVertexNormals();return G_};
+/* кузов */
+const zs=[];const n=hero?84:40;for(let i=0;i<=n;i++)zs.push(zR+(zF-zR)*i/n);for(const w of[zf,zr])for(const e of[-1,1]){zs.push(w+e*Ra*.9995,w+e*(Ra+.004));for(const a of[.3,.6,.9,1.2])zs.push(w+e*Ra*Math.cos(a))}zs.sort((a,b_)=>a-b_);
+const yb=z=>{for(const w of[zf,zr])if(Math.abs(z-w)<Ra)return Math.max(y0,rw+Math.sqrt(Ra*Ra-(z-w)**2));return y0+.06*ss(zF-.3,zF,z)+.1*ss(zR+.45,zR,z)};
+const sect=z=>{const w=wd(z),lo=yb(z),t=tb(w*.86,z),ys=Math.max(lo+.035,t-.085),o=[[side(z,lo)-.05,lo],[side(z,lo+.012)-.006,lo+.004]];const q_=hero?12:6;for(let i=0;i<=q_;i++){const y=lo+.02+(ys-lo-.02)*i/q_;o.push([side(z,y),y])}const xs=side(z,ys),xt=w*.86;for(const a of[.35,.75,1.15])o.push([xt+(xs-xt)*Math.cos(a),ys+(t-ys)*Math.sin(a)]);for(const u of[.86,.76,.66,.56,.46,.38,.25,0])o.push([w*u,tb(w*u,z)]);return o};
+const V_=[],I=[];let m=0;const rows=zs.map(z=>{const s=sect(z);m=s.length;return s});for(const e of[1,-1]){const o=V_.length/3;rows.forEach((s,i)=>s.forEach(([x,y])=>V_.push(e*x,y,bend(x,y,zs[i]))));for(let i=0;i<rows.length-1;i++)for(let j=0;j<m-1;j++){if(j>=m-7&&zs[i]>zD+.3&&zs[i+1]<.7)continue;const a=o+i*m+j,b_=a+1,d=a+m,f=d+1;e>0?I.push(a,b_,d,b_,f,d):I.push(a,d,b_,b_,d,f)}}
+mesh(geo(V_,I),c,0,0,0,b);
+for(const[i,fn,e]of[[rows.length-1,front,1],[0,rear,-1]]){const s=rows[i],K=10,v=[],ix=[];s.forEach(([x,y])=>{for(let k_=-K;k_<=K;k_++){const X=x*k_/K;v.push(X,y,fn(X,y))}});const w=2*K+1;for(let j=0;j<s.length-1;j++)for(let k_=0;k_<w-1;k_++){const a=j*w+k_,d=a+w;e>0?ix.push(a,a+1,d,a+1,d+1,d):ix.push(a,d,a+1,a+1,d,d+1)}mesh(geo(v,ix),c,0,0,0,b)}
+/* латка між двома лініями, покладена на поверхню */
+const along=(L_,u)=>{const f=u*(L_.length-1),i=Math.min(L_.length-2,Math.floor(f)),t=f-i;return[L_[i][0]+(L_[i+1][0]-L_[i][0])*t,L_[i][1]+(L_[i+1][1]-L_[i][1])*t]},
+patch=(map,A_,B_,dir,nu=hero?14:6,nv=hero?6:3)=>{const v=[],ix=[];for(let i=0;i<=nu;i++){const a=along(A_,i/nu),b_=along(B_,i/nu);for(let j=0;j<=nv;j++){const t=j/nv;v.push(...map(a[0]+(b_[0]-a[0])*t,a[1]+(b_[1]-a[1])*t))}}const w=nv+1;for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){const a=i*w+j;ix.push(a,a+w,a+1,a+1,a+w,a+w+1)}let G_=geo(v,ix);const N_=G_.attributes.normal;let s=0;for(let i=0;i<N_.count;i++)s+=N_.getX(i)*dir[0]+N_.getY(i)*dir[1]+N_.getZ(i)*dir[2];if(s<0){for(let i=0;i<ix.length;i+=3)[ix[i],ix[i+1]]=[ix[i+1],ix[i]];G_=geo(v,ix)}return G_};
+const FR=(s,o=.012)=>(x,y)=>[s*x*W,y+dy,front(x*W,y+dy)+o],BK=(s,o=.012)=>(x,y)=>[s*x*W,y+dy,rear(x*W,y+dy)-o],SD=(s,o=.007)=>(z,y)=>{const x=side(z,y+dy);return[s*(x+o),y+dy,bend(x,y+dy,z)]},TP=(s,o=.008)=>(x,z)=>[s*x,tb(x,z)+o,bend(x,tb(x,z),z)];
+const line=(map,a,b_,w,dir,col,ex,vert)=>mesh(patch(map,[a,b_],vert?[[a[0]+w,a[1]],[b_[0]+w,b_[1]]]:[[a[0],a[1]+w],[b_[0],b_[1]+w]],dir),col,0,0,0,b,ex);
+const red=(ge)=>g.tail.push(mesh(ge,0xb00808,0,0,0,b,{emissive:0x440000,roughness:.25}).material);
+const hx=q.L_hex;for(const s of[1,-1]){
+for(const[t,A_,B_]of q.fr){const D_=[s*.2,0,1];if(t=='k')mesh(patch(FR(s),A_,B_,D_),0x08090b,0,0,0,b);else{mesh(patch(FR(s),A_,B_,D_),0x14181f,0,0,0,b,{metalness:.6,roughness:.12});const cx=(A_[0][0]+A_[1][0])/2,cy=(A_[0][1]+B_[1][1])/2;for(const d of[-.1,.1])disc(.042,lamp,s*(cx+d)*W,cy+dy+d*.15,front((cx+d)*W,cy+dy)-.018)}}
+for(const[a,b_]of q.drl||[])line(FR(s,.022),a,b_,.016,[s*.2,0,1],lamp,{emissive:lamp},Math.abs(a[0]-b_[0])<.02);
+if(q.lampq)disc(q.lampq[2],lamp,s*q.lampq[0]*W,q.lampq[1]+dy,front(q.lampq[0]*W,q.lampq[1]+dy)-.02);
+if(q.orb){const[x,y,r]=q.orb,z=front(x*W,y+dy)-.15,m_=mesh(new T.SphereGeometry(r,24,16).scale(.95,1,.62),0xdfe8f2,s*x*W,y+dy,z,b,{metalness:.2,roughness:.05});m_.rotation.x=-.75;m_.rotation.y=s*.25;for(const[i,j]of[[-.05,.05],[.05,.05],[-.05,-.04],[.05,-.04]])disc(.024,lamp,s*x*W+i,y+dy+j+.03,z+.055-j*.75)}
+for(const p of q.bk){const D_=[s*.2,0,-1];if(p[0]=='o'){const[,x,y,r]=p,z=rear(x*W,y+dy);g.tail.push(disc(r,0xb00808,s*x*W,y+dy,z+.02).material);disc(r*.45,0x1a0505,s*x*W,y+dy,z+.012)}else if(p[0]=='r')red(patch(BK(s,.02),p[1],p[2],D_));else mesh(patch(BK(s,p[1][0][1]<.35?.045:.012),p[1],p[2],D_),0x0b0c0e,0,0,0,b)}
+if(!q.air){mesh(patch(BK(s,.016),[[0,.5],[.285,.5]],[[0,.625],[.285,.625]],[0,0,-1],3,2),0x0a0a0c,0,0,0,b);mesh(patch(BK(s,.022),[[0,.51],[.275,.51]],[[0,.615],[.275,.615]],[0,0,-1],3,2),0xe9ecef,0,0,0,b)}
+/* двері, ручка, поріг */
+const dz1=zA-.22,dz0=Math.max(zr+Ra+.1,(zA+zD)/2-.45),bl=z=>top(z)-dy-.13;for(const z of[dz0,dz1])line(SD(s,.004),[z,.34],[z+(z==dz1?.02:-.06),bl(z)],.009,[s,0,0],0x0a0a0c,null,1);if(q.d4){const z=(dz0+dz1)/2-.02;line(SD(s,.004),[z,.34],[z-.03,bl(z)],.009,[s,0,0],0x0a0a0c,null,1);line(SD(s,.016),[z+.1,bl(z)-.06],[z+.28,bl(z)-.06],.022,[s,0,0],k)}line(SD(s,.004),[dz0,.34],[dz1,.34],.008,[s,0,0],0x0a0a0c);line(SD(s,.016),[dz0+.1,bl(dz0)-.07],[dz0+.28,bl(dz0)-.07],.022,[s,0,0],k);
+mesh(patch(SD(s,.018),[[zr+Ra+.03,q.y0],[zf-Ra-.03,q.y0]],[[zr+Ra+.05,q.y0+.075],[zf-Ra-.05,q.y0+.075]],[s,0,0]),0x0c0d10,0,0,0,b);
+if(q.air)mesh(patch(SD(s,.01),[[zr+Ra+.04,.4],[dz0+.12,.5]],[[zr+Ra+.1,.74],[dz0-.02,.7]],[s,0,0]),0x08090b,0,0,0,b);
+/* ніша колеса */
+for(const w of[zf,zr]){const wl=new T.CylinderGeometry(Ra-.002,Ra-.002,.42,hero?22:10,1,true,-Math.PI/2,Math.PI).rotateZ(Math.PI/2).rotateX(0);const P_=wl.attributes.position,ar=[];const v=[],ix=[],N_=hero?18:8;for(let i=0;i<=N_;i++){const a=Math.PI*i/N_;for(const x of[W*.97-.04,W*.97-.5])v.push(s*x,rw+Math.sin(a)*Ra*.995,w+Math.cos(a)*Ra*.995)}for(let i=0;i<N_;i++){const a=i*2;ix.push(a,a+1,a+2,a+1,a+3,a+2,a,a+2,a+1,a+1,a+2,a+3)}mesh(geo(v,ix),0x08080a,0,0,0,b)}}
+if(q.bars)for(let i=-q.bars[4]+1;i<q.bars[4];i+=2){const x=Math.abs(i)/q.bars[4]*q.bars[1];line(FR(i<0?-1:1,.02),[x,q.bars[2]],[x,q.bars[3]-.03*x],.013,[0,0,1],chrome,null,1)}
+{const fl=new T.BoxGeometry(W*1.75,.05,zF-zR-.55);mesh(fl,0x0a0a0c,0,y0+.03,(zF+zR)/2,b)}
+/* скло й дах: один купол, на нього лягають вікна */
+const bw=z=>wd(z)*.885,hs=z=>Math.max(top(z)-.03,gt(z)-.055),base=z=>top(z)-.045,tw=z=>bw(z)+(W*.645-bw(z))*clamp((gt(z)-top(z))/.4,0,1),gs=(z,y)=>bw(z)+(tw(z)-bw(z))*clamp((y-base(z))/Math.max(.02,hs(z)-base(z)),0,1),gT=(x,z)=>{const u=clamp(Math.abs(x)/Math.max(.1,tw(z)),0,1);return gt(z)+.012-.03*u*u-.03*Math.max(0,(u-.85)/.15)**2};
+{const v=[],ix=[],nz=hero?44:18,S_=z=>{const o=[];for(let i=0;i<=5;i++){const y=base(z)+(hs(z)-base(z))*i/5;o.push([gs(z,y),y])}for(const u of[.985,.94,.85,.7,.5,.25,0])o.push([tw(z)*u,Math.max(hs(z),gT(tw(z)*u,z))]);return o};let w=0;for(const e of[1,-1]){const o0=v.length/3;for(let i=0;i<=nz;i++){const z=zD+(zA-zD)*i/nz,s=S_(z);w=s.length;for(const[x,y]of s)v.push(e*x,y,z)}for(let i=0;i<nz;i++)for(let j=0;j<w-1;j++){const a=o0+i*w+j,d=a+w;e>0?ix.push(a,a+1,d,a+1,d+1,d):ix.push(a,d,a+1,a+1,d,d+1)}}mesh(geo(v,ix),c,0,0,0,cp)}
+const peak=q.g.reduce((a,b_)=>b_[1]>a[1]?b_:a)[0],zB=q.g[q.g.length-2][0]+.06,zC=q.g[1][0]+(peak-q.g[1][0])*.42,GS_=(s,o=.008)=>(z,y)=>[s*(gs(z,y)+o),y,z],GT=(s,o=.01)=>(x,z)=>[s*x,gT(x,z)+o,z],win=ge=>glass(ge,0x0b1016,.93,0,0,0);
+{const a=.06,f=z=>Math.max(.05,tw(z)-a);win(patch(GT(1),[[-f(zA-.07),zA-.05],[0,zA-.03],[f(zA-.07),zA-.05]],[[-f(zB),zB],[0,zB+.03],[f(zB),zB]],[0,1,1],hero?18:8,hero?12:5));win(patch(GT(1),[[-f(zD+.12)*.94,zD+.1],[0,zD+.07],[f(zD+.12)*.94,zD+.1]],[[-f(zC)*.95,zC],[0,zC-.03],[f(zC)*.95,zC]],[0,1,-1],hero?18:8,hero?12:5))}
+for(const s of[1,-1]){const up=z=>hs(z)-.035,lo=z=>top(z)+.022,z1=zA-.3,z0=zD+(q.g[1][0]-zD)*.72,mid=(zB+zD)/2-.02,sp=(a,b_)=>{const A_=[],B_=[],n_=10;for(let i=0;i<=n_;i++){const z=a+(b_-a)*i/n_,l=lo(z);A_.push([z,l]);B_.push([z,Math.max(l+.004,up(z))])}win(patch(GS_(s),A_,B_,[s,.3,0],hero?22:9,hero?5:3))};sp(mid+.035,z1);sp(z0,mid-.035);
+const hm=new T.BufferGeometry();mesh(patch((z,y)=>[s*(gs(z,y)+.012),y,z],[[z0,lo(z0)-.02],[mid,lo(mid)-.02],[z1,lo(z1)-.02]],[[z0,lo(z0)-.006],[mid,lo(mid)-.006],[z1,lo(z1)-.006]],[s,.2,0],20,1),chrome,0,0,0,cp)}
+return{sec:Array.from({length:26},(_,i)=>{const z=zR+(zF-zR)*i/25;return[z,wd(z),y0,top(z)]}),top,side,gt}}
 function car(c,o={}){const{num=7,acc=0xffffff,br=0,fw=1,rw=1,ty=0,rim=0,rimc=0,helm=acc,neon=0,fin=0,liv=0,name='',stick=0,hero=true,suit=c,suit2=acc,hd=0,vis=0,hm=0,hs=[0,0,0]}=o,g=new T.Group(),k=0x0d0d0f,dk=0x17181c,gun=0x3a3d44,chrome=0x9aa0a8,lamp=0xfff2b0;g.rotation.order='YXZ';g.tail=[];g.w=[];g.num=num;
 const b=g.body=new T.Group(),F=g.fw=new T.Group(),Rr=g.rw=new T.Group(),cp=g.canopy=new T.Group();g.halo=new T.Group();g.strut=new T.Group();g.add(b,F,Rr,cp,g.halo,g.strut);
 const sh=shapeOf(br),[zf,zr,xw,rf,rr,wf,wr]=WHEELS[br],seg=hero?(LITE?32:48):LITE||MOBILE?12:22;
@@ -1022,8 +1102,8 @@ stop=(x,y,z,w,h)=>tail(x,y,z,w,h),
 ts={std:[[zR,W*.8,y0+.14,ht-.07],[zR+.18,W*.97,y0,ht]],blunt:[[zR,W*.95,y0+.1,ht-.02],[zR+.08,W,y0,ht]],round:[[zR,W*.46,y0+.22,ht-.2,2.2],[zR+.2,W*.82,y0+.08,ht-.08,2.4],[zR+.55,W*.99,y0,ht,2.8]],kamm:[[zR,W*.9,y0+.2,ht+.03],[zR+.2,W,y0,ht+.01]],taper:[[zR,W*.64,y0+.22,ht-.14,2.4],[zR+.45,W*.93,y0,ht-.02]]}[q.tail],
 ns={std:[[zF-.55,W*.95,y0,hh],[zF-.14,W*.84,y0,hn],[zF,W*.62,y0+.08,hn-.08]],blunt:[[zF-.4,W,y0,hh],[zF-.08,W*.97,y0,hn],[zF,W*.9,y0+.06,hn-.04]],round:[[zF-.7,W*.94,y0,hh-.02,2.4],[zF-.3,W*.84,y0,hn,2.3],[zF-.05,W*.62,y0+.07,hn-.09,2.2],[zF+.03,W*.34,y0+.14,hn-.15,2]],wedge:[[zF-.7,W*.95,y0,hh-.04],[zF-.2,W*.8,y0,hn],[zF,W*.56,y0+.03,hn-.1]],shark:[[zF-.55,W*.94,y0,hh],[zF-.12,W*.86,y0+.02,hn+.02],[zF+.02,W*.74,y0+.17,hn]],point:[[zF-.6,W*.87,y0,hh-.03],[zF-.22,W*.62,y0,hn],[zF+.07,W*.3,y0+.06,hn-.12]],long:[[zF-1,W*.97,y0,hb-.04],[zF-.2,W*.93,y0,hh],[zF,W*.84,y0+.06,hn]]}[q.nose],
 [nz,nw]={std:[zF,W*.6],blunt:[zF,W*.88],round:[zF-.02,W*.5],wedge:[zF,W*.54],shark:[zF+.01,W*.72],point:[zF+.02,W*.36],long:[zF,W*.82]}[q.nose];
-slab(W*1.7,.08,L-.6,k,0,y0-.03,mid);
-let sec;if(q.bed)sec=[[zR,W*.94,y0,hb-.34],[cr-.12,W,y0,hb-.34],[cr-.02,W,y0,hb],[wb,W,y0,hb],[wb+.14,W*.99,y0,hb-.03],...ns];
+let sec;if(q.m)sec=modernBody(q,{b,cp,Rr,c,k,chrome,lamp,hero,dy,g,glass,disc}).sec;else{slab(W*1.7,.08,L-.6,k,0,y0-.03,mid);
+if(q.bed)sec=[[zR,W*.94,y0,hb-.34],[cr-.12,W,y0,hb-.34],[cr-.02,W,y0,hb],[wb,W,y0,hb],[wb+.14,W*.99,y0,hb-.03],...ns];
 else sec=[...ts,[gb,W,y0,ht],[cr,W*(1-(1-ws)*.6),y0,hb],[(cr+wb)/2,W*ws,y0,hb],[wb,W*(1-(1-ws)*.35),y0,hb],[wb+.14,W*.98,y0,hb-.03],...ns];
 sec=sec.sort((a,b_)=>a[0]-b_[0]).filter((v,i,a)=>!i||v[0]-a[i-1][0]>.06).map(v=>v.length>4?v:[...v,e]);body(sec);
 if(q.bed){for(const x of[-1,1])slab(.12,.36,cr-zR-.15,c,x*(W-.07),hb-.18,(zR+cr)/2-.06);slab(W*1.9,.36,.1,c,0,hb-.18,zR+.06);slab(W*1.7,.06,.12,k,0,hb+.04,cr-.1)}
@@ -1082,18 +1162,19 @@ else if(t=='tri')for(let i=0;i<3;i++)stop(X-x*i*.11,ty_,tz,.065,.26);
 else if(t=='L'){stop(X,ty_+.06,tz,.44,.065);stop(X+x*.18,ty_-.05,tz,.08,.17)}
 else if(t=='oval')brake(disc(.1,0x770000,X,ty_,tz,.85,1.5));
 else if(t=='small')stop(X,ty_,tz,.12,.14)}
+}
 /* вихлоп */
-const pipe=(x,y,z,r=.065)=>{rod(x,y,z+.3,x,y,z-.06,r,chrome);disc(r*.7,0x0b0b0c,x,y,z-.065)},ey=y0+.05;
+const pipe=(x,y,z,r=.065)=>{if(q.m){z+=.06;r*=.85}rod(x,y,z+.3,x,y,z-.06,r,chrome);disc(r*.7,0x0b0b0c,x,y,z-.065)},ey=q.m?y0+.17:y0+.05,pz=q.m?.17:0;
 if(has.has('e1'))pipe(-W*.45,ey,zR+.02,.085);if(has.has('e2'))for(const x of[-1,1])pipe(x*W*.45,ey,zR+.02);if(has.has('e4'))for(const x of[-1,1])for(const d of[-.09,.09])pipe(x*W*.45+d,ey,zR+.02,.058);if(has.has('ec'))for(const x of[-.09,.09])pipe(x,ey+.08,zR,.075);
 if(has.has('es'))for(const x of[-1,1]){rod(x*(W+.09),y0-.02,wb-.1,x*(W+.09),y0-.02,cr-.2,.07,chrome);for(let i=0;i<3;i++)rod(x*(W+.09),y0-.02,cr-.2+i*.14,x*(W+.2),y0-.02,cr-.3+i*.14,.035,chrome)}
 if(has.has('stacks'))for(const x of[-1,1]){rod(x*(W-.14),hb,cr-.26,x*(W-.14),rh+.14,cr-.26,.085,chrome);disc(.06,0x0b0b0c,x*(W-.14),rh+.15,cr-.26).rotation.x=Math.PI/2}
 /* кабіна */
-for(const x of[-1,1]){mirror(x,W*(1-(1-ws)*.3)+.02,hb+.13,wb-.12);
-if(!q.open){const bub=q.gh=='bubble'?.76:q.gh=='dome'?.92:1;if(q.gh!='dome'){rod(x*W*.8*bub,hb-.02,wb-.04,x*W*.64*bub,rh-.04,cf,.038,c,cp);rod(x*W*.64*bub,rh-.04,cr,x*W*.77*bub,q.bed?hb:ht,gb+.06,q.tail=='blunt'?.085:.055,c,cp)}rod(x*W*.76*bub,hb,(cf+cr)/2-.12,x*W*.66*bub,rh-.05,(cf+cr)/2-.12,.03,k,cp)}
+for(const x of[-1,1]){q.m?mirror(x,W*.9,hb+.17,wb-.16):mirror(x,W*(1-(1-ws)*.3)+.02,hb+.13,wb-.12);
+if(q.m){}else if(!q.open){const bub=q.gh=='bubble'?.76:q.gh=='dome'?.92:1;if(q.gh!='dome'){rod(x*W*.8*bub,hb-.02,wb-.04,x*W*.64*bub,rh-.04,cf,.038,c,cp);rod(x*W*.64*bub,rh-.04,cr,x*W*.77*bub,q.bed?hb:ht,gb+.06,q.tail=='blunt'?.085:.055,c,cp)}rod(x*W*.76*bub,hb,(cf+cr)/2-.12,x*W*.66*bub,rh-.05,(cf+cr)/2-.12,.03,k,cp)}
 else{rod(x*W*.78,hb-.02,wb,x*W*.66,hb+.42,wb-.3,.04,k,cp);mesh(torus(.2,.04,Math.PI),chrome,x*.4,hb+.04,cr,cp)}}
 if(q.open){rod(-W*.66,hb+.42,wb-.3,W*.66,hb+.42,wb-.3,.035,k,cp);screen(W*.72,.34,hb+.2,wb-.62);slab(W*1.3,.05,1.25,k,0,hb+.012,(wb+cr)/2-.2);
 if(has.has('humps'))for(const x of[-.4,.4])body([[gb-.3,.04,ht-.06,ht,2],[cr-.35,.2,ht-.1,hb+.16,2],[cr-.04,.21,ht-.1,hb+.2,2],[cr+.02,.1,ht-.1,hb+.06,2]],c,x,cp)}
-else{const bl=q.bed?hb:ht,rc=has.has('twotone')?acc:c;
+else if(!q.m){const bl=q.bed?hb:ht,rc=has.has('twotone')?acc:c;
 const gl=q.gh=='dome'?[[gb,W*.56,bl-.1,bl+.05],[(gb+cr)/2,W*.66,hb-.1,hb+(rh-hb)*.66,2.4],[cr,W*.68,hb-.07,rh-.05,2.2],[(cr+cf)/2,W*.69,hb-.07,rh,2.2],[cf,W*.67,hb-.07,rh-.07,2.4],[wb,W*.74,hb-.07,hb+.02]]:q.gh=='bubble'?[[gb,W*.42,bl-.1,bl+.04],[cr,W*.55,hb-.08,rh-.03,2.4],[cf,W*.57,hb-.08,rh,2.4],[wb,W*.76,hb-.08,hb+.015]]:[[gb,W*.76,bl-.08,bl+.04],[cr,W*.74,hb-.07,rh-.03,3],[cf,W*.72,hb-.07,rh,3],[wb,W*.81,hb-.07,hb+.015]];
 glass(loft(gl.filter((v,i,a)=>!i||v[0]-a[i-1][0]>.05),28),0x14222f,.56,0,0,0);
 const rm=q.gh=='bubble'?.46:q.gh=='dome'?.6:.62;body([[cr-.05,W*rm,rh-.09,rh+.012],[(cr+cf)/2,W*(rm+.03),rh-.07,rh+.046],[cf+.05,W*(rm-.02),rh-.09,rh+.012]],rc,0,cp);
@@ -1107,7 +1188,7 @@ if(has.has('shaker')){slab(.5,.2,.6,k,0,top_+.07,hz_);slab(.56,.07,.5,acc,0,top_
 if(has.has('bulge'))body([[wb+.2,.14,hb-.14,hy_(wb+.2)+.03,3],[hz_,.24,top_-.1,top_+.09,3],[zF-.45,.08,hh-.14,hy_(zF-.45)+.02,3]]);
 if(has.has('vents'))for(const x of[-1,1])for(let i=0;i<3;i++){const z=hz_-.24+i*.17;slab(.3,.03,.07,k,x*.36,hy_(z)+.012,z)}
 if(has.has('deckvents'))for(let i=0;i<4;i++)slab(W*.9,.03,.08,k,0,ht+.02,gb-.1-i*.14);
-if(has.has('duck'))body([[zR+.02,W*.8,ht-.08,ht+.16,3],[zR+.14,W*.84,ht-.08,ht+.09,3],[zR+.5,W*.8,ht-.1,ht,3]],c,0,Rr);
+if(has.has('duck')&&q.m)body([[zR+.1,W*.74,ht+.0,ht+.1,3],[zR+.2,W*.79,ht-.04,ht+.085,3],[zR+.5,W*.76,ht-.08,ht+.03,3]],c,0,Rr);else if(has.has('duck'))body([[zR+.02,W*.8,ht-.08,ht+.16,3],[zR+.14,W*.84,ht-.08,ht+.09,3],[zR+.5,W*.8,ht-.1,ht,3]],c,0,Rr);
 if(has.has('lip'))slab(W*1.6,.05,.17,c,0,ht+.04,zR+.17,Rr);
 if(has.has('whale')){for(const x of[-1,1])slab(.1,.22,.3,k,x*W*.5,ht+.07,zR+.34,Rr);slab(W*1.7,.07,.62,c,0,ht+.21+rw*.02,zR+.24,Rr);slab(W*1.7,.09,.08,k,0,ht+.25+rw*.02,zR-.06,Rr)}
 const onRoof=!q.open&&cr-zR<.85;
@@ -1140,6 +1221,7 @@ mesh(torus(.17,.028),k,0,.63,.4,cp);rod(0,.25,.76,0,.6,.42,.025,chrome,cp);box(.
 if(CARS[br].x){const X=new Set(CARS[br].x.split(' '));if(X.has('fin'))mesh(rbox(.035,.5,1.3,.015),acc,0,1.14,-1.55,b);if(X.has('tee')){box(1.3,.035,.2,k,0,1.18,-1.75);box(.04,.34,.1,k,0,1,-1.75)}if(X.has('canards'))for(const x of[-1,1])for(let i=0;i<2;i++)box(.3,.025,.18,acc,x*(sh>=13?.95:.42),.42+i*.12,2.5-i*.2,F).rotation.z=x*.3;if(X.has('pods'))for(const x of[-1,1])box(.05,.3,1.1,acc,x*1.04,.52,-.3);if(X.has('scoop'))mesh(rbox(.24,.22,.5,.08),acc,0,1.28,-.62,b);if(X.has('lights'))for(let i=0;i<4;i++)mesh(new T.CylinderGeometry(.08,.08,.06,12).rotateX(Math.PI/2),lamp,-.33+i*.22,.52,2.74,F,{emissive:lamp})}
 g.seat=[hy,hz];g.head=pilot({suit,suit2,helm,hd,vis,hm,hs,num,name},0,hero);g.head.position.set(0,hy,hz);if(NY.on()&&!(window.GX&&GX.mi>=0))NY.dress(g,CARS[br]);g.add(g.head);
 if(DEC[sh]){if(hero||!LITE)carDecals({c,acc,num,name,stick,hero:hero&&!LITE,car:CARS[br].n},sh,b,F,Rr,rw)}else{const dm=new T.MeshBasicMaterial({transparent:true,map:tex(512,512,x=>{x.scale(4,4);x.textAlign='center';x.fillStyle='#fff';x.strokeStyle='#000';x.lineJoin='round';x.lineWidth=7;x.font="62px 'Russo One',sans-serif";x.strokeText(num,64,84);x.fillText(num,64,84);x.lineWidth=4;x.font="18px 'Russo One',sans-serif";const t=name||CARS[br].n;x.strokeText(t,64,111,122);x.fillText(t,64,111,122);if(stick)sticker(x,stick,64,19)})});dm.userData.own=true;
+if(CARS[br].r&&CARS[br].r.m){const q=CARS[br].r,z=(q.rf+q.rr)/2-.1;top=[mono(q.g)(z)+.012+(o.low==1?-.06:o.low==2?.14:0),z]}
 if(roofed&&top[0]>1){cp.add(new T.Mesh(new T.PlaneGeometry(.6,.6).rotateX(-Math.PI/2).rotateY(Math.PI).translate(0,top[0]+.02,top[1]),dm))}
 b.add(new T.Mesh(merge([...(roofed&&top[0]>1?[]:[new T.PlaneGeometry(.6,.6).rotateX(-Math.PI/2).rotateY(Math.PI).translate(0,top[0],top[1])]),...[-1,1].map(x=>new T.PlaneGeometry(sh==11?.38:.55,sh==11?.38:.55).rotateY(x*Math.PI/2).translate(x*(side[0]+.014),side[1],side[2]))]),dm));
 }
