@@ -78,6 +78,7 @@ const TASK=[['race',3,'Проїхати 3 гонки'],['win',1,'Виграти 
 const GIFT=[200,300,400,500,700,900,1500],LG=[[0,'🥉 Бронза'],[100,'🥈 Срібло'],[250,'🥇 Золото'],[450,'💠 Платина'],[700,'⚡ Перун']],league=()=>{let i=0;while(i<LG.length-1&&G.lp>=LG[i+1][0])i++;return i};
 const SLV=250,SREW=[200,300,400,500,1000,500,600,700,800,0],SNAME='Громовержець';
 function roll(){const d=today();if(G.day!==d){G.day=d;G.got=0;let s=d*7919%2147483647;const r=n=>(s=s*16807%2147483647)%n,pool_=TASK.map((_,i)=>i).filter(i=>i!=8||!M.every((_,j)=>BEAT(j)));G.tk=[0,1,2].map(()=>({i:pool_.splice(r(pool_.length),1)[0],v:0,ok:0}));G.dt=r(TR.length);G.dx=r(4);G.dd=0;save()}
+if(G.streak&&G.last<today()-1){G.streak=0;save()}
 if(G.sea!==seaN()){G.sea=seaN();G.xp=0;G.sl=0;save()}}
 function xp(n){roll();G.xp=num(G.xp)+Math.round(n);while(num(G.sl)<10&&G.xp>=(num(G.sl)+1)*SLV){const l=num(G.sl);G.sl=l+1;if(l==9){sv.own.liv18=1;toast('⚡ Сезонний скін «'+SNAME+'» ваш! Він у гаражі й на сторінці сезону.')}else{sv.money+=SREW[l];toast('🏅 Рівень сезону '+(l+1)+': +'+SREW[l]+' 💰')}}}
 function ev(k,n){roll();for(const q of G.tk||[]){const T_=TASK[q.i];if(!T_||T_[0]!=k||q.ok)continue;q.v=k=='top'||k=='combo'?Math.max(q.v,n):q.v+n;if(q.v>=T_[1]){q.ok=1;sv.money+=300;xp(60);toast('✅ Завдання: '+T_[2]+' · +300 💰')}}}
@@ -103,7 +104,7 @@ const stH=n=>`<span class="sts">${[1,2,3].map(i=>i<=n?'⭐':'<u>⭐</u>').join('
 const goal=q=>q.m==0?(q.g==1?'Фінішуйте першим':'Фінішуйте в топ-'+q.g):q.m==1?'Коло швидше за '+fmt((PAR_(q.t))*q.g):q.m==2?'Залишіться останнім на трасі':q.m==3?q.g+' очок дрифту':q.m==4?'Протримайтеся '+q.g+' с':'Переможіть у дуелі';
 const PT=[37.8,45.1,42.2,44.1,40.9,43.5,49.4,38.1,50.2,50.6,67.6,49.2,44.9,49.1],PAR_=t=>PT[t];
 let pg='',resH='';
-function page(p){pg=p;let h='';roll();
+function page(p){if(run)return;pg=p;let h='';roll();
 if(p=='story'){const cur=next_();h=`<h2>📖 Шлях Перуна</h2><p style="margin:0">⭐ ${stars()} / ${M.length*3}</p><button class="main" data-play="${cur}">▶ ${BEAT(cur)?'Ще раз: ':''}${M[cur].n}</button>`;
 CHAP.forEach((c,ci)=>{const first=M.findIndex(m=>m.c==ci),op=open_(first);h+=`<div class="chap ${op?'':'lock'}"><div class="chh" style="background-image:linear-gradient(#0006,#000a),url('${picURL(M[first].t)}')">${c.e} Розділ ${ci+1}. ${c.n}<small>${op?c.d:'🔒 Пройдіть попередній розділ'}</small><small>🚗 ${CARS[c.car].n}${c.own?' (залишиться вам)':''} · нагорода ${c.rw} 💰</small></div>`+(op?M.map((m,i)=>m.c!=ci?'':`<button class="mis ${i==cur?'cur':''}" data-play="${i}" ${open_(i)?'':'disabled'}><span>${open_(i)?'':'🔒 '}${m.n}<small>${TX[m.m]} · ${TR[m.t][0]} · ${goal(m)}</small></span>${stH(num(G.st[i]))}</button>`).join(''):'')+'</div>'})}
 else if(p=='day'){const s=num(G.streak)%7;h=`<h2>🎁 Щоденне</h2><div class="cd"><b>Подарунок за вхід</b><div class="g7">${GIFT.map((v,i)=>`<div class="${i<s||G.got&&s==0&&num(G.streak)?'d':i==s&&!G.got?'n':''}">День ${i+1}<br>${v}</div>`).join('')}</div>${G.got?'<br>Сьогодні вже забрали. Завтра буде наступний.':''}</div>${G.got?'':'<button class="main" data-gift="1">Забрати +'+GIFT[s]+' 💰</button>'}
@@ -122,7 +123,7 @@ gx.onclick=async e=>{const b=e.target.closest('button');if(!b||b.disabled)return
 if(q.x)close();else if(q.play)mission(+q.play);else if(q.gift){if(G.got)return;const s=num(G.streak),v=GIFT[s%7];G.streak=G.last===today()-1||!s?s+1:1;G.last=today();G.got=1;sv.money+=v;save();chime();confetti();page('day')}
 else if(q.dtrk){gx.style.display='none';mode=0;track(G.dt,G.dx);labels();start()}else if(q.skin18){ownPaint();Object.assign(cfg,{c1:0x0a1030,c2:0xffd23f,fin:2,liv:18,skin:1});keep();showBuild();sendLook();toast('⚡ Одягнено!');close()}
 else if(q.lp){cfg.lp=+q.lp;keep();page('sea')}else if(q.race){gx.style.display='none';mode=1;track(+q.race);labels();start()}else if(q.share)share(+q.share);
-else if(q.again){gx.style.display='none';if(mi>=0)mission(mi,1);else start()}else if(q.rep)replay(0);else if(q.clip)replay(1);else if(q.send)sendClip()};
+else if(q.again){gx.style.display='none';if(mi>=0)mission(mi,1);else if(net)$('go').onclick();else start()}else if(q.rep)replay(0);else if(q.clip)replay(1);else if(q.send)sendClip()};
 function track(t_,w){tr=null;autoW=null;if(w!=null)wx=w;if(cfg.t!=t_){cfg.t=t_;load(t_);applyQ();reset()}else setWx()}
 /* ---------- діалоги ---------- */
 let tp=0;
@@ -132,8 +133,8 @@ dlg.onclick=e=>{if(e.target.closest('.sk')){i=lines.length;shown=full.length;cle
 /* ---------- місії ---------- */
 let mi=-1,back=null,bossF=null;
 async function mission(i,quick){if(run)return;if(net){toast('Сюжет проходять без мережі. Вийдіть з кімнати.');return}const q=M[i];if(!q||!open_(i))return;G.seen=1;gx.style.display='none';
-if(!quick)await talk(q.a,CHAP[q.c].e+' '+q.n,picURL(q.t));
-back={br:cfg.br,t:cfg.t,wx,mode,count,ty:cfg.ty};cfg.brb=cfg.br;pv={};mi=i;cfg.br=CHAP[q.c].car;cfg.ty=WX[q.w].wet?Math.min(2,WX[q.w].wet|0):0;mode=q.m;count=q.n_||1;track(q.t,q.w);start();goRace();toast('🎯 '+goal(q))}
+if(!quick)await talk(q.a,CHAP[q.c].e+' '+q.n,picURL(q.t));if(run||net)return;
+back={br:cfg.br,t:cfg.t,wx,mode,count,ty:cfg.ty};cfg.brb={...back};pv={};mi=i;cfg.br=CHAP[q.c].car;cfg.ty=WX[q.w].wet?Math.min(2,WX[q.w].wet|0):0;mode=q.m;count=q.n_||1;track(q.t,q.w);start();goRace();toast('🎯 '+goal(q))}
 function restore(){if(!back)return;const b=back;back=null;cfg.br=b.br;cfg.ty=b.ty;delete cfg.brb;mode=b.mode;count=b.count;wx=b.wx;if(cfg.t!=b.t){cfg.t=b.t;lazy=1}keep();buildMe();showBuild();labels()}
 let lazy=0,rcar=null;
 /* ---------- гачки гри ---------- */
@@ -179,7 +180,7 @@ function prize(p,r,out){if(mode==4)p=arr>=1?80:350;if(mode==5)p=r==1?450:120;con
 function finish(r,out,pr){rcar=cfg.br;const q=KF(),tot=total(),d=dmg[0]+dmg[1]+dmg[2];ev('race',1);ev('km',odo/1000-onKm);onKm=0;if(d<15)ev('clean',1);const won=mode==4?arr<1:mode==5||mode==0?r==1&&tot>1:mode==2?!out:0;if(won)ev('win',1);if(mode==4||mode==5&&r>1)sv.wins=Math.max(0,sv.wins|0);
 if(!hi||pend)hi={s:0,f:hist.slice(-150)};cmb.textContent='';gh.textContent='';
 let lg='';if(!q&&!net&&(mode==0||mode==2||mode==5)&&tot>=(mode==5?1:3)){const a=league(),v=won?25:r<=tot/2?10:-8;G.lp=Math.max(LG[a][0],G.lp+v);const b=league();lg=`<div class="cd">Ліга ${LG[b][1]}: ${v>0?'+':''}${v} очок</div>`;if(b>a){sv.money+=500*b;lg=`<div class="cd"><b>🎉 Нова ліга: ${LG[b][1]}! +${500*b} 💰</b></div>`;confetti()}}
-const btns=`<div class="row"><button data-rep="1">🎬 Повтор моменту</button><button data-clip="1">📹 Зняти кліп</button></div>`,st=`<div class="cd">🔥 Стиль: ${Math.round(sty)} · комбо ×${bestC} · впритул ${nears} · обгонів ${passes}<br>💰 +<b>${pr}</b></div>`;
+const btns=net?'':`<div class="row"><button data-rep="1">🎬 Повтор моменту</button><button data-clip="1">📹 Зняти кліп</button></div>`,st=`<div class="cd">🔥 Стиль: ${Math.round(sty)} · комбо ×${bestC} · впритул ${nears} · обгонів ${passes}<br>💰 +<b>${pr}</b></div>`;
 if(!q){xp(25+(won?40:0)+Math.min(40,sty/60));resH=`<h2>${mode==4?(arr<1?'🚔 Ви втекли!':'🚨 Вас затримали'):mode==2?(out?'Ви вибули':'🏆 Перемога!'):mode==1||mode==3?'🏁 Фініш':r==1?'🏆 Перемога!':'🏁 '+r+' місце з '+tot}</h2><div class="cd">⏱️ ${fmt(t)}${mode==3?' · дрифт '+Math.round(score):''}${best?' · рекорд '+fmt(best):''}</div>${st}${lg}<button class="main" data-again="1">⟲ Ще раз</button>${mode==1&&own_(cfg.t)?`<button class="o" data-share="${cfg.t}">👻 Кинути виклик другу</button>`:''}${btns}`;save();page('res');return}
 const i=mi,ok_=q.m==0?r<=q.g:q.m==1?lapBest<=PT[q.t]*q.g:q.m==2?!out:q.m==3?score>=q.g:q.m==4?arr<1:r==1;
 let s=0;if(ok_){s=1+(d<25?1:0)+(q.m==0?r==1:q.m==1?lapBest<=PT[q.t]*(1+(q.g-1)*.55):q.m==3?score>=q.g*2:q.m==4?arr<.35:bestC>=3?1:0?1:0)}
@@ -219,9 +220,18 @@ async function sendClip(){if(!clip)return;try{if(navigator.canShare&&navigator.c
 /* ---------- рекорди друзів з мережі ---------- */
 let lapBest=1e9;const recs=()=>TR.map((_,n)=>{const b=+localStorage.getItem('gp-best'+n);return b>0?Math.round(b*10)/10:0});
 setInterval(()=>{try{if(!net&&!room)return;for(const[id,p]of online()){if(!cfg.fr.includes(id)||!Array.isArray(p.rec))continue;const r=TR.map((_,n)=>{const v=+p.rec[n];return v>10&&v<900?v:0});G.fr[id]={n:nick(p)||id,r}}}catch(e){}},4000);
+/* ---------- клавіатура, кнопка «Назад», згортання ---------- */
+const backKey=()=>{if(rp){endReplay();return 1}if(!dlg.hidden){dlg.querySelector('.sk').click();return 1}if(gx.style.display=='flex'){gx.querySelector('[data-x]').click();return 1}return 0};
+addEventListener('keydown',e=>{const d=!dlg.hidden,o=rp||d||gx.style.display=='flex';if(!o)return;if(e.code=='Escape'){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)backKey()}else if((d||rp)&&!e.ctrlKey&&!e.altKey&&!e.metaKey){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat&&['Enter','Space','NumpadEnter'].includes(e.code))rp?endReplay():dlg.onclick&&dlg.onclick({target:dlg})}},true);
+let grd=0;const guard=()=>{try{history.pushState({gp:1},'');grd=1}catch(e){}};addEventListener('click',()=>{if(!grd)guard()},true);
+addEventListener('popstate',()=>{if(gone||location.hash.startsWith('#g='))return;grd=0;if(backKey()){guard();return}if(!$('bye').hidden){$('by_no').click();guard();return}const b=[['garg','g_x'],['prof','pf_x'],['maps','m_x'],['frs','f_x'],['set','s_x']].find(q=>getComputedStyle($(q[0])).display!='none');if(b)$(b[1]).click();else if(run)askLeave();else askQuit();guard()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&rp)endReplay()},true);
+document.addEventListener('click',e=>{if(back&&run&&e.target.closest('#s_gar,#trk,#mode,#num,#net,#s_fr')){e.preventDefault();e.stopImmediatePropagation();toast('Спершу закінчіть місію або вийдіть у головне меню')}},true);
+function invited(g){saveFr(g);const k='g:'+g.n,f=G.fr[k]&&Array.isArray(G.fr[k].r)?G.fr[k]:G.fr[k]={n:'👻 '+g.n,r:[]};for(let i=0;i<TR.length;i++)f.r[i]=num(f.r[i]);f.r[g.t]=f.r[g.t]?Math.min(f.r[g.t],g.lt):g.lt;save();resH=`<h2>👻 Вам кинули виклик!</h2><div class="cd"><b>${esc(g.n)}</b> проїхав трасу «${TR[g.t][0]}» за <b>${fmt(g.lt)}</b>. Обженіть його привида й отримайте 300 💰.</div><button class="main" data-race="${g.t}">▶ Прийняти виклик</button>`;page('res')}
+addEventListener('hashchange',()=>{if(!location.hash.startsWith('#g='))return;const g=dec(location.hash.slice(3));history.replaceState(null,'',location.pathname);if(!g)toast('Посилання на привида пошкоджене');else if(run||!$('splash').hidden)saveFr(g);else invited(g)});
 /* ---------- перший вхід ---------- */
-if(cfg.brb!=null){cfg.br=int(cfg.brb,CARS.length);delete cfg.brb;keep();buildMe();showBuild()}
+if(cfg.brb!=null){const b=typeof cfg.brb=='object'?cfg.brb:{br:cfg.brb};delete cfg.brb;cfg.br=int(b.br,CARS.length);cfg.ty=int(b.ty,3);if(TR[b.t]&&b.t!=cfg.t){cfg.t=b.t;lazy=1}if(WX[b.wx])wx=b.wx;mode=int(b.mode,6);if(b.count>=1&&b.count<=21)count=b.count;keep();buildMe();showBuild()}
 roll();hubUI();labels();
-const wait=setInterval(()=>{if(!$('splash').hidden||getComputedStyle($('ori')).display!='none'||run)return;clearInterval(wait);if(inb){const g=inb;saveFr(g);G.fr['g:'+g.n]=G.fr['g:'+g.n]||{n:'👻 '+g.n,r:[]};const r=G.fr['g:'+g.n].r;for(let i=0;i<TR.length;i++)r[i]=num(r[i]);r[g.t]=r[g.t]?Math.min(r[g.t],g.lt):g.lt;save();resH=`<h2>👻 Вам кинули виклик!</h2><div class="cd"><b>${esc(g.n)}</b> проїхав трасу «${TR[g.t][0]}» за <b>${fmt(g.lt)}</b>. Обженіть його привида й отримайте 300 💰.</div><button class="main" data-race="${g.t}">▶ Прийняти виклик</button>`;page('res');return}
+const wait=setInterval(()=>{if(!$('splash').hidden||getComputedStyle($('ori')).display!='none'||run)return;clearInterval(wait);if(inb){invited(inb);return}
 if(!G.seen){G.seen=1;save();resH=`<h2>⚡ Шлях Перуна</h2><div style="width:150px;border-radius:18px;overflow:hidden;border:3px solid #ffd23f">${face('did')}</div><div class="cd">Дідова машина двадцять років стояла під брезентом. Чия вона насправді? 6 розділів, ${M.length} місії, 5 босів і одна велика таємниця.</div><button class="main" data-play="0">▶ Почати історію</button>`;page('res')}},400);
-return{bots,cars,laps,reset:onReset,step:step_,lap:lt=>{lapBest=Math.min(lapBest,lt);lap(lt)},over,prize,finish,cam,post,quit,hub:hubUI,recs,get rp(){return!!rp},replayStep,begin:()=>{lapBest=1e9;onKm=0;if(!back)mi=-1},M,G,page,talk,mission,dec,enc,ghost_,get mi(){return mi},state:()=>({arr,esc_,sty,bestC,hi:hi&&hi.f.length,gho:!!gM,clip:clip&&clip.size})}})();
+return{bots,cars,laps,reset:onReset,step:step_,lap:lt=>{lapBest=Math.min(lapBest,lt);lap(lt)},over,prize,finish,cam,post,quit,hub:hubUI,recs,get rp(){return!!rp},replayStep,begin:()=>{if(net&&mode>3)mode=0;if(rp)endReplay(1);gx.style.display='none';pg='';if(!dlg.hidden){clearInterval(tp);dlg.hidden=true;dlg.onclick=null}lapBest=1e9;onKm=0;if(!back)mi=-1},M,G,page,talk,mission,dec,enc,ghost_,get mi(){return mi},state:()=>({arr,esc_,sty,bestC,hi:hi&&hi.f.length,gho:!!gM,clip:clip&&clip.size})}})();
