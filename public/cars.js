@@ -380,16 +380,16 @@ function removePerunCar(car) {
 
 // id моделі -> назва машини в CARS
 const PERUN_CAR_SLOT = {
-    bmw_m5_f90: "BMW Седан",
-    mercedes_c63: "Mercedes Купе",
-    audi_rs7: "Audi Седан",
-    nissan_gtr: "Nissan Спорткар",
-    toyota_supra: "Toyota Купе",
-    porsche_911: "Porsche Спорткар",
-    dodge_charger: "Dodge Маслкар",
-    ford_mustang: "Ford Маслкар",
-    chevrolet_camaro: "Chevrolet Маслкар"
-    // lamborghini_huracan: такої машини в грі ще немає
+    bmw_m5_f90: "BMW M5 F90",
+    mercedes_c63: "Mercedes-AMG C63",
+    audi_rs7: "Audi RS7",
+    nissan_gtr: "Nissan GT-R R35",
+    toyota_supra: "Toyota GR Supra",
+    porsche_911: "Porsche 911 Turbo",
+    dodge_charger: "Dodge Charger",
+    ford_mustang: "Ford Mustang GT",
+    lamborghini_huracan: "Lamborghini Huracan",
+    chevrolet_camaro: "Chevrolet Camaro SS"
 };
 
 const PERUN_BY_BR = {}, PERUN_TRIED = {};
@@ -431,11 +431,48 @@ async function perunFetch(br) {
     } catch (e) { delete PERUN_TRIED[id]; if (!PERUN_GLTF_LOADER) perunLoaderWait = null; console.warn("[PERUN GP] Модель можна спробувати завантажити повторно:", id, e); toast("Модель " + PERUN_CAR_CATALOG[id].name + " не завантажилась — буде використано вбудовану машину"); }
 }
 
+// Кузов із файла гри (вузол perun_body) стає на місце намальованого: фарба, лівреї, колеса, номер і спойлери лишаються робочими
+function perunSwapBody(g, root, c) {
+    const part = root.getObjectByName("perun_body"), old = g.body.children.find(m => m.isMesh && m.geometry.attributes.pnt);
+    if (!old) return;
+    if (!root.userData.flat) {
+        const pos = [], nor = [], col = [], pnt = [];
+        root.updateMatrixWorld(true);
+        part.traverse(o => {
+            if (!o.isMesh) return;
+            const q = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone();
+            q.applyMatrix4(o.matrixWorld);
+            const a = q.attributes.position, n = q.attributes.normal, k = o.material.color, pt = o.material.name === "paint" ? 1 : 0;
+            for (let i = 0; i < a.count; i++) {
+                pos.push(a.getX(i), a.getY(i), a.getZ(i));
+                nor.push(n.getX(i), n.getY(i), n.getZ(i));
+                col.push(k.r, k.g, k.b);
+                pnt.push(pt);
+            }
+        });
+        root.userData.flat = [pos, nor, col, pnt].map(v => new Float32Array(v));
+    }
+    const [pos, nor, col, pnt] = root.userData.flat, q = new THREE.BufferGeometry(), k = new THREE.Color(c), cc = col.slice();
+    for (let i = 0; i < pnt.length; i++) if (pnt[i]) { cc[i * 3] = k.r; cc[i * 3 + 1] = k.g; cc[i * 3 + 2] = k.b; }
+    q.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    q.setAttribute("normal", new THREE.BufferAttribute(nor, 3));
+    q.setAttribute("color", new THREE.BufferAttribute(cc, 3));
+    q.setAttribute("pnt", new THREE.BufferAttribute(pnt, 1));
+    old.geometry.dispose();
+    old.geometry = q;
+    g.userData.glb = true;
+}
+
 const perunBaseCar = car;
 car = function (c, o = {}) {
     const g = perunBaseCar(c, o), id = PERUN_BY_BR[o.br | 0];
-    if (!id) return g;
-    if (!PERUN_CAR_CACHE[id]) { perunFetch(o.br | 0); return g; }
+    if (!id || LITE || o.hero === false) return g; // суперники й слабкі пристрої: легша намальована машина
+    const root = PERUN_CAR_CACHE[id];
+    if (!root) { perunFetch(o.br | 0); return g; }
+    if (root.getObjectByName("perun_body")) {
+        if (!(o.kit || o.hood || o.exh || o.low)) perunSwapBody(g, root, c);
+        return g;
+    }
     const keep = [g.body, g.fw, g.rw, g.canopy, g.halo, g.strut, g.head, ...g.w.map(w => w.piv)];
     for (const ch of [...g.children]) if (ch !== g.blob && !keep.includes(ch)) g.remove(ch);
     keep.forEach(k => k.clear());
