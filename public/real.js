@@ -1,0 +1,139 @@
+/* ===== справжні 3D-моделі машин: cars/hi (для гравця) і cars/lo (для суперників). Автори й ліцензії: cars/CREDITS.md ===== */
+const REAL_BY = CARS.map((c, i) => c.real ? i : -1).filter(i => i >= 0), REAL_RC = {}, REAL_RD = {};
+let REAL_LD = null;
+const realScript = src => new Promise((ok, bad) => { const e = document.createElement('script'); e.src = src; e.onload = ok; e.onerror = () => bad(new Error(src)); document.head.append(e) });
+const realLoader = () => REAL_LD || (REAL_LD = Promise.all([realScript('lib/GLTFLoader.js'), realScript('lib/meshopt_decoder.js')]).then(async () => { await MeshoptDecoder.ready; const l = new THREE.GLTFLoader(); l.setMeshoptDecoder(MeshoptDecoder); return l }).catch(e => { REAL_LD = null; throw e }));
+
+/* стиснені координати -> звичайні, у системі вузла top */
+function realBake(m, top) {
+    const g = m.geometry, ix = g.index ? g.index.array : null, P = g.attributes.position, N = g.attributes.normal, U = g.attributes.uv, n = P.count;
+    const dn = a => { if (!a || !a.normalized) return 1; const A = a.array || a.data.array; return A instanceof Int16Array ? 1 / 32767 : A instanceof Uint16Array ? 1 / 65535 : A instanceof Int8Array ? 1 / 127 : 1 / 255 };
+    const M4 = new T.Matrix4().copy(top.matrixWorld).invert().multiply(m.matrixWorld), N3 = new T.Matrix3().getNormalMatrix(M4), v = new T.Vector3(), p = new Float32Array(n * 3), q = new Float32Array(n * 3), u = U ? new Float32Array(n * 2) : null, kP = dn(P), kN = dn(N), kU = dn(U);
+    for (let i = 0; i < n; i++) {
+        v.set(P.getX(i), P.getY(i), P.getZ(i)).multiplyScalar(kP).applyMatrix4(M4); p.set([v.x, v.y, v.z], i * 3);
+        v.set(N.getX(i), N.getY(i), N.getZ(i)).multiplyScalar(kN).applyMatrix3(N3).normalize(); q.set([v.x, v.y, v.z], i * 3);
+        if (u) { u[i * 2] = U.getX(i) * kU; u[i * 2 + 1] = U.getY(i) * kU }
+    }
+    return { p, q, u, n, ix };
+}
+const realSRGB = m => { if (m.userData.rs) return; m.userData.rs = 1; if (m.color) m.color.convertLinearToSRGB(); if (m.emissive) m.emissive.convertLinearToSRGB(); for (const k of ['map', 'emissiveMap']) if (m[k]) { m[k].encoding = T.LinearEncoding; m[k].needsUpdate = true } };
+const REAL_PARTS = /^(body|wheel\d|door[LR])$/;
+
+function realPrepHi(root) {
+    root.updateMatrixWorld(true);
+    const out = { parts: {}, tail: [] }, seen = new Map();
+    for (const top of root.children.filter(o => REAL_PARTS.test(o.name)).concat(root.children.flatMap(o => o.children).filter(o => REAL_PARTS.test(o.name)))) {
+        const G = new T.Group(); G.userData.real = 1; G.userData.at = new T.Vector3().setFromMatrixPosition(top.matrixWorld);
+        top.traverse(m => {
+            if (!m.isMesh) return;
+            const src = m.material, paint = src.name === 'paint', b = realBake(m, top), g = new T.BufferGeometry();
+            g.setAttribute('position', new T.BufferAttribute(b.p, 3)); g.setAttribute('normal', new T.BufferAttribute(b.q, 3)); if (b.u) g.setAttribute('uv', new T.BufferAttribute(b.u, 2)); if (b.ix) g.setIndex(new T.BufferAttribute(b.ix, 1));
+            if (paint) g.setAttribute('pnt', new T.BufferAttribute(new Float32Array(b.n).fill(1), 1));
+            let mt = seen.get(src);
+            if (!mt) {
+                realSRGB(src); mt = src; seen.set(src, mt); mt.envMapIntensity = 1.2;
+                if (mt.transparent) { mt.depthWrite = false; mt.roughness = Math.min(mt.roughness, .08); mt.envMapIntensity = 1.6 }
+                if (/tail|brake_?l|stop|rearl|back_?l|red_?gl|redglass|light_?red|lampred/i.test(src.name) && !paint && !/disc|disk|cali/i.test(src.name)) out.tail.push(mt);
+            }
+            const x = new T.Mesh(g, mt); x.userData.paint = paint; x.castShadow = !mt.transparent; x.receiveShadow = false; G.add(x);
+        });
+        out.parts[top.name] = G;
+    }
+    return out;
+}
+function realPrepLo(root) {
+    root.updateMatrixWorld(true);
+    const sets = {}, tops = root.children.filter(o => REAL_PARTS.test(o.name)).concat(root.children.flatMap(o => o.children).filter(o => REAL_PARTS.test(o.name))), ref = new T.Object3D();
+    for (const top of tops) {
+        const w = top.name.startsWith('wheel'), key = w ? top.name : 'body', S_ = sets[key] || (sets[key] = { p: [], q: [], c: [], t: [], at: w ? new T.Vector3().setFromMatrixPosition(top.matrixWorld) : new T.Vector3() });
+        top.traverse(m => {
+            if (!m.isMesh) return; realSRGB(m.material);
+            const b = realBake(m, w ? top : ref), k = m.material.color, pt = m.material.name === 'paint' ? 1 : 0, gl = m.material.name === 'glass' || m.material.transparent;
+            const N_ = b.ix ? b.ix.length : b.n, P3 = new Float32Array(N_ * 3), Q3 = new Float32Array(N_ * 3); for (let i = 0; i < N_; i++) { const j = b.ix ? b.ix[i] : i; for (let a = 0; a < 3; a++) { P3[i * 3 + a] = b.p[j * 3 + a]; Q3[i * 3 + a] = b.q[j * 3 + a] } }
+            S_.p.push(P3); S_.q.push(Q3);
+            for (let i = 0; i < N_; i++) { gl ? S_.c.push(.05, .06, .075) : S_.c.push(k.r, k.g, k.b); S_.t.push(pt) }
+        });
+    }
+    const join = L => { const o = new Float32Array(L.reduce((s, a) => s + a.length, 0)); let k = 0; for (const a of L) { o.set(a, k); k += a.length } return o };
+    for (const k in sets) { const s = sets[k]; sets[k] = { p: join(s.p), q: join(s.q), c: new Float32Array(s.c), t: new Float32Array(s.t), at: s.at } }
+    return { sets };
+}
+function realGet(id, hi) {
+    const k = (hi ? 'hi/' : 'lo/') + id;
+    return REAL_RC[k] || (REAL_RC[k] = realLoader().then(l => new Promise((ok, bad) => l.load('cars/' + k + '.glb', ok, undefined, bad))).then(x => REAL_RD[k] = hi ? realPrepHi(x.scene) : realPrepLo(x.scene)).catch(e => { delete REAL_RC[k]; throw e }));
+}
+
+/* фарба: заводський колір лишає вигляд моделі, інакше колір, покриття й лівреї гравця */
+function realPaint(g, c, o) {
+    const q = CARS[g.userData.br], sk = q.sk, fac = c === sk[0] && !(o.liv | 0) && (o.fin | 0) === sk[2], made = [];
+    (g.userData.pm || []).forEach(m => m.dispose());
+    const F = FIN[o.fin | 0];
+    for (const G of g.userData.rp) G.traverse(m => {
+        if (!m.isMesh || !m.userData.paint) return;
+        const src = m.userData.src || (m.userData.src = m.material); let mt;
+        if (o.liv | 0) {
+            mt = makePaint({ fin: o.fin | 0, liv: o.liv, acc: o.acc }, true);
+            const base = m.userData.geo || (m.userData.geo = m.geometry), g2 = new T.BufferGeometry(), k = new T.Color(c), col = new Float32Array(base.attributes.position.count * 3);
+            for (let i = 0; i < col.length; i += 3) { col[i] = k.r; col[i + 1] = k.g; col[i + 2] = k.b }
+            g2.setIndex(base.index); for (const a of ['position', 'normal', 'pnt']) g2.setAttribute(a, base.attributes[a]); g2.setAttribute('color', new T.BufferAttribute(col, 3)); m.geometry = g2;
+        } else {
+            if (m.userData.geo) m.geometry = m.userData.geo;
+            mt = LITE ? new T.MeshStandardMaterial() : new T.MeshPhysicalMaterial({ clearcoat: fac ? 1 : F[2], clearcoatRoughness: .03 });
+            mt.envMapIntensity = 1.25; mt.side = src.side;
+            if (fac) { mt.color.copy(src.color); mt.map = src.map; mt.metalness = Math.min(.55, src.metalness); mt.roughness = clamp(src.roughness, .22, .45) }
+            else { mt.color.set(c); mt.metalness = F[0]; mt.roughness = F[1] }
+        }
+        m.material = mt; made.push(mt);
+    });
+    g.userData.pm = made;
+}
+const realClear = (...L) => { for (const k of L) for (const ch of [...k.children]) { k.remove(ch); trash0(ch) } };
+const trash0 = trash;
+trash = function (g) { const L = []; g.traverse(o => { if (o.userData.real) L.push(o) }); L.forEach(o => o.parent && o.parent.remove(o)); (g.userData.pm || []).forEach(m => m.dispose()); g.userData.pm = null; trash0(g) };
+const REAL_W = [1, 0, 3, 2];
+
+function realApply(g, c, o, hi, D) {
+    const q = CARS[o.br | 0], M_ = q.real;
+    const paintMesh = g.body.children.find(m => m.isMesh && m.geometry.attributes.pnt), botMat = !hi && paintMesh && paintMesh.material;
+    if (botMat) g.body.remove(paintMesh), paintMesh.geometry.dispose();
+    realClear(g.body, g.fw, g.rw, g.canopy, g.halo, g.strut); g.tail = [];
+    if (!M_.open) realClear(g.head); else { g.head.position.set(.36, 1.02, -.2); g.head.scale.setScalar(.9) }
+    const body = g.canopy; g.userData.rp = []; g.userData.br = o.br | 0;
+    g.w.forEach((w, i) => {
+        const id = 'wheel' + REAL_W[i], at = (hi ? (D.parts[id] && D.parts[id].userData.at) : (D.sets[id] && D.sets[id].at)); if (!at) return;
+        w.piv.position.copy(at);
+        if (hi) { realClear(w.sp); w.sp.add(D.parts[id].clone(true)) }
+        else { const s = D.sets[id], x = realLoMesh(s, s.c, new T.MeshStandardMaterial({ vertexColors: true, roughness: .55, metalness: .3 })); realClear(w.sp); w.sp.add(x) }
+    });
+    if (hi) {
+        const B_ = D.parts.body.clone(true); B_.position.copy(D.parts.body.userData.at); body.add(B_); g.userData.rp.push(B_); g.userData.doors = {};
+        for (const d of ['doorL', 'doorR']) if (D.parts[d]) { const x = D.parts[d].clone(true); x.position.copy(D.parts[d].userData.at); body.add(x); g.userData.rp.push(x); g.userData.doors[d] = x }
+        g.tail = D.tail; realPaint(g, c, o);
+    } else {
+        const s = D.sets.body, cc = s.c.slice(), k = new T.Color(c);
+        if (c !== q.sk[0] || M_.pc) for (let i = 0; i < s.t.length; i++) if (s.t[i]) { cc[i * 3] = k.r; cc[i * 3 + 1] = k.g; cc[i * 3 + 2] = k.b }
+        body.add(realLoMesh(s, cc, botMat || new T.MeshStandardMaterial({ vertexColors: true, metalness: .3, roughness: .3 })));
+    }
+    for (const k of [g.body, g.canopy, ...g.w.map(w => w.piv)]) k.visible = true;
+    g.userData.ready = true;
+    if (g.userData.onReal) g.userData.onReal(g);
+}
+function realLoMesh(s, c, mt) {
+    const q = new T.BufferGeometry(); q.setAttribute('position', new T.BufferAttribute(s.p, 3)); q.setAttribute('normal', new T.BufferAttribute(s.q, 3)); q.setAttribute('color', new T.BufferAttribute(c, 3)); q.setAttribute('pnt', new T.BufferAttribute(s.t, 1));
+    const m = new T.Mesh(q, mt); m.castShadow = !(MOBILE || LITE); return m;
+}
+const realCar0 = car;
+car = function (c, o = {}) {
+    const g = realCar0(c, o), q = CARS[o.br | 0]; if (!q.real) return g;
+    const hi = o.hero !== false && !LITE, k = (hi ? 'hi/' : 'lo/') + q.real.id, D = REAL_RD[k];
+    if (D) { realApply(g, c, o, hi, D); return g }
+    if (hi) for (const x of [g.body, g.canopy, ...g.w.map(w => w.piv)]) x.visible = false;
+    g.userData.wait = 1;
+    realGet(q.real.id, hi).then(D => { g.userData.wait = 0; if (g.parent || g.userData.keep) realApply(g, c, o, hi, D) }).catch(() => { g.userData.wait = 0; for (const x of [g.body, g.canopy, ...g.w.map(w => w.piv)]) x.visible = true; if (hi) toast('Модель ' + q.n + ' не завантажилась. Перевірте інтернет') });
+    return g;
+};
+/* у гонці на справжній машині й суперники їдуть на справжніх */
+/* вкладки «Колеса» й «Деталі»: у справжніх моделей усе заводське */
+const realGar0 = garage;
+garage = function () { realGar0(); if (CARS[cur('br')].real && (gtab == 2 || gtab == 3)) $('gar').insertAdjacentHTML('afterbegin', '<p class="rnote">У цієї машини справжня 3D-модель, тому диски й обвіс у неї заводські. Міняти можна колір, покриття, наліпки й двигун.</p>') };
+if (CARS[cfg.br].real) { showBuild(); labels() }
