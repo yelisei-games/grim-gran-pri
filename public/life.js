@@ -86,3 +86,90 @@ function copCar(i) {
     if (QL >= 2 && !LITE && !MOBILE) realGet(M_.id, true).then(D => { if (!g.parent) return; g.userData.hiCop = 1; realApply(g, c, o, true, D) }).catch(() => { });
     g.add(lights); return { g, lights };
 }
+
+/* ===== реалістичний пілот: модель людини MakeHuman (CC0), комбінезон, обличчя, шолом у руці ===== */
+{
+    let G0 = null, P_ = null;
+    const load = () => P_ || (P_ = realLoader().then(l => new Promise((ok, bad) => l.load('human/pilot.glb', ok, undefined, bad))).then(x => { G0 = []; x.scene.traverse(m => { if (m.isMesh) G0.push(m.geometry) }); if (showCar && showCar.userData.pilot && !pAn) showBuild() }).catch(() => { P_ = null }));
+    const hat = () => {
+        const g = new T.Group(), red = new T.MeshStandardMaterial({ color: 0xc4121c, roughness: .85, side: T.DoubleSide }), fur = new T.MeshStandardMaterial({ color: 0xf6f4ee, roughness: 1 }), L = [], n = 14, m = 24;
+        for (let i = 0; i <= n; i++) { const k = i / n, r = .118 * (1 - k) + .008, x = .16 * Math.pow(k, 2.2), y = .17 * Math.sin(k * 2.1), z = -.05 * k * k; for (let j = 0; j <= m; j++) { const a = j / m * Math.PI * 2, f = 1 + Math.sin(a * 5 + k * 9) * .03 * k; L.push(x + Math.cos(a) * r * f, y, z + Math.sin(a) * r * 1.12 * f) } }
+        const ix = []; for (let i = 0; i < n; i++)for (let j = 0; j < m; j++) { const a = i * (m + 1) + j, b = a + m + 1; ix.push(a, b, a + 1, a + 1, b, b + 1) }
+        const G = new T.BufferGeometry(); G.setAttribute('position', new T.Float32BufferAttribute(L, 3)); G.setIndex(ix); G.computeVertexNormals(); g.add(new T.Mesh(G, red));
+        const t = new T.Mesh(new T.TorusGeometry(.118, .026, 10, 36).rotateX(Math.PI / 2).scale(1, 1, 1.12), fur); g.add(t);
+        const p = new T.Mesh(new T.SphereGeometry(.036, 16, 12), fur); p.position.set(.168, .17 * Math.sin(2.1) - .012, -.05); g.add(p); return g;
+    };
+    const pilot0 = pilot;
+    pilot = function (o, stand, hero) {
+        if (!stand || !hero) return pilot0(o, stand, hero);
+        if (!G0) { load(); return pilot0(o, stand, hero) }
+        const { suit = 0xd7191c, suit2 = 0xffffff, num = 7, name = '' } = o, g = new T.Group();
+        const Z = [0xc48a69, suit, suit2, 0x17181d, 0x1c1d23, 0x18191d, 0xb57a68, 0x5c4031, 0x35231a, 0xd8d3cc, 0x4d7190, 0x07070a, 0xb58670].map(c => new T.Color(c));
+        const mt = new T.MeshStandardMaterial({ vertexColors: true, roughness: .66, metalness: .02, envMapIntensity: .5, side: T.DoubleSide });
+        /* смуги комбінезона малюються в шейдері, тому краї рівні на будь-якій відстані */
+        mt.onBeforeCompile = sh => {
+            sh.uniforms.uAcc = { value: new T.Color(suit2) };
+            sh.vertexShader = 'varying vec2 vF;varying vec3 vP;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvF=uv;vP=position;');
+            sh.fragmentShader = 'uniform vec3 uAcc;varying vec2 vF;varying vec3 vP;\n' + sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+            if(vF.x>.6&&vF.x<1.4&&vP.y<1.56){vec3 dk=vec3(.012,.013,.017);
+            diffuseColor.rgb=mix(diffuseColor.rgb,uAcc,smoothstep(-.012,.012,vF.y));
+            diffuseColor.rgb=mix(diffuseColor.rgb,dk,smoothstep(-.085,-.07,vF.y)*(1.-smoothstep(-.035,-.02,vF.y)));
+            float belt=(1.-smoothstep(.02,.024,abs(vP.y-1.085)))*(1.-smoothstep(.2,.22,abs(vP.x)));
+            float zip=(1.-smoothstep(.004,.006,abs(vP.x)))*step(.05,vP.z)*step(1.1,vP.y);
+            float knee=(1.-smoothstep(.045,.05,abs(vP.y-.545)))*step(.05,vP.z)*(1.-smoothstep(.22,.24,abs(vP.x)));
+            diffuseColor.rgb=mix(diffuseColor.rgb,dk,max(belt,max(zip,knee*.85)));}`);
+        };
+        for (const src of G0) {
+            const G = src.clone(), u = G.attributes.uv, p = G.attributes.position, col = new Float32Array(p.count * 3);
+            for (let i = 0; i < p.count; i++) { const z = Math.round(u.getX(i)), c = Z[z] || Z[0], k = 1 + (Math.sin(p.getX(i) * 911 + p.getY(i) * 557 + p.getZ(i) * 733) * (z == 8 ? .22 : z == 1 || z == 2 ? .025 : .03)); col.set([c.r * k, c.g * k, c.b * k], i * 3) }
+            G.setAttribute('color', new T.BufferAttribute(col, 3)); const m = new T.Mesh(G, mt); m.castShadow = true; g.add(m);
+        }
+        const badge = (w, h, x, y, z, ry, fn) => { const m = new T.Mesh(new T.PlaneGeometry(w, h).rotateY(ry), new T.MeshStandardMaterial({ map: tex(256, 192, fn), transparent: true, roughness: .6, depthWrite: false })); m.material.userData.own = true; m.position.set(x, y, z); g.add(m) };
+        badge(.17, .128, 0, 1.36, .19, 0, x => { x.textAlign = 'center'; x.fillStyle = '#fff'; x.beginPath(); x.moveTo(20, 12); x.lineTo(236, 12); x.lineTo(214, 100); x.lineTo(42, 100); x.fill(); x.fillStyle = '#14213d'; x.font = "54px 'Russo One',sans-serif"; x.fillText('ПЕРУН', 128, 76, 236); x.fillStyle = '#fff'; x.strokeStyle = '#000'; x.lineWidth = 5; x.font = "italic 38px 'Russo One',sans-serif"; for (const [t, px, py] of [['APEX', 66, 150], ['NITRO', 184, 150], ['ZORYA', 128, 186]]) { x.strokeText(t, px, py); x.fillText(t, px, py) } });
+        badge(.24, .18, 0, 1.33, -.105, Math.PI, x => { x.textAlign = 'center'; x.fillStyle = '#fff'; x.strokeStyle = '#000'; x.lineJoin = 'round'; x.lineWidth = 7; x.font = "40px 'Russo One',sans-serif"; const t = name || 'ПЕРУН'; x.strokeText(t, 128, 50, 236); x.fillText(t, 128, 50, 236); x.font = "118px 'Russo One',sans-serif"; x.strokeText(num, 128, 164); x.fillText(num, 128, 164) });
+        const col = new T.Mesh(new T.CylinderGeometry(.064, .075, .045, 28, 1, true), new T.MeshStandardMaterial({ color: suit2, roughness: .7, side: T.DoubleSide })); col.position.set(0, 1.545, 0.033); col.rotation.x = .22; g.add(col);
+        const h = helmet(o, hero); h.position.set(.275, 1.215, .27); h.rotation.set(.12, .5, -.18); h.scale.setScalar(.9); g.add(h);
+        if (NY.on()) { const q = hat(); q.position.set(0, 1.785, .065); q.rotation.set(-.14, 0, -.06); g.add(q) }
+        return g;
+    };
+    load();
+}
+
+/* ===== новорічний зал: ялинка біля машини, гірлянди, кулі, сніг; плюс деталі гаража ===== */
+{
+    let done = false, snow = null, neon = [], sway = [];
+    function decorate() {
+        const R_ = SAL.room, std = (c, r = .5, m = 0, o) => new T.MeshStandardMaterial(Object.assign({ color: c, roughness: r, metalness: m, fog: false }, o)), put = (g, m, x, y, z, p = R_) => { const q = new T.Mesh(g, m); q.position.set(x, y, z); p.add(q); return q };
+        /* деталі: стопки шин, візок з інструментами, кубки */
+        const tire = std(0x0d0d0f, .85), rimM = std(0xb9c0ca, .25, .9);
+        for (const [x, z, n] of [[-9.4, -9.5, 4], [-8.4, -10.2, 3]]) for (let i = 0; i < n; i++) { put(new T.TorusGeometry(.42, .17, 12, 28).rotateX(Math.PI / 2), tire, x, .17 + i * .33, z); put(new T.TorusGeometry(.25, .03, 8, 24).rotateX(Math.PI / 2), rimM, x, .27 + i * .33, z) }
+        const red = std(0xb5121b, .32, .45), ch = std(0xd5dae1, .2, .95), bk = std(0x111214, .6, .2);
+        put(rbox(2, 1.15, .75, .05), red, 8.6, .74, -10.4); put(rbox(2.08, .08, .8, .03), bk, 8.6, 1.36, -10.4); for (let i = 0; i < 4; i++) put(new T.BoxGeometry(1.8, .035, .03), ch, 8.6, .4 + i * .25, -10.01); for (const s of [-.85, .85]) put(new T.CylinderGeometry(.11, .11, .1, 14).rotateZ(Math.PI / 2), bk, 8.6 + s, .11, -10.4);
+        const gold = std(0xf2c14e, .22, .95), cup = [[0, 0], [.17, 0], [.17, .04], [.05, .08], [.035, .24], [.07, .28], [.16, .4], [.19, .56], [.17, .56], [.14, .42], [0, .34]].map(([x, y]) => new T.Vector2(x, y));
+        for (const [x, k] of [[8.15, 1], [8.65, 1.35], [9.15, .85]]) { const q = put(new T.LatheGeometry(cup, 22), gold, x, 1.4, -10.4); q.scale.setScalar(k) }
+        if (!NY.on()) return;
+        /* ялинка з подарунками праворуч за машиною */
+        const tm = std(0xffffff, .85, 0, { vertexColors: true, color: 0xaaaaaa }), tp = [], tc = [];
+        const add = (g, x, z, sc) => { const q = put(g, tm, x, 0, z); q.scale.setScalar(sc) };
+        add(NY.treeGeo(), -6.4, -7.2, .62); NY.treeLights(tp, tc, -6.4, -7.2, .62, LITE ? 60 : 150);
+        add(NY.giftGeo(0xd7191c, 0xffd23f), -5.1, -6.2, .55); add(NY.giftGeo(0x1565c0, 0xf4f8ff), -7.6, -6, .45); add(NY.giftGeo(0x1b8a4b, 0xffd23f), -6.2, -5.6, .36);
+        /* гірлянди дугами під стелею */
+        const C = [0xff3b30, 0xffc61a, 0x2ee66b, 0x39a7ff, 0xff5fd0].map(c => new T.Color(c));
+        let k = 0; for (let x0 = -15; x0 < 15; x0 += 5) { const P_ = []; for (let i = 0; i <= 20; i++) { const u = i / 20; P_.push(new T.Vector3(x0 + u * 5, 4.55 - Math.sin(u * Math.PI) * .6, -12.4)) } put(new T.TubeGeometry(new T.CatmullRomCurve3(P_), 30, .018, 5), std(0x0c3a1c, .8), 0, 0, 0); for (let i = 1; i < 20; i += 2) { const c = C[k++ % 5], p = P_[i]; tp.push(p.x, p.y - .06, p.z + .02); tc.push(c.r, c.g, c.b) } }
+        R_.add(NY.lights(tp, tc, .3));
+        /* кулі на нитках */
+        const balls = [0xd1121f, 0x1d5bff, 0xf2c14e, 0x1b8a4b, 0xdfe5ee].map(c => std(c, .1, .75, { envMapIntensity: 1.5 }));
+        [[-8.2, 3.9], [-4.6, 4.3], [-2.9, 4.75], [3.2, 4.7], [5.1, 4.15], [7.6, 3.85]].forEach(([x, y], i) => { const q = new T.Group(); q.position.set(x, 6.2, -9); R_.add(q); put(new T.CylinderGeometry(.008, .008, 6.2 - y, 4), ch, 0, -(6.2 - y) / 2, 0, q); put(new T.SphereGeometry(.22, 22, 16), balls[i % 5], 0, y - 6.2 - .2, 0, q); put(new T.CylinderGeometry(.06, .06, .07, 12), gold, 0, y - 6.2 + .02, 0, q); sway.push(q) });
+        const m = new T.Mesh(new T.PlaneGeometry(6.6, .82), new T.MeshBasicMaterial({ map: tex(1024, 128, g => { g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = "64px 'Russo One',Arial,sans-serif"; g.shadowColor = '#ff2a2a'; g.shadowBlur = 24; g.fillStyle = '#fff3e8'; for (let i = 0; i < 2; i++) g.fillText('❄ З Новим ' + NY.year() + ' роком! ❄', 512, 66, 990) }), transparent: true, depthWrite: false, fog: false })); m.position.set(0, 2.85, -12.35); R_.add(m);
+        const n = LITE ? 90 : 260, a = new Float32Array(n * 3); for (let i = 0; i < n; i++) a.set([Math.random() * 22 - 11, Math.random() * 6, Math.random() * 12 - 11], i * 3);
+        const G = new T.BufferGeometry(); G.setAttribute('position', new T.BufferAttribute(a, 3)); snow = new T.Points(G, new T.PointsMaterial({ color: 0xffffff, size: .06, map: dot, transparent: true, opacity: .85, depthWrite: false, fog: false })); snow.frustumCulled = false; R_.add(snow);
+    }
+    const rs = renderShow;
+    renderShow = function (dt, W, H, gar) {
+        if (!done && SAL.room) { done = true; decorate() }
+        if (snow) { const a = snow.geometry.attributes.position.array, t_ = performance.now() / 900; for (let i = 0; i < a.length; i += 3) { a[i + 1] -= dt * .45; a[i] += Math.sin(t_ + i) * dt * .06; if (a[i + 1] < 0) a[i + 1] += 6 } snow.geometry.attributes.position.needsUpdate = true; sway.forEach((q, i) => q.rotation.z = Math.sin(t_ + i * 2) * .025) }
+        return rs.apply(this, arguments);
+    };
+    /* гірлянда вгорі меню */
+    if (NY.on()) { const s = document.createElement('style'), c = (x, k) => `radial-gradient(ellipse 4px 6px at ${x}px 8px,${k} 96%,#0000)`; s.textContent = `#menu::before{content:'';position:fixed;left:0;right:0;top:0;height:16px;pointer-events:none;z-index:5;background:linear-gradient(#0c3a1c,#0c3a1c) 0 2px/100% 2px repeat-x,${[c(10, '#ff3b30'), c(34, '#ffc61a'), c(58, '#2ee66b'), c(82, '#39a7ff'), c(106, '#ff5fd0')].map(x => x + ' 0 0/120px 16px repeat-x').join(',')};animation:nyb 1.4s steps(2) infinite}@keyframes nyb{50%{filter:brightness(1.6)}}`; document.head.append(s) }
+}
