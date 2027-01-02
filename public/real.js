@@ -67,6 +67,55 @@ function realSmooth(L, iters = 6, deg = 42) {
     }
     v = 0; for (const a of L) { a.q.set(cur.subarray(v * 3, v * 3 + a.q.length)); v += a.p.length / 3 }
 }
+/* ===== гума: матова, з канавками протектора, кільцями й літерами на боковині ===== */
+let RUBT = null;
+function rubberTex() {
+    if (RUBT) return RUBT;
+    const c = document.createElement('canvas'); c.width = 1024; c.height = 64; const x = c.getContext('2d');
+    x.fillStyle = '#000'; x.fillRect(0, 0, 1024, 64); x.fillStyle = '#fff'; x.textBaseline = 'middle'; x.textAlign = 'center';
+    x.font = 'bold 44px "Russo One", Arial'; x.fillText('ПЕРУН SPORT', 270, 34); x.font = 'bold 32px Arial'; x.fillText('275/35 ZR19   TUBELESS', 760, 34);
+    RUBT = new T.CanvasTexture(c); RUBT.wrapS = T.RepeatWrapping; RUBT.minFilter = T.LinearFilter; RUBT.generateMipmaps = false; return RUBT;
+}
+/* R: радіус колеса, r0: звідки починається гума, cx і hw: середина й пів ширини (вісь колеса = x) */
+function realRubber(mt, R, r0, cx, hw) {
+    if (LITE) return mt;
+    mt.extensions = { derivatives: true };
+    mt.onBeforeCompile = sh => {
+        sh.uniforms.rbG = { value: new T.Vector4(R, r0, cx, Math.max(hw, .05)) }; sh.uniforms.rbT = { value: rubberTex() };
+        sh.vertexShader = 'varying vec3 vRb;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvRb=position;');
+        sh.fragmentShader = 'varying vec3 vRb;uniform vec4 rbG;uniform sampler2D rbT;\n' + sh.fragmentShader
+            .replace('#include <color_fragment>', `#include <color_fragment>
+float rbH=0.,rbM=0.;{float R=rbG.x,r=length(vRb.yz),xn=(vRb.x-rbG.z)/rbG.w,a=atan(vRb.y,vRb.z);rbM=step(rbG.y-.002,r);
+float tr=smoothstep(.945*R,.962*R,r),t=a*46./6.2831853;
+float g=max(max(1.-smoothstep(.04,.07,abs(xn+.42)),1.-smoothstep(.04,.07,abs(xn))),1.-smoothstep(.04,.07,abs(xn-.42)));
+g=max(g,step(.54,abs(xn))*(1.-smoothstep(.08,.15,abs(fract(t+abs(xn)*.9)-.5))));
+g=max(g,step(abs(xn),.36)*.75*(1.-smoothstep(.04,.09,abs(fract(t+xn*1.7)-.5))));g*=tr;
+float s=clamp((r-rbG.y)/max(R-rbG.y,.001),0.,1.);
+float ring=((1.-smoothstep(.015,.045,abs(s-.78)))+(1.-smoothstep(.015,.045,abs(s-.18)))+.6*(1.-smoothstep(.02,.05,abs(s-.9))))*(1.-tr);
+float b=(s-.33)/.38,tx=0.;if(b>0.&&b<1.)tx=texture2D(rbT,vec2(a*sign(vRb.x-rbG.z)*3./6.2831853,b)).r*(1.-tr);
+vec3 rub=vec3(.082,.082,.088)*(1.-.62*g)+tx*.085+ring*.018;
+diffuseColor.rgb=mix(diffuseColor.rgb,rub,rbM);
+rbH=(ring*.5+tx*.8-g*1.8)*rbM*(1.-smoothstep(8.,20.,length(vViewPosition)));}`)
+            .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor=mix(roughnessFactor,.84,rbM);')
+            .replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\nmetalnessFactor=mix(metalnessFactor,0.,rbM);')
+            .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+{vec3 dx=dFdx(-vViewPosition),dy=dFdy(-vViewPosition);float hx=dFdx(rbH),hy=dFdy(rbH);vec3 p1=cross(dy,normal),p2=cross(normal,dx);float det=dot(dx,p1);if(abs(det)>0.)normal=normalize(abs(det)*normal-sign(det)*(hx*p1+hy*p2)*.005);}`);
+    };
+    return mt;
+}
+/* шини на справжніх колесах: хоч як вони названі в моделі */
+function realTyres(G) {
+    const W = wheelInfo(G);
+    G.traverse(m => {
+        if (!m.isMesh || !m.userData.tyre || m.userData.brk) return;
+        const P = m.geometry.attributes.position, n = m.material.name || ''; let a = 1e9, x0 = 1e9, x1 = -1e9;
+        for (let i = 0; i < P.count; i++) { const d = Math.hypot(P.getY(i), P.getZ(i)); if (d < a) a = d; if (d > W.r * .9) { x0 = Math.min(x0, P.getX(i)); x1 = Math.max(x1, P.getX(i)) } }
+        const whole = /ti?re|tyre|rubber|tread|pneu|sidewall/i.test(n) && !/rim/i.test(n) || a > W.r * .66;
+        const mt = realRubber(m.material.clone(), W.r, whole ? a : W.r * .8, (x0 + x1) / 2, (x1 - x0) / 2);
+        if (whole) mt.envMapIntensity = .6;
+        m.material = mt; m.userData.paint = false;
+    });
+}
 const REAL_PARTS = /^(body|wheel\d|door[LR]|wing)$/;
 
 function realPrepHi(root) {
@@ -95,6 +144,7 @@ function realPrepHi(root) {
     const by = new Map();
     for (const k in out.parts) { if (k.startsWith('wheel')) continue; const G = out.parts[k]; for (const x of G.children) { const a = x.geometry.attributes, L = by.get(x.material) || by.set(x.material, []).get(x.material); L.push({ p: a.position.array, q: a.normal.array, ix: x.geometry.index && x.geometry.index.array, at: G.userData.at }) } }
     by.forEach(L => realSmooth(L));
+    for (const k in out.parts) if (k.startsWith('wheel') && typeof wheelInfo == 'function') realTyres(out.parts[k]);
     return out;
 }
 function realPrepLo(root) {
@@ -172,7 +222,7 @@ function realApply(g, c, o, hi, D) {
         const id = 'wheel' + REAL_W[i], at = (hi ? (D.parts[id] && D.parts[id].userData.at) : (D.sets[id] && D.sets[id].at)); if (!at) return;
         w.piv.position.copy(at); for (const ch of [...w.piv.children]) if (ch !== w.sp) { w.piv.remove(ch); trash0(ch) }
         if (hi) { realClear(w.sp); w.sp.add(D.parts[id].clone(true)) }
-        else { const s = D.sets[id], x = realLoMesh(s, s.c, new T.MeshStandardMaterial({ vertexColors: true, roughness: .55, metalness: .3 })); realClear(w.sp); w.sp.add(x) }
+        else { const s = D.sets[id], mt = new T.MeshStandardMaterial({ vertexColors: true, roughness: .55, metalness: .3 }); if (!s.rb) { let R = 0, x0 = 1e9, x1 = -1e9; for (let k = 0; k < s.p.length; k += 3) R = Math.max(R, Math.hypot(s.p[k + 1], s.p[k + 2])); for (let k = 0; k < s.p.length; k += 3) if (Math.hypot(s.p[k + 1], s.p[k + 2]) > R * .9) { x0 = Math.min(x0, s.p[k]); x1 = Math.max(x1, s.p[k]) } s.rb = [R, R * .76, (x0 + x1) / 2, (x1 - x0) / 2] } const x = realLoMesh(s, s.c, realRubber(mt, ...s.rb)); realClear(w.sp); w.sp.add(x) }
     });
     if (hi) {
         const B_ = D.parts.body.clone(true); B_.position.copy(D.parts.body.userData.at); body.add(B_); g.userData.rp.push(B_); g.userData.doors = {};

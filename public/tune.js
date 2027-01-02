@@ -17,7 +17,7 @@ function rimGet(id) {
     return WRC[id] || (WRC[id] = realLoader().then(l => new Promise((ok, bad) => l.load('cars/wh/' + id + '.glb', ok, undefined, bad))).then(x => {
         const top = x.scene; top.updateMatrixWorld(true); const G = new T.Group(); G.userData.real = 1;
         top.traverse(m => { if (!m.isMesh) return; const b = realBake(m, top), g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(b.p, 3)); g.setAttribute('normal', new T.BufferAttribute(b.q, 3)); if (b.u) g.setAttribute('uv', new T.BufferAttribute(b.u, 2)); if (b.ix) g.setIndex(new T.BufferAttribute(b.ix, 1)); realSRGB(m.material); m.material.envMapIntensity = 1.2; const q = new T.Mesh(g, m.material); q.castShadow = true; G.add(q) });
-        wheelInfo(G); G.traverse(m => { if (m.userData.tyre && m.material.color && !m.material.map) { m.material.color.set(0x121214); m.material.metalness = 0; m.material.roughness = .85 } }); return WRD[id] = G;
+        realTyres(G); return WRD[id] = G;
     }).catch(e => { delete WRC[id]; throw e }));
 }
 /* перефарбувати диск, шину й гальма не чіпати */
