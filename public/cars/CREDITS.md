@@ -40,3 +40,6 @@
 - **Dodge Challenger SRT**: «( FREE ) Dodge Challenger SRT», автор SDC PERFORMANCE™️, CC BY 4.0. https://sketchfab.com/3d-models/none-38a1fd572beb433fa2d26d8c1070c8fa
 - **Lamborghini Aventador**: «Lamborghini Aventador», автор BlackCube, CC BY 4.0. https://sketchfab.com/3d-models/none-2263b49846d840618046538012720c59
 - **Chevrolet Camaro 1970**: «1970 Chevrolet Camaro Pro Touring», автор everhard, CC BY 4.0. https://sketchfab.com/3d-models/none-dfad2dbf7db0401bb4cad60f657ff765
+
+## Людина (руки в салоні й пілот)
+- `human/*.glb`: зроблено з базової моделі людини, ваг і скелета проєкту MakeHuman (makehumancommunity.org), ліцензія CC0 1.0.
