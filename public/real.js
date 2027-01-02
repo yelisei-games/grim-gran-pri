@@ -45,7 +45,7 @@ function realPrepLo(root) {
     root.updateMatrixWorld(true);
     const sets = {}, tops = root.children.filter(o => REAL_PARTS.test(o.name)).concat(root.children.flatMap(o => o.children).filter(o => REAL_PARTS.test(o.name))), ref = new T.Object3D();
     for (const top of tops) {
-        const w = top.name.startsWith('wheel'), key = w || top.name === 'wing' ? top.name : 'body', S_ = sets[key] || (sets[key] = { p: [], q: [], c: [], t: [], at: w ? new T.Vector3().setFromMatrixPosition(top.matrixWorld) : new T.Vector3() });
+        const w = top.name.startsWith('wheel'), key = top.name, S_ = sets[key] || (sets[key] = { p: [], q: [], c: [], t: [], at: w || key[0] === 'd' ? new T.Vector3().setFromMatrixPosition(top.matrixWorld) : new T.Vector3() });
         top.traverse(m => {
             if (!m.isMesh) return; realSRGB(m.material);
             const b = realBake(m, w ? top : ref), k = m.material.color, pt = m.material.name === 'paint' ? 1 : 0, gl = m.material.name === 'glass' || m.material.transparent;
@@ -56,6 +56,9 @@ function realPrepLo(root) {
     }
     const join = L => { const o = new Float32Array(L.reduce((s, a) => s + a.length, 0)); let k = 0; for (const a of L) { o.set(a, k); k += a.length } return o };
     for (const k in sets) { const s = sets[k]; sets[k] = { p: join(s.p), q: join(s.q), c: new Float32Array(s.c), t: new Float32Array(s.t), at: s.at } }
+    /* shell: кузов без дверей, для машини гравця; body: усе разом одним шматком, для суперників */
+    const B_ = ['body', 'doorL', 'doorR'].map(k => sets[k]).filter(Boolean); sets.shell = sets.body; if (B_.length > 1) sets.body = { p: join(B_.map(s => s.p)), q: join(B_.map(s => s.q)), c: join(B_.map(s => s.c)), t: join(B_.map(s => s.t)), at: sets.body.at };
+    for (const k of ['doorL', 'doorR']) if (sets[k]) { const s = sets[k], p = s.p.slice(); for (let i = 0; i < p.length; i += 3) { p[i] -= s.at.x; p[i + 1] -= s.at.y; p[i + 2] -= s.at.z } s.p = p }
     return { sets };
 }
 function realGet(id, hi) {
@@ -112,10 +115,11 @@ function realApply(g, c, o, hi, D) {
         realKit(g, o, D, true); g.tail = D.tail; realPaint(g, c, o);
     } else {
         const k = new T.Color(c), bm = botMat || new T.MeshStandardMaterial({ vertexColors: true, metalness: .3, roughness: .3 });
-        for (const n of ['body', 'wing']) {
+        const own = o.hero !== false; if (own) g.userData.doors = {};
+        for (const n of own ? ['shell', 'doorL', 'doorR', 'wing'] : ['body', 'wing']) {
             const s = D.sets[n]; if (!s || n == 'wing' && o.spl | 0) continue; const cc = s.c.slice();
             if (c !== q.sk[0]) for (let i = 0; i < s.t.length; i++) if (s.t[i]) { cc[i * 3] = k.r; cc[i * 3 + 1] = k.g; cc[i * 3 + 2] = k.b }
-            body.add(realLoMesh(s, cc, bm));
+            const x = realLoMesh(s, cc, bm); body.add(x); if (n[0] == 'd') { x.position.copy(s.at); g.userData.doors[n] = x }
         }
         const kp = realKit(g, o, D, false); if (kp) kp.traverse(m => { if (m.isMesh) m.material.color.set(c) });
     }

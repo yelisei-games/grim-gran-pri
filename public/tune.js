@@ -40,29 +40,29 @@ function realRims(g, o, D, hi) {
 
 /* ===== поверхня кузова: верх, перед, зад і бік на сітці 4 см ===== */
 const SFC = .04;
-function realSurf(D, hi) {
+function realSurf(D, hi, dk = .5) {
     if (D.sf) return D.sf;
-    const nx = 56, nz = 140, ny = 52, X = i => (i + .5 - nx / 2) * SFC, Z = k => (k + .5 - nz / 2) * SFC, top = new Float32Array(nx * nz).fill(-1), fr = new Float32Array(nx * ny).fill(-9), re = new Float32Array(nx * ny).fill(9), sd = new Float32Array(nz * ny).fill(-1);
-    const put = (x, y, z) => { const i = Math.floor(x / SFC + nx / 2), k = Math.floor(z / SFC + nz / 2), j = Math.floor(y / SFC); if (i < 0 || k < 0 || j < 0 || i >= nx || k >= nz || j >= ny) return; let a = k * nx + i; if (y > top[a]) top[a] = y; a = j * nx + i; if (z > fr[a]) fr[a] = z; if (z < re[a]) re[a] = z; a = j * nz + k; x = Math.abs(x); if (x > sd[a]) sd[a] = x };
-    const tri = (P, ix, O) => {
+    const nx = 56, nz = 140, ny = 52, X = i => (i + .5 - nx / 2) * SFC, Z = k => (k + .5 - nz / 2) * SFC, top = new Float32Array(nx * nz).fill(-1), fr = new Float32Array(nx * ny).fill(-9), re = new Float32Array(nx * ny).fill(9), sd = new Float32Array(nz * ny).fill(-1), sp = new Uint8Array(nz * ny); let pf = 0;
+    const put = (x, y, z) => { const i = Math.floor(x / SFC + nx / 2), k = Math.floor(z / SFC + nz / 2), j = Math.floor(y / SFC); if (i < 0 || k < 0 || j < 0 || i >= nx || k >= nz || j >= ny) return; let a = k * nx + i; if (y > top[a]) top[a] = y; a = j * nx + i; if (z > fr[a]) fr[a] = z; if (z < re[a]) re[a] = z; a = j * nz + k; x = Math.abs(x); if (x > sd[a]) { sd[a] = x; sp[a] = pf } };
+    const tri = (P, ix, O, t_) => {
         const n = ix ? ix.length : P.length / 3;
         for (let t = 0; t < n; t += 3) {
-            const a = (ix ? ix[t] : t) * 3, b = (ix ? ix[t + 1] : t + 1) * 3, c = (ix ? ix[t + 2] : t + 2) * 3; let m = 0; for (let q = 0; q < 3; q++) m = Math.max(m, Math.abs(P[a + q] - P[b + q]), Math.abs(P[a + q] - P[c + q]), Math.abs(P[b + q] - P[c + q]));
+            const a = (ix ? ix[t] : t) * 3, b = (ix ? ix[t + 1] : t + 1) * 3, c = (ix ? ix[t + 2] : t + 2) * 3; let m = 0; if (t_) pf = t_[a / 3] ? 1 : 0; for (let q = 0; q < 3; q++) m = Math.max(m, Math.abs(P[a + q] - P[b + q]), Math.abs(P[a + q] - P[c + q]), Math.abs(P[b + q] - P[c + q]));
             const N = Math.min(40, Math.ceil(m / SFC * 1.3)) || 1;
             for (let u = 0; u <= N; u++)for (let v = 0; v <= N - u; v++) { const s = u / N, w = v / N, r = 1 - s - w; put(P[a] * r + P[b] * s + P[c] * w + O.x, P[a + 1] * r + P[b + 1] * s + P[c + 1] * w + O.y, P[a + 2] * r + P[b + 2] * s + P[c + 2] * w + O.z) }
         }
     };
-    if (hi) for (const k of ['body', 'doorL', 'doorR']) { const G = D.parts[k]; if (G) G.traverse(m => m.isMesh && tri(m.geometry.attributes.position.array, m.geometry.index && m.geometry.index.array, G.userData.at)) }
-    else tri(D.sets.body.p, null, D.sets.body.at);
+    if (hi) for (const k of ['body', 'doorL', 'doorR']) { const G = D.parts[k]; if (G) G.traverse(m => m.isMesh && (pf = m.userData.paint ? 1 : 0, 1) && tri(m.geometry.attributes.position.array, m.geometry.index && m.geometry.index.array, G.userData.at)) }
+    else tri(D.sets.body.p, null, D.sets.body.at, D.sets.body.t);
     const med = l => { l.sort((a, b) => a - b); return l[l.length >> 1] }, near = (A, w, h, i, j, bad, R) => { const l = []; for (let a = -R; a <= R; a++)for (let b = -R; b <= R; b++) { const p = i + a, q = j + b; if (p >= 0 && q >= 0 && p < w && q < h && !bad(A[q * w + p])) l.push(A[q * w + p]) } return l.length ? med(l) : null };
     const cell = (v, n) => clamp(Math.floor(v / SFC + n / 2), 0, n - 1), cy = y => clamp(Math.floor(y / SFC), 0, ny - 1);
     const S_ = {
         top: (x, z) => near(top, nx, nz, cell(x, nx), cell(z, nz), v => v < 0, 1) ?? near(top, nx, nz, cell(x, nx), cell(z, nz), v => v < 0, 3) ?? -1,
-        front: (x, y) => near(fr, nx, ny, cell(x, nx), cy(y), v => v < -8, 1), rear: (x, y) => near(re, nx, ny, cell(x, nx), cy(y), v => v > 8, 1), side: (z, y) => near(sd, nz, ny, cell(z, nz), cy(y), v => v < 0, 1)
+        front: (x, y) => near(fr, nx, ny, cell(x, nx), cy(y), v => v < -8, 1), rear: (x, y) => near(re, nx, ny, cell(x, nx), cy(y), v => v > 8, 1), side: (z, y) => near(sd, nz, ny, cell(z, nz), cy(y), v => v < 0, 1), paint: (z, y) => sp[cy(y) * nz + cell(z, nz)]
     };
     // край багажника (або даху, якщо задок стрімкий)
     let zr = 0; for (let k = 0; k < nz; k++) if (top[k * nx + nx / 2] > 0) { zr = Z(k); break } let H = 0; for (let k = 0; k < nz; k++) H = Math.max(H, S_.top(0, Z(k)));
-    let ze = zr; while (S_.top(0, ze) < .5 * H && ze < 0) ze += SFC; ze += .03; let n = 0; while (n++ < 40 && ze < 0 && S_.top(0, ze + .24) - S_.top(0, ze) > .17) ze += SFC;
+    let ze = zr; while (S_.top(0, ze) < dk * H && ze < 0) ze += SFC; ze += .03; let n = 0; while (n++ < 40 && ze < 0 && (S_.top(0, ze + .24) - S_.top(0, ze) > .17 || S_.top(0, ze + .12) - S_.top(0, ze) > .07)) ze += SFC;
     S_.H = H; S_.zr = zr; S_.ze = ze; S_.ye = S_.top(0, ze); S_.hw = 0; for (let x = .1; x < 1.1; x += SFC) if (S_.top(x, ze + .12) > S_.ye - .16) S_.hw = x;
     let fy = 9, ry = 9, sy = 9; for (let j = 2; j < ny; j++) { const y = (j + .5) * SFC; if (fy > 8 && S_.front(0, y) > .4 * nz * SFC * .78) fy = y; if (ry > 8 && S_.rear(.35, y) != null && S_.rear(.35, y) < zr + .35) ry = y; const s = S_.side(0, y); if (sy > 8 && s > .6) sy = y } S_.fy = fy > 8 ? .2 : fy; S_.ry = ry > 8 ? .25 : ry; S_.sy = sy > 8 ? .22 : sy; let zf = 0; for (let y = .2; y < .7; y += .04) zf = Math.max(zf, S_.front(0, y) || 0); S_.zf = zf;
     return D.sf = S_;
@@ -72,9 +72,9 @@ function realSurf(D, hi) {
 function realKit(g, o, D, hi) {
     const q = CARS[o.br | 0], M_ = q.real, spl = M_.fx ? 0 : o.spl | 0, kit = M_.nk ? 0 : o.kit | 0, hood = o.hood | 0, roof = M_.open ? 0 : o.roof | 0, exh = o.exh | 0;
     if (!(spl > 1 || kit || hood || roof || exh)) return;
-    const S_ = realSurf(D, hi), K = new T.Group(), KP = new T.Group(); K.add(KP); g.canopy.add(K);
+    const S_ = realSurf(D, hi, M_.dk), K = new T.Group(), KP = new T.Group(); K.add(KP); g.canopy.add(K);
     const mt = (c, r, m, e) => new T.MeshStandardMaterial({ color: c, roughness: r, metalness: m || 0, side: T.DoubleSide, envMapIntensity: 1.2, emissive: e || 0 }), CB = mt(0x16171b, .32, .35), BK = mt(0x08080a, .8), CH = mt(0xc9ced6, .16, .95), pm = mt(q.sk[0], .32, .2);
-    if (hi) { let n = 0, b = null; D.parts.body.traverse(m => { if (m.isMesh && m.userData.paint && m.geometry.index.count > n) { n = m.geometry.index.count; b = m.material } }); if (b && !b.map) pm.color.copy(b.color) }
+    if (hi) { let n = 0, b = null; D.parts.body.traverse(m => { if (m.isMesh && m.userData.paint && m.geometry.index.count > n) { n = m.geometry.index.count; b = m.material } }); if (b) { if (!b.map) pm.color.copy(b.color); pm.metalness = b.metalness; pm.roughness = b.roughness } }
     const add = (G, m, x = 0, y = 0, z = 0, p) => { const k = new T.Mesh(G, m); k.position.set(x, y, z); k.castShadow = hi; (p || K).add(k); return k };
     /* смуга з профілів: L[i][j] = [x,y,z]; кожен відтинок профілю окремо, щоб ребра були чіткі */
     const loft = (L, paint, smooth) => {
@@ -90,9 +90,9 @@ function realKit(g, o, D, hi) {
     if (spl == 2) {
         /* край кришки багажника для кожного x; зупиняємось там, де кузов уже закінчується */
         const ed = x => { const y0 = S_.ye - .05 - .14 * Math.pow(Math.abs(x) / .8, 2); for (let z = ze - .14; z < ze + .26; z += .02) { const y = S_.top(x, z); if (y >= y0) return [z, y] } return null };
-        let w = .1, pr = ed(0) || [ze, S_.ye]; for (let x = .05; x < .92; x += .03) { const e = ed(x); if (!e || Math.abs(e[0] - pr[0]) > .07 || Math.abs(e[1] - pr[1]) > .05) break; w = x; pr = e } w = Math.max(.35, w - .02);
+        let w = .1, pr = ed(0) || [ze, S_.ye]; for (let x = .05; x < .92; x += .03) { const e = ed(x); if (!e || Math.abs(e[0] - pr[0]) > .1 || Math.abs(e[1] - pr[1]) > .07) break; w = x; pr = e } w = Math.max(.35, w - .02);
         const xs = lin(-w, w, 28), E = xs.map(x => ed(x) || [ze, S_.ye]), av = (i, k, R = 2) => { let s = 0, n = 0; for (let j = -R; j <= R; j++) if (E[i + j]) { s += E[i + j][k]; n++ } return s / n };
-        loft(xs.map((x, i) => { const t = 1 - .8 * Math.pow(Math.abs(x) / w, 6), z = av(i, 0), y = av(i, 1), yf = clamp(S_.top(x, z + .18), y - .01, y + .07), h = .08 * t + av(i, 1, 7) - y; return [[x, yf - .008, z + .18], [x, y + h * .35 + .006, z + .07], [x, y + h, z - .045], [x, y + h - .012, z - .055], [x, y + .004, z - .014], [x, y - .05, z + .004]] }), true);
+        loft(xs.map((x, i) => { const t = 1 - .8 * Math.pow(Math.abs(x) / w, 6), z = av(i, 0, 6), y = av(i, 1, 6) - .004, yf = clamp(S_.top(x, z + .18), y - .01, y + .07), h = .08 * t; return [[x, yf - .008, z + .18], [x, y + h * .35 + .006, z + .07], [x, y + h, z - .045], [x, y + h - .012, z - .055], [x, y + .01, z - .012], [x, y - .015, z + .03]] }), true);
     }
     if (spl == 3 || spl == 4) {
         const big = spl == 4, w = clamp(hw * 1.08, .62, .9), zc = ze + (big ? .02 : .06), sx = w * .5, yd = S_.top(sx, ze + .12), yb = Math.max(yd, S_.ye) + (big ? .36 : .24), foil = (y, z, c, a, ww, m) => { const P = [[.5, 0], [.3, .035], [0, .05], [-.3, .035], [-.5, .008], [-.3, -.002], [0, -.008], [.3, -.006], [.5, 0]], ca = Math.cos(a), sa = Math.sin(a); return loft(lin(-ww, ww, 16).map(x => P.map(([u, h]) => { const Z_ = u * c, Y_ = h * c * 1.5; return [x, y + Y_ * ca - Z_ * sa, z + Z_ * ca + Y_ * sa] })), m, false) };
@@ -112,7 +112,9 @@ function realKit(g, o, D, hi) {
         if (kit == 2) for (const s of [-1, 1]) { bx(.006, .05, .16, CB, s * W * .9, y0 + .035, fs[s < 0 ? 1 : 29] - .03) }
         /* пороги в колір кузова */
         const zs = lin(zF - rw * 1.22, zR + rw * 1.22, 18), sy = clamp(S_.sy, .1, .5);
-        for (const s of [-1, 1]) loft(zs.map((z, i) => { const t = Math.sin(Math.PI * clamp(i / 18, .04, .96)) ** .35, x = (S_.side(z, sy + .1) ?? W * .92) - .01, e = (kit == 2 ? .075 : .045) * (.5 + .5 * i / 18); return [[s * (x - .005), sy + .1, z], [s * (x + e * .55 * t), sy + .05, z], [s * (x + e * t), sy + .005, z], [s * (x + e * t), sy - .022, z], [s * (x - .12), sy - .022, z]] }), true);
+        /* нижній край борту в цієї машини пофарбований чи чорний: поріг робимо таким самим */
+        let np = 0; for (const z of zs.slice(2, -2)) for (const d of [.03, .07, .1]) np += S_.paint(z, sy + d) ? 1 : -1;
+        for (const s of [-1, 1]) loft(zs.map((z, i) => { const t = Math.sin(Math.PI * clamp(i / 18, .04, .96)) ** .35, x = (S_.side(z, sy + .1) ?? W * .92) - .01, e = (kit == 2 ? .075 : .045) * (.5 + .5 * i / 18); return [[s * (x - .005), sy + .1, z], [s * (x + e * .55 * t), sy + .05, z], [s * (x + e * t), sy + .005, z], [s * (x + e * t), sy - .022, z], [s * (x - .12), sy - .022, z]] }), np > 0 ? true : CB);
         /* дифузор */
         const ry = clamp(S_.ry, .14, .5), dw = W * .6, rz = (S_.rear(0, ry + .06) ?? S_.zr) + .02, df = lin(-dw, dw, 10).map(x => { const z = (S_.rear(x, ry + .06) ?? rz) + .02; return [[x, ry - .075, z + .34], [x, ry - .03, z + .1], [x, ry + .035, z - .045], [x, ry + .05, z - .04], [x, ry + .05, z + .1]] }); loft(df, CB);
         for (const x of lin(-dw * .85, dw * .85, 5)) { const z = (S_.rear(x, ry + .06) ?? rz) + .02, f = new T.Shape([[.3, -.07], [-.07, -.045], [-.06, .03], [.1, -.02]].map(p => new T.Vector2(...p))), fg = new T.ExtrudeGeometry(f, { depth: .01, bevelEnabled: false }); fg.rotateY(-Math.PI / 2); add(fg, CB, x + .005, ry, z) }
