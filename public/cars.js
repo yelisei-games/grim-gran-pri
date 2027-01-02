@@ -428,7 +428,7 @@ async function perunFetch(br) {
         await loadPerunCar(id, new THREE.Group());
         perunPrepare(PERUN_CAR_CACHE[id]);
         if (!run) { showBuild(); buildMe(); }
-    } catch (e) { toast("Модель " + PERUN_CAR_CATALOG[id].name + " не завантажилась"); }
+    } catch (e) { delete PERUN_TRIED[id]; if (!PERUN_GLTF_LOADER) perunLoaderWait = null; console.warn("[PERUN GP] Модель можна спробувати завантажити повторно:", id, e); toast("Модель " + PERUN_CAR_CATALOG[id].name + " не завантажилась — буде використано вбудовану машину"); }
 }
 
 const perunBaseCar = car;
@@ -443,10 +443,10 @@ car = function (c, o = {}) {
     return g;
 };
 
-fetch("cars/list.json").then(r => r.ok ? r.json() : []).then(ids => {
+fetch("cars/list.json", {cache:"no-store"}).then(r => r.ok ? r.json() : []).then(ids => {
     for (const id of ids) {
         const br = CARS.findIndex(q => q.n === PERUN_CAR_SLOT[id]);
         if (br >= 0) PERUN_BY_BR[br] = id;
     }
     if (PERUN_BY_BR[cfg.br]) perunFetch(cfg.br);
-}).catch(() => {});
+}).catch(() => { console.info("[PERUN GP] cars/list.json недоступний: використовуються вбудовані моделі."); });
