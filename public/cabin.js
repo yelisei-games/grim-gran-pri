@@ -216,7 +216,7 @@ const CABIN = (() => {
     }
     let wa = 0, sw = 0, last = 0;
     function tick(cam, port, j) {
-        const now = performance.now(), dt = Math.min(.05, (now - last) / 1000); last = now; const a = -me.st * cfg.whl * Math.PI / 360; turn.rotation.z = a; if (hands) hands(a);
+        const now = performance.now(), dt = Math.min(.05, (now - last) / 1000); last = now; const a = -(me.dr ? Math.max(-1.6, Math.min(1.6, me.st * .25 - me.beta * 1.5)) : me.st) * cfg.whl * Math.PI / 360; turn.rotation.z = a; if (hands) hands(a);
         const wet = WX[wx].wet; if (wet || wa > .02) { wa += dt * (wet == 1 ? 3.1 : 4.4); if (wa > Math.PI * 2) wa = wet ? wa - Math.PI * 2 : 0 } const w = (1 - Math.cos(wa)) / 2 * 1.72; wip.forEach(r => r.rotation.z = -w);
         const tx = clamp(-(me.yr || 0) * .5, -.7, .7), tz = clamp((me.ax || 0) * .012, -.4, .4); hang.rotation.z += (tx - hang.rotation.z) * Math.min(1, dt * 6); hang.rotation.x += (tz + Math.sin(now / 260) * .02 - hang.rotation.x) * Math.min(1, dt * 6);
         if (root.userData.bulb) root.userData.bulb.forEach(([m, c], i) => m.color.copy(c).multiplyScalar(.35 + .9 * Math.max(0, Math.sin(now / 420 + i * 1.9)))); if (fc % 3 == 0) cluster(); if (fc % 12 == 1) screen();

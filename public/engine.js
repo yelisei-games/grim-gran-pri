@@ -176,7 +176,7 @@ function Engine(x,noise,dest){
   if(s.gear>lastGear&&!s.free&&N.loops){cut=.1;if(P.pop>.4)pop(t+.07,s.pop,.9);if(T&&boost>.35)blow(t+.02)}
   if(lastGas&&!gas&&N.loops){if(T&&boost>.3&&n>.35)blow(t);if(P.pop&&n>.45){const k=Math.round(P.pop*(2+seedP()*3));for(let i=0,at=t+.09;i<k;i++){pop(at,s.pop,1-i/(k+2));at+=.05+seedP()*.17}}}
   lastGas=gas;lastGear=s.gear;
-  if(T){const w=gas?clip((n-T.thr)/(1-T.thr)*1.1+.12,0,1)*load:0;boost+=(w-boost)*Math.min(1,dt*(w>boost?T.up:5.5))}cut-=dt;const dip=cut>0?.3:1;
+  if(T){const w=gas?clip((n-T.thr)/(1-T.thr)*1.1+.12,0,1)*load:0;boost+=(w-boost)*Math.min(1,dt*(w>boost?T.up:5.5))}cut-=dt;const dip=cut>0?.3:s.limit&&Math.sin(t*78)>.25?.5:1;
   if(P.lay=='ev'){const f=70+900*n;for(const e of N.e)go(e.o.frequency,f*e.k,t,.05);go(N.amp.gain,(.08+.14*n)*(.55+.45*load),t);return}
   if(P.lay=='turbine'){popT+=((.25+.75*n*(.4+.6*load))-popT)*Math.min(1,dt*1.4);go(N.bp.frequency,380+2600*popT,t,.08);go(N.amp.gain,.08+.22*popT,t);go(N.o1.frequency,700+4200*popT,t,.08);go(N.o2.frequency,1070+6100*popT,t,.08);go(N.w.gain,.006+.02*popT,t);return}
   const L=Math.log(rpm),[a,b,c]=N.rp.map(Math.log),w=[0,0,0];if(L<=a)w[0]=1;else if(L>=c)w[2]=1;else{const i=L<b?0:1,q=(L-(i?b:a))/((i?c-b:b-a));w[i]=Math.cos(q*1.5708);w[i+1]=Math.sin(q*1.5708)}
@@ -203,5 +203,5 @@ window.ESND={spec,Engine,label,loop,
   if(!on){if(key)E.tick(ctx.currentTime,dt,{on:false,gas:false,gear:1,rpm:.2});return}
   if(key!==id){key=id;E.set(spec(br,en,mask),ctx.currentTime)}
   if(pv>=0){pv+=dt;const q=pv,gas=q>.1&&q<1.05;E.tick(ctx.currentTime,dt,{on:true,gas,gear:1,rpm:gas?.2+.8*Math.pow((q-.1)/.95,.7):q<=.1?.2:.2+.8*Math.exp(-(q-1.05)*2.8)});if(q>2.4)pv=-1;return}
-  E.tick(ctx.currentTime,dt,{on:true,rpm:s.rpm,gas:s.gas,gear:s.gear,free:s.free,pop:s.pop})}};
+  E.tick(ctx.currentTime,dt,{on:true,rpm:s.rpm,gas:s.gas,gear:s.gear,free:s.free,pop:s.pop,limit:s.limit})}};
 })();
