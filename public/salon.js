@@ -105,7 +105,7 @@ renderShow = function (dt, W, H, gar) {
     showCar.rotation.y = sang; showCar.rotation.z = shk; const ty = en ? 1.2 : .95;
     C2.position.set(0, Math.max(.45, ty + Math.sin(SAL.pit) * dd), Math.cos(SAL.pit) * dd); C2.lookAt(0, ty, 0); C2.aspect = W / H; C2.setViewOffset(W, H, W / 2 - (x + w / 2), H / 2 - (y + h / 2), W, H);
     SAL.ceil.visible = C2.position.y < 6.6; salLights(en, rq); salSound(dt); salPlace(gar, wide, x, y, w, h);
-    const mir = QL >= 1, [fl, disc] = SAL.floor; fl.material.opacity = mir ? .74 : 1; disc.material.opacity = mir ? .6 : 1;
+    const mir = QL >= 1, [fl, disc] = SAL.floor; const lv = QL >= 3 ? 2 : mir ? 1 : 0; fl.material.opacity = [1, .9, .62][lv]; disc.material.opacity = [1, .86, .45][lv];
     const shot = tg => {
         const tm = R.toneMapping; if (tg) R.toneMapping = T.NoToneMapping; R.setRenderTarget(tg);
         if (mir) {
@@ -117,7 +117,7 @@ renderShow = function (dt, W, H, gar) {
         } else R.render(SS, C2);
         R.setRenderTarget(null); if (tg) { R.toneMapping = tm; glow(tg.texture, tg.width, tg.height) }
     };
-    if (QL >= 2) { const bw = R.domElement.width, bh = R.domElement.height; if (MB.width !== bw || MB.height !== bh) MB.setSize(bw, bh); R.toneMappingExposure = 1; shot(MB); mbU.t.value = MB.texture; mbU.dp.value = null; mbU.px.value.set(1 / bw, 1 / bh); mbU.fx.value.set(1, 1, 0, 0); mbU.sun.value.set(0, 0, 0); mbU.k.value = 0; mbU.rain.value = 0; mbU.rs.value.set(0, 0); R.render(mbS, mbC) }
+    if (QL >= 2) { const bw = R.domElement.width, bh = R.domElement.height; if (MB.width !== bw || MB.height !== bh) MB.setSize(bw, bh); R.toneMappingExposure = 1; shot(MB); mbU.t.value = MB.texture; mbU.dp.value = null; mbU.px.value.set(1 / bw, 1 / bh); mbU.fx.value.set(QL >= 3 ? 1.35 : .55, QL >= 3 ? 1.5 : .6, 0, 0); mbU.sun.value.set(0, 0, 0); mbU.k.value = 0; mbU.rain.value = 0; mbU.rs.value.set(0, 0); R.render(mbS, mbC) }
     else { R.toneMappingExposure = 1; shot(null) }
 };
 function salLights(en, rq) {
