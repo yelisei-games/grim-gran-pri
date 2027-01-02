@@ -587,7 +587,7 @@ box(6.4,1,.4,0x111216,0,8.4,0);
 const sls=[0,1,2,3,4].map(i=>mesh(new T.CircleGeometry(.4,20).rotateY(Math.PI),0x2a0a0a,2.4-i*1.2,8.4,-.22,S,{emissive:0x000000,roughness:.3}));
 mesh(new T.PlaneGeometry(14,1.15).rotateY(Math.PI),0xffffff,0,9.62,-.27,S,{map:tex(768,64,g=>{g.fillStyle='#14213d';g.fillRect(0,0,768,64);g.fillStyle='#ffd23f';g.font="44px 'Russo One',sans-serif";g.textAlign='center';g.textBaseline='middle';g.fillText('⚡ ПЕРУН GP ⚡',384,34)})});
 const merge=list=>{const a=[],b=[],c=[];for(const g of list){const q=g.index?g.toNonIndexed():g;a.push(...q.attributes.position.array);b.push(...q.attributes.normal.array);c.push(...q.attributes.uv.array)}const o=new T.BufferGeometry();o.setAttribute('position',new T.Float32BufferAttribute(a,3));o.setAttribute('normal',new T.Float32BufferAttribute(b,3));o.setAttribute('uv',new T.Float32BufferAttribute(c,2));return o};
-const FIN=[[.18,.34,1],[.02,.68,0],[.72,.36,1],[1,.08,1],[.5,.3,1]],FINN=['Глянець','Матове','Металік','Хром','Перламутр'];
+const FIN=[[.46,.3,1],[.02,.68,0],[.8,.33,1],[1,.08,1],[.5,.3,1]],FINN=['Глянець','Матове','Металік','Хром','Перламутр'];
 const LIVN=['Чистий','Смуга','Дві смуги','Борт','Шахівниця','Полум’я','Блискавка','Градієнт','Камуфляж','Клини','Соти','Хвиля','Графіті','Швидкість','Карбон','Розряд','Сніжинки','Гірлянда','Громовержець'];
 const LIVERY=`vec3 livery(vec3 p,vec3 c,vec3 a,float t){float m=0.;
 if(t<.5)return c;
