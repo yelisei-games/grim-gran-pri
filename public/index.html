@@ -674,6 +674,56 @@ bk:[['r',[[.42,.82],[.64,.82]],[[.42,.93],[.64,.93]]],['r',[[.7,.82],[.92,.82]],
 fr:[['k',[[.1,.17],[.5,.17]],[[.05,.3],[.42,.34]]],['k',[[.56,.18],[.96,.22]],[[.52,.36],[.93,.42]]],['h',[[.55,.45],[.95,.52]],[[.5,.5],[.92,.63]]]],drl:[[[.6,.475],[.76,.52]],[[.76,.52],[.9,.53]]],
 bk:[['k',[[0,.5],[.95,.5]],[[0,.76],[.94,.78]]],['r',[[.5,.66],[.72,.7]],[[.5,.7],[.72,.745]]],['r',[[.72,.7],[.93,.66]],[[.72,.745],[.93,.7]]],['k',[[0,.14],[.9,.14]],[[0,.36],[.8,.36]]]],f:'ec wing',air:1}};
 CARS.push({n:'Перун Гроза',s:[1.09,1.06,1.06,1.06],p:6500,off:0,sk:[0xffc400,0x111111,2,0],r:Object.assign({},RD)});
+/* решта дорожніх машин: профіль збирається з розмірів і типу кузова.
+   [тип, zПеред, zЗад, висота, W, капот, багажник, ніс, zf, zr, колесо, дно, zЛобового, фари, решітка, ліхтарі, деталі, інше] */
+const AUTOB={
+'BMW Купе':['coupe',2.38,-2.38,1.39,.945,.95,1.04,.71,1.53,-1.33,.37,.18,1.02,'slim','twin','corner','e4 lip'],
+'BMW Позашляховик':['suv',2.45,-2.42,1.75,1,1.17,1.22,.98,1.6,-1.38,.425,.28,1.12,'slim','twin','thin','e2 roofwing',{d4:1}],
+'Audi Спорткар':['mid',2.2,-2.22,1.24,.97,.84,1,.58,1.35,-1.28,.375,.15,1.2,'angry','hex','thin','e4 wing',{air:1}],
+'Audi Універсал':['wagon',2.48,-2.48,1.46,.96,.97,1.03,.72,1.58,-1.34,.385,.18,1.13,'slim','hex','thin','e2 rails roofwing',{d4:1}],
+'Mercedes Седан':['sedan',2.5,-2.5,1.47,.94,.98,1.06,.74,1.65,-1.31,.37,.2,1.05,'slim','tall','bar','e2',{d4:1}],
+'Mercedes Позашляховик':['box',2.2,-2.15,1.95,.95,1.28,1.3,1.2,1.42,-1.4,.42,.36,.82,'round','wide','vert','spare rack e2',{d4:1}],
+'Toyota Пікап':['pickup',2.62,-2.68,1.82,.94,1.14,1.12,.98,1.65,-1.45,.425,.38,1.08,'sq','hex','vert','rollbar e1',{zD:-.62}],
+'Toyota Седан':['sedan',2.43,-2.43,1.45,.92,.96,1.07,.7,1.5,-1.33,.36,.19,1.15,'slim','mouth','corner','e1',{d4:1}],
+'Honda Хетчбек':['lift',2.28,-2.24,1.42,.93,.93,1.07,.68,1.4,-1.33,.375,.17,1.13,'slim','mouth','C','wing vents ec',{d4:1}],
+'Honda Купе':['coupe',2.2,-2.2,1.23,.92,.86,.98,.58,1.3,-1.25,.355,.16,1.02,'slim','low','bar','lip e2'],
+'Nissan Дрифт':['coupe',2.25,-2.25,1.29,.9,.9,1,.66,1.36,-1.2,.36,.16,.82,'angry','mouth','r2','wing scoop e1'],
+'Mazda Родстер':['coupe',1.98,-1.98,1.2,.87,.84,.92,.6,1.2,-1.14,.335,.17,.62,'slim','mouth','r1','e2 humps'],
+'Mazda Купе':['coupe',2.15,-2.15,1.23,.9,.83,.95,.56,1.22,-1.2,.35,.15,.74,'slim','mouth','bar','ec duck',{fen:.05}],
+'Subaru Ралі':['sedan',2.25,-2.22,1.48,.9,.98,1.08,.75,1.4,-1.25,.365,.23,1.04,'sq','hex','corner','scoop bigwing fogs e1',{d4:1}],
+'Mitsubishi Ралі':['sedan',2.28,-2.24,1.45,.91,.97,1.07,.74,1.4,-1.26,.365,.22,1.03,'angry','x','tri','vents bigwing e1',{d4:1}],
+'Ford Пікап':['pickup',2.85,-2.9,1.97,1,1.32,1.28,1.18,1.85,-1.72,.46,.44,1.2,'sq','band','vert','markers e1',{zD:-.72}],
+'Chevrolet Спорткар':['mid',2.3,-2.28,1.23,.97,.84,1.02,.56,1.42,-1.3,.38,.15,1.22,'angry','low','sq2','e4 wing',{air:1,fen:.05}],
+'Volkswagen Хетчбек':['hatch',2.13,-2.08,1.47,.9,.98,1.05,.74,1.3,-1.3,.355,.2,1.08,'slim','thin','corner','e2 roofwing',{d4:1}],
+'Volkswagen Ретро':['retro',2,-2.02,1.5,.8,.93,.9,.64,1.2,-1.2,.35,.26,.66,'round','none','small','e2',{fen:.1}],
+'Škoda Ліфтбек':['lift',2.35,-2.34,1.46,.92,.97,1.06,.74,1.45,-1.26,.36,.2,1.1,'sq','tall','C','e1',{d4:1}],
+'Škoda Ралі':['hatch',2,-1.96,1.5,.92,1,1.08,.76,1.28,-1.22,.37,.24,1,'sq','tall','corner','rallyscoop roofwing fogs e1'],
+'Hyundai Хетчбек':['hatch',2.17,-2.12,1.45,.91,.97,1.06,.72,1.36,-1.29,.365,.19,1.1,'slim','hex','tri','e2 roofwing',{d4:1}],
+'Kia Седан':['lift',2.42,-2.4,1.41,.935,.95,1.06,.71,1.55,-1.35,.37,.18,1.12,'slim','x','bar','e2 lip',{d4:1}],
+'Renault Хетчбек':['hatch',2.05,-1.98,1.44,.91,.97,1.05,.74,1.28,-1.26,.365,.19,1.05,'angry','mouth','C','ec roofwing'],
+'Peugeot Ралі':['hatch',2.03,-1.98,1.46,.92,.98,1.06,.74,1.28,-1.25,.37,.23,1.03,'angry','x','tri','rallyscoop roofwing fogs e2'],
+'Lexus Купе':['coupe',2.38,-2.36,1.34,.96,.93,1.03,.69,1.52,-1.33,.38,.17,1,'angry','x','corner','e4 lip'],
+'Volvo Універсал':['wagon',2.42,-2.4,1.5,.92,1,1.06,.82,1.5,-1.3,.36,.21,1.02,'sq','wide','vert','e1 rails roofbox',{d4:1,sq:1}],
+'ЗАЗ Ретро':['retro',1.85,-1.85,1.42,.78,.92,.92,.7,1.1,-1.08,.33,.24,.66,'round','none','small','e1 rack suitcase',{fen:.03}]};
+for(const n in AUTOB){const[ty,zF,zR,H,W,hd,tl,ns,zf,zr,rw,y0,zA,la,gr,ta,f,x={}]=AUTOB[n],lp=(a,b,t)=>a+(b-a)*t,nt=ns+.06,Y=v=>y0+(nt-y0)*v,V=v=>y0+(tl-y0)*v,box=ty=='box',van=ty=='suv'||ty=='wagon'||ty=='hatch'||box,
+zD=x.zD??({sedan:zR+.5,coupe:zR+.42,mid:zR+.25,lift:zR+.2,retro:zR+.28}[ty]??zR+.1),zB=zA-(box?.3:x.sq?.7:ty=='pickup'||ty=='suv'?.78:.88),zm=ty=='coupe'||ty=='mid'?-.15:ty=='pickup'?lp(zD,zB,.55):-.1,gd=tl+(H-tl)*.5,
+g=van||ty=='pickup'?[[zD,tl-.01],[zD+(box?.06:ty=='pickup'?.12:.2),tl+(H-tl)*.66],[zD+(box?.16:ty=='pickup'?.28:.46),H-.05],[zm,H],[zB,H-(box?.03:.05)],[zA,hd+.005]]
+:ty=='retro'?[[zD,tl-.02],[zD+.3,lp(tl,H,.55)],[zD+.75,H-.06],[lp(zD+.75,zB,.6),H],[zB,H-.06],[zA,hd+.005]]
+:[[zD,tl-.01],[zD+(ty=='lift'?.62:.5),tl+(H-tl)*(ty=='lift'?.56:.48)],[zD+(ty=='lift'?1.25:1.12),H-.04],[Math.max(zm,zD+1.3),H],[zB,H-.045],[zA,hd+.005]],
+t=ty=='retro'?[[zR,tl-.3],[zR+.14,tl-.1],[zR+.5,tl],[lp(zR,zA,.55),tl+.01],[zA-.25,hd],[zA,hd],[lp(zA,zF,.5),hd-.04],[zF-.28,lp(hd,ns,.5)],[zF,ns]]
+:[[zR,tl-(van||x.zD?.08:.14)],[zR+.12,tl],[zR+.5,tl+.005],[lp(zR+.5,zA,.45),lp(tl,hd,.45)],[zA-.35,hd],[zA,hd+.004],[lp(zA,zF,.5),hd-.03],[zF-.28,lp(hd,ns,.45)],[zF,ns]];
+const q=(a,F_)=>a.map(([k,A,B])=>[k,A.map(([u,v])=>[u,F_(v)]),B.map(([u,v])=>[u,F_(v)])]),
+LA={slim:[['h',[[.5,.77],[.95,.82]],[[.48,.94],[.93,.99]]]],angry:[['h',[[.54,.7],[.95,.84]],[[.5,.86],[.93,1.01]]]],sq:[['h',[[.6,.68],[.95,.7]],[[.6,.96],[.94,.98]]]],round:[['k',[[.56,.62],[.9,.62]],[[.56,1],[.9,1]]]],orb:[]}[la],
+DR={slim:[[[.54,.81],[.89,.855]]],angry:[[[.58,.75],[.9,.87]]],sq:[[[.64,.73],[.9,.745]],[[.64,.73],[.64,.91]]],round:[],orb:[]}[la],
+GR={twin:[['k',[[.04,.4],[.34,.38]],[[.04,.99],[.31,.96]]]],hex:[['k',[[0,.26],[.46,.26]],[[0,.93],[.5,.8]]]],tall:[['k',[[0,.36],[.36,.36]],[[0,1],[.42,.98]]]],wide:[['k',[[0,.46],[.5,.48]],[[0,.97],[.5,.96]]]],mouth:[['k',[[0,.14],[.58,.14]],[[0,.48],[.5,.48]]],['k',[[0,.8],[.42,.81]],[[0,.87],[.42,.88]]]],band:[['k',[[0,.52],[.56,.54]],[[0,.96],[.57,.95]]]],x:[['k',[[0,.1],[.56,.1]],[[0,.5],[.32,.5]]],['k',[[0,.5],[.32,.5]],[[0,.97],[.46,.94]]]],thin:[['k',[[0,.82],[.46,.83]],[[0,.92],[.46,.93]]],['k',[[0,.12],[.62,.12]],[[0,.45],[.56,.43]]]],low:[['k',[[0,.1],[.62,.1]],[[0,.34],[.5,.36]]]],none:[]}[gr],
+BK_={bar:[['r',[[0,.72],[.95,.7]],[[0,.77],[.94,.8]]]],corner:[['r',[[.46,.7],[.96,.68]],[[.46,.83],[.95,.86]]]],thin:[['r',[[.4,.76],[.95,.74]],[[.4,.82],[.95,.83]]]],vert:[['r',[[.8,.48],[.95,.47]],[[.8,.93],[.94,.94]]]],C:[['r',[[.5,.8],[.95,.8]],[[.5,.86],[.94,.87]]],['r',[[.82,.64],[.95,.64]],[[.86,.8],[.95,.8]]]],tri:[['r',[[.52,.68],[.6,.68]],[[.55,.86],[.63,.86]]],['r',[[.66,.68],[.74,.68]],[[.69,.86],[.77,.86]]],['r',[[.8,.68],[.88,.68]],[[.83,.86],[.91,.86]]]],sq2:[['r',[[.44,.7],[.64,.7]],[[.44,.83],[.64,.83]]],['r',[[.7,.7],[.92,.7]],[[.7,.83],[.92,.83]]]],small:[['r',[[.66,.5],[.82,.5]],[[.66,.72],[.82,.72]]]],r1:[],r2:[]}[ta].map(a=>a);
+const bk=q(BK_,V);if(ta=='r1')bk.push(['o',.7,V(.74),.08]);if(ta=='r2')bk.push(['o',.58,V(.74),.07],['o',.8,V(.73),.06]);bk.push(['k',[[0,V(.02)],[.7,V(.02)]],[[0,V(.2)],[.6,V(.2)]]]);
+const fr=q(GR,Y);if(!/mouth|thin|low|x/.test(gr)&&ty!='retro')fr.push(...q([['k',[[0,.03],[.62,.03]],[[0,.2],[.54,.2]]]],Y));if(ty!='retro'&&!box)fr.push(...q([['k',[[.68,.08],[.94,.13]],[[.7,.4],[.92,.43]]]],Y));
+fr.push(...q(LA,Y));
+MODERN[n]=Object.assign({zF,zR,zf,zr,rw,W,y0,t,g,fr,bk,f,ys:nt/.78,yr:tl/1.07,zc:van||ty=='pickup'?g[2][0]-.02:0,drl:DR.map(l=>l.map(([u,v])=>[u,Y(v)]))},x);delete MODERN[n].zD;
+if(la=='round')MODERN[n].lampq=[.73,Y(.81),.095];if(la=='orb')MODERN[n].orb=[.76,ns+.12,.13];if(gr=='wide'||gr=='tall')MODERN[n].bars=[0,gr=='wide'?.47:.36,Y(gr=='wide'?.48:.38),Y(.95),gr=='wide'?13:9];if(ty=='pickup')MODERN[n].bedm=1;
+/* заводський вигляд: чистий колір, візерунки лишаються в гаражі; смуги й ралійні лівреї на місці */
+const c_=CARS.find(c=>c.n==n);if(c_.sk&&![0,1,2].includes(c_.sk[3])&&!/Ралі/.test(n))c_.sk=[c_.sk[0],c_.sk[1],c_.sk[2]==4?2:c_.sk[2],0]}
 for(const c of CARS){const m=MODERN[c.n];if(!m)continue;const g=m.g,zA=g[g.length-1][0],pk=g.reduce((a,b)=>b[1]>a[1]?b:a);Object.assign(c.r,{m:1,hb:m.t[4][1]-.05,hh:m.t[6][1]-.09,hn:m.t[7][1]-.07,ht:m.t[2][1]-.04,rh:pk[1]-.04,wb:zA-.05,sk_:0,rf:g[g.length-2][0],rr:g[1][0],gb:g[0][0],wr:m.rw/.87},m)}
 /* машини від ChatGPT: [назва, колір, ширина, довжина, висота, дах, салон, колесо, спойлер, характеристики]. Розміри й деталі з його коду, дах посаджено на кузов */
 const GPT=[['BMW M5 F90',0x18202a,1.95,4.95,1.42,.66,2.05,.39,0,[1.06,1.05,1.02,1.05]],['Mercedes-AMG C63',0x202020,1.91,4.75,1.4,.65,1.95,.38,0,[1.05,1.06,1.01,1.04]],['Audi RS7',0x252525,1.96,5,1.38,.67,2.25,.4,1,[1.06,1.05,1,1.05]],['Nissan GT-R R35',0x173e75,1.9,4.65,1.32,.62,1.85,.41,1,[1.07,1.08,1.04,1.05]],['Toyota GR Supra',0xff7200,1.87,4.38,1.28,.6,1.7,.4,1,[1.04,1.04,1.07,1.04]],['Porsche 911 Turbo',0xb7b7b7,1.9,4.53,1.3,.65,1.75,.4,1,[1.07,1.08,1.07,1.07]],['Ford Mustang GT',0x171717,1.92,4.82,1.37,.65,1.85,.4,1,[1.05,1.05,.97,.98]],['Dodge Charger',0x8c1010,1.98,5.05,1.43,.68,2,.4,0,[1.06,1.08,.94,.95]],['Lamborghini Huracan',0xffd000,1.92,4.45,1.16,.49,1.65,.42,1,[1.1,1.08,1.07,1.07]],['Chevrolet Camaro SS',0x252525,1.93,4.78,1.35,.62,1.75,.4,1,[1.05,1.06,.98,.99]]];
@@ -968,8 +1018,8 @@ return{sec:Array.from({length:26},(_,i)=>{const z=q.zR+(q.zF-q.zR)*i/25;return[z
 function modernBody(q,A){const{b,cp,Rr,c,k,chrome,lamp,hero,dy,g,glass,disc}=A,{W,zF,zR,zf,zr,rw}=q,y0=q.y0+dy,Ra=rw+.05,ss=(a,b_,x)=>{const t=clamp((x-a)/(b_-a),0,1);return t*t*(3-2*t)},
 T0=mono(q.t),H0=mono(q.g),zA=q.g[q.g.length-1][0],zD=q.g[0][0],top=z=>T0(z)+dy,gt=z=>H0(z)+dy,bump=(z,zw)=>Math.max(0,1-((z-zw)/(Ra+.28))**2)**1.5,
 wd=z=>{const f=ss(zf-.1,zF,z),r=ss(zr+.1,zR,z);return W*(.955-.085*f*f-.06*r*r)+W*.045*Math.max(bump(z,zf),bump(z,zr)*1.1)},
-pr=y=>1-.055*((y-dy-.6)/.36)**2*(y-dy<.6?1:.8),side=(z,y)=>wd(z)*pr(y),
-front=(x,y)=>zF-.34*Math.abs(x/W)**2.7-.16*Math.max(0,(y-dy-.52)/.3)**2-.1*Math.max(0,(.34-(y-dy))/.2)**2,rear=(x,y)=>zR+.24*Math.abs(x/W)**3+.1*Math.max(0,(y-dy-.72)/.28)**2+.22*Math.max(0,(.42-(y-dy))/.25)**1.5,
+ys=q.ys||1,yr=q.yr||1,pr=y=>1-.055*(((y-dy)/yr-.6)/.36)**2*((y-dy)/yr<.6?1:.8),side=(z,y)=>wd(z)*pr(y),
+front=(x,y)=>zF-.34*Math.abs(x/W)**2.7-.16*Math.max(0,((y-dy)/ys-.52)/.3)**2-.1*Math.max(0,(.34-(y-dy)/ys)/.2)**2,rear=(x,y)=>zR+.24*Math.abs(x/W)**3+.1*Math.max(0,((y-dy)/yr-.72)/.28)**2+.22*Math.max(0,(.42-(y-dy)/yr)/.25)**1.5,
 bend=(x,y,z)=>z+(front(x,y)-zF)*ss(zf+Ra+.02,zF,z)+(rear(x,y)-zR)*ss(zr-Ra-.02,zR,z),
 fen=q.fen||0,tb=(x,z)=>{const w=wd(z),u=Math.abs(x)/w,f=fen*Math.max(bump(z,zf),bump(z,zr)*.5)*Math.exp(-(((u-.76)/.17)**2));return top(z)+f-.035*u*u-.012*Math.exp(-(((u-.42)/.07)**2))*ss(zA,zA+.3,z)},
 geo=(V_,I)=>{const G_=new T.BufferGeometry();G_.setAttribute('position',new T.Float32BufferAttribute(V_,3));G_.setIndex(I);G_.computeVertexNormals();return G_};
@@ -977,7 +1027,7 @@ geo=(V_,I)=>{const G_=new T.BufferGeometry();G_.setAttribute('position',new T.Fl
 const zs=[];const n=hero?84:40;for(let i=0;i<=n;i++)zs.push(zR+(zF-zR)*i/n);for(const w of[zf,zr])for(const e of[-1,1]){zs.push(w+e*Ra*.9995,w+e*(Ra+.004));for(const a of[.3,.6,.9,1.2])zs.push(w+e*Ra*Math.cos(a))}zs.sort((a,b_)=>a-b_);
 const yb=z=>{for(const w of[zf,zr])if(Math.abs(z-w)<Ra)return Math.max(y0,rw+Math.sqrt(Ra*Ra-(z-w)**2));return y0+.06*ss(zF-.3,zF,z)+.1*ss(zR+.45,zR,z)};
 const sect=z=>{const w=wd(z),lo=yb(z),t=tb(w*.86,z),ys=Math.max(lo+.035,t-.085),o=[[side(z,lo)-.05,lo],[side(z,lo+.012)-.006,lo+.004]];const q_=hero?12:6;for(let i=0;i<=q_;i++){const y=lo+.02+(ys-lo-.02)*i/q_;o.push([side(z,y),y])}const xs=side(z,ys),xt=w*.86;for(const a of[.35,.75,1.15])o.push([xt+(xs-xt)*Math.cos(a),ys+(t-ys)*Math.sin(a)]);for(const u of[.86,.76,.66,.56,.46,.38,.25,0])o.push([w*u,tb(w*u,z)]);return o};
-const V_=[],I=[];let m=0;const rows=zs.map(z=>{const s=sect(z);m=s.length;return s});for(const e of[1,-1]){const o=V_.length/3;rows.forEach((s,i)=>s.forEach(([x,y])=>V_.push(e*x,y,bend(x,y,zs[i]))));for(let i=0;i<rows.length-1;i++)for(let j=0;j<m-1;j++){if(j>=m-7&&zs[i]>zD+.3&&zs[i+1]<.7)continue;const a=o+i*m+j,b_=a+1,d=a+m,f=d+1;e>0?I.push(a,b_,d,b_,f,d):I.push(a,d,b_,b_,d,f)}}
+const V_=[],I=[];let m=0;const rows=zs.map(z=>{const s=sect(z);m=s.length;return s});for(const e of[1,-1]){const o=V_.length/3;rows.forEach((s,i)=>s.forEach(([x,y])=>V_.push(e*x,y,bend(x,y,zs[i]))));for(let i=0;i<rows.length-1;i++)for(let j=0;j<m-1;j++){if(j>=m-7&&!q.open&&zs[i]>zD+.3&&zs[i+1]<Math.min(.7,zA-.1))continue;const a=o+i*m+j,b_=a+1,d=a+m,f=d+1;e>0?I.push(a,b_,d,b_,f,d):I.push(a,d,b_,b_,d,f)}}
 mesh(geo(V_,I),c,0,0,0,b);
 for(const[i,fn,e]of[[rows.length-1,front,1],[0,rear,-1]]){const s=rows[i],K=10,v=[],ix=[];s.forEach(([x,y])=>{for(let k_=-K;k_<=K;k_++){const X=x*k_/K;v.push(X,y,fn(X,y))}});const w=2*K+1;for(let j=0;j<s.length-1;j++)for(let k_=0;k_<w-1;k_++){const a=j*w+k_,d=a+w;e>0?ix.push(a,a+1,d,a+1,d+1,d):ix.push(a,d,a+1,a+1,d,d+1)}mesh(geo(v,ix),c,0,0,0,b)}
 /* латка між двома лініями, покладена на поверхню */
@@ -1000,10 +1050,12 @@ if(q.air)mesh(patch(SD(s,.01),[[zr+Ra+.04,.4],[dz0+.12,.5]],[[zr+Ra+.1,.74],[dz0
 for(const w of[zf,zr]){const wl=new T.CylinderGeometry(Ra-.002,Ra-.002,.42,hero?22:10,1,true,-Math.PI/2,Math.PI).rotateZ(Math.PI/2).rotateX(0);const P_=wl.attributes.position,ar=[];const v=[],ix=[],N_=hero?18:8;for(let i=0;i<=N_;i++){const a=Math.PI*i/N_;for(const x of[W*.97-.04,W*.97-.5])v.push(s*x,rw+Math.sin(a)*Ra*.995,w+Math.cos(a)*Ra*.995)}for(let i=0;i<N_;i++){const a=i*2;ix.push(a,a+1,a+2,a+1,a+3,a+2,a,a+2,a+1,a+1,a+2,a+3)}mesh(geo(v,ix),0x08080a,0,0,0,b)}}
 if(q.bars)for(let i=-q.bars[4]+1;i<q.bars[4];i+=2){const x=Math.abs(i)/q.bars[4]*q.bars[1];line(FR(i<0?-1:1,.02),[x,q.bars[2]],[x,q.bars[3]-.03*x],.013,[0,0,1],chrome,null,1)}
 {const fl=new T.BoxGeometry(W*1.75,.05,zF-zR-.55);mesh(fl,0x0a0a0c,0,y0+.03,(zF+zR)/2,b)}
+if(q.bedm)mesh(patch(TP(1,.014),[[-W*.8,zR+.14],[W*.8,zR+.14]],[[-W*.8,zD-.06],[W*.8,zD-.06]],[0,1,0]),0x0c0d10,0,0,0,b);
+const SEC=()=>Array.from({length:26},(_,i)=>{const z=zR+(zF-zR)*i/25;return[z,wd(z),y0,top(z)]});if(q.open)return{sec:SEC(),top,side};
 /* скло й дах: один купол, на нього лягають вікна */
 const bw=z=>wd(z)*.885,hs=z=>Math.max(top(z)-.03,gt(z)-.055),base=z=>top(z)-.045,tw=z=>bw(z)+(W*.645-bw(z))*clamp((gt(z)-top(z))/.4,0,1),gs=(z,y)=>bw(z)+(tw(z)-bw(z))*clamp((y-base(z))/Math.max(.02,hs(z)-base(z)),0,1),gT=(x,z)=>{const u=clamp(Math.abs(x)/Math.max(.1,tw(z)),0,1);return gt(z)+.012-.03*u*u-.03*Math.max(0,(u-.85)/.15)**2};
 {const v=[],ix=[],nz=hero?44:18,S_=z=>{const o=[];for(let i=0;i<=5;i++){const y=base(z)+(hs(z)-base(z))*i/5;o.push([gs(z,y),y])}for(const u of[.985,.94,.85,.7,.5,.25,0])o.push([tw(z)*u,Math.max(hs(z),gT(tw(z)*u,z))]);return o};let w=0;for(const e of[1,-1]){const o0=v.length/3;for(let i=0;i<=nz;i++){const z=zD+(zA-zD)*i/nz,s=S_(z);w=s.length;for(const[x,y]of s)v.push(e*x,y,z)}for(let i=0;i<nz;i++)for(let j=0;j<w-1;j++){const a=o0+i*w+j,d=a+w;e>0?ix.push(a,a+1,d,a+1,d+1,d):ix.push(a,d,a+1,a+1,d,d+1)}}mesh(geo(v,ix),c,0,0,0,cp)}
-const peak=q.g.reduce((a,b_)=>b_[1]>a[1]?b_:a)[0],zB=q.g[q.g.length-2][0]+.06,zC=q.g[1][0]+(peak-q.g[1][0])*.42,GS_=(s,o=.008)=>(z,y)=>[s*(gs(z,y)+o),y,z],GT=(s,o=.01)=>(x,z)=>[s*x,gT(x,z)+o,z],win=ge=>glass(ge,0x0b1016,.93,0,0,0);
+const peak=q.g.reduce((a,b_)=>b_[1]>a[1]?b_:a)[0],zB=q.g[q.g.length-2][0]+.06,zC=q.zc||q.g[1][0]+(peak-q.g[1][0])*.42,GS_=(s,o=.008)=>(z,y)=>[s*(gs(z,y)+o),y,z],GT=(s,o=.01)=>(x,z)=>[s*x,gT(x,z)+o,z],win=ge=>glass(ge,0x0b1016,.93,0,0,0);
 {const a=.06,f=z=>Math.max(.05,tw(z)-a);win(patch(GT(1),[[-f(zA-.07),zA-.05],[0,zA-.03],[f(zA-.07),zA-.05]],[[-f(zB),zB],[0,zB+.03],[f(zB),zB]],[0,1,1],hero?18:8,hero?12:5));win(patch(GT(1),[[-f(zD+.12)*.94,zD+.1],[0,zD+.07],[f(zD+.12)*.94,zD+.1]],[[-f(zC)*.95,zC],[0,zC-.03],[f(zC)*.95,zC]],[0,1,-1],hero?18:8,hero?12:5))}
 for(const s of[1,-1]){const up=z=>hs(z)-.035,lo=z=>top(z)+.022,z1=zA-.3,z0=zD+(q.g[1][0]-zD)*.72,mid=(zB+zD)/2-.02,sp=(a,b_)=>{const A_=[],B_=[],n_=10;for(let i=0;i<=n_;i++){const z=a+(b_-a)*i/n_,l=lo(z);A_.push([z,l]);B_.push([z,Math.max(l+.004,up(z))])}win(patch(GS_(s),A_,B_,[s,.3,0],hero?22:9,hero?5:3))};sp(mid+.035,z1);sp(z0,mid-.035);
 const hm=new T.BufferGeometry();mesh(patch((z,y)=>[s*(gs(z,y)+.012),y,z],[[z0,lo(z0)-.02],[mid,lo(mid)-.02],[z1,lo(z1)-.02]],[[z0,lo(z0)-.006],[mid,lo(mid)-.006],[z1,lo(z1)-.006]],[s,.2,0],20,1),chrome,0,0,0,cp)}
@@ -1216,7 +1268,7 @@ if(has.has('es'))for(const x of[-1,1]){rod(x*(W+.09),y0-.02,wb-.1,x*(W+.09),y0-.
 if(has.has('stacks'))for(const x of[-1,1]){rod(x*(W-.14),hb,cr-.26,x*(W-.14),rh+.14,cr-.26,.085,chrome);disc(.06,0x0b0b0c,x*(W-.14),rh+.15,cr-.26).rotation.x=Math.PI/2}
 /* кабіна */
 for(const x of[-1,1]){q.m?mirror(x,W*.9,hb+.17,wb-.16):mirror(x,W*(1-(1-ws)*.3)+.02,hb+.13,wb-.12);
-if(q.m){}else if(!q.open){const bub=q.gh=='bubble'?.76:q.gh=='dome'?.92:1;if(q.gh!='dome'){rod(x*W*.8*bub,hb-.02,wb-.04,x*W*.64*bub,rh-.04,cf,.038,c,cp);rod(x*W*.64*bub,rh-.04,cr,x*W*.77*bub,q.bed?hb:ht,gb+.06,q.tail=='blunt'?.085:.055,c,cp)}rod(x*W*.76*bub,hb,(cf+cr)/2-.12,x*W*.66*bub,rh-.05,(cf+cr)/2-.12,.03,k,cp)}
+if(q.m&&!q.open){}else if(!q.open){const bub=q.gh=='bubble'?.76:q.gh=='dome'?.92:1;if(q.gh!='dome'){rod(x*W*.8*bub,hb-.02,wb-.04,x*W*.64*bub,rh-.04,cf,.038,c,cp);rod(x*W*.64*bub,rh-.04,cr,x*W*.77*bub,q.bed?hb:ht,gb+.06,q.tail=='blunt'?.085:.055,c,cp)}rod(x*W*.76*bub,hb,(cf+cr)/2-.12,x*W*.66*bub,rh-.05,(cf+cr)/2-.12,.03,k,cp)}
 else{rod(x*W*.78,hb-.02,wb,x*W*.66,hb+.42,wb-.3,.04,k,cp);mesh(torus(.2,.04,Math.PI),chrome,x*.4,hb+.04,cr,cp)}}
 if(q.open){rod(-W*.66,hb+.42,wb-.3,W*.66,hb+.42,wb-.3,.035,k,cp);screen(W*.72,.34,hb+.2,wb-.62);slab(W*1.3,.05,1.25,k,0,hb+.012,(wb+cr)/2-.2);
 if(has.has('humps'))for(const x of[-.4,.4])body([[gb-.3,.04,ht-.06,ht,2],[cr-.35,.2,ht-.1,hb+.16,2],[cr-.04,.21,ht-.1,hb+.2,2],[cr+.02,.1,ht-.1,hb+.06,2]],c,x,cp)}
@@ -1238,17 +1290,18 @@ if(has.has('duck')&&q.m)body([[zR+.1,W*.74,ht+.0,ht+.1,3],[zR+.2,W*.79,ht-.04,ht
 if(has.has('lip'))slab(W*1.6,.05,.17,c,0,ht+.04,zR+.17,Rr);
 if(has.has('whale')){for(const x of[-1,1])slab(.1,.22,.3,k,x*W*.5,ht+.07,zR+.34,Rr);slab(W*1.7,.07,.62,c,0,ht+.21+rw*.02,zR+.24,Rr);slab(W*1.7,.09,.08,k,0,ht+.25+rw*.02,zR-.06,Rr)}
 const onRoof=!q.open&&cr-zR<.85;
-if(has.has('roofwing')){slab(W*1.35,.055,.34,has.has('twotone')?acc:c,0,rh+.06+rw*.02,cr-.18,Rr);for(const x of[-1,1])slab(.05,.1,.22,k,x*W*.5,rh+.02,cr-.1,Rr)}
-for(const[n_,up,wd]of[['wing',.3,1.75],['bigwing',.52,2.02]])if(has.has(n_)){const wy=(onRoof?rh+up*.55:ht+up)+rw*.04,wz=onRoof?cr-.2:zR+.28;for(const x of[-1,1]){rod(x*W*.55,onRoof?rh-.04:ht-.06,wz+.12,x*W*.55,wy,wz,.035,k,Rr);slab(.05,.24,.5,acc,x*W*wd/2,wy,wz,Rr)}slab(W*wd,.055,.4,k,0,wy,wz,Rr);slab(W*wd,.035,.13,c,0,wy+.07,wz-.18,Rr)}
+if(has.has('roofwing')&&q.m&&q.zc){const z=q.zc-.12;slab(W*1.3,.04,.36,c,0,rh-.005+rw*.02,z,Rr)}else if(has.has('roofwing')){slab(W*1.35,.055,.34,has.has('twotone')?acc:c,0,rh+.06+rw*.02,cr-.18,Rr);for(const x of[-1,1])slab(.05,.1,.22,k,x*W*.5,rh+.02,cr-.1,Rr)}
+for(const[n_,up,wd]of[['wing',.3,1.75],['bigwing',.52,2.02]])if(has.has(n_)){const wy=(onRoof?rh+up*.55:ht+up*(q.m?.8:1))+rw*.04,wz=onRoof?cr-.2:zR+.28;for(const x of[-1,1]){rod(x*W*.55,onRoof?rh-.04:ht-.06,wz+.12,x*W*.55,wy,wz,.035,k,Rr);slab(.05,.24,.5,acc,x*W*wd/2,wy,wz,Rr)}slab(W*wd,.055,.4,k,0,wy,wz,Rr);slab(W*wd,.035,.13,c,0,wy+.07,wz-.18,Rr)}
 if(has.has('splitter')){slab(W*1.86,.045,.34,k,0,y0-.07,zF-.12,F);for(const x of[-1,1])slab(.04,.14,.3,acc,x*W*.93,y0,zF-.12,F)}
 if(has.has('canards'))for(const x of[-1,1])for(let i=0;i<2;i++)slab(.3,.025,.16,k,x*(W*.92),y0+.16+i*.12,zF-.3-i*.05,F).rotation.z=x*.35;
 if(has.has('diffuser')){slab(W*1.6,.06,.34,k,0,y0-.06,zR+.14);for(let i=-2;i<=2;i++)slab(.035,.17,.3,k,i*W*.3,y0-.03,zR+.08)}
 if(has.has('bull')){for(const x of[-.55,.55])rod(x,y0-.05,zF+.12,x,hn+.06,zF+.12,.055,gun);for(const y of[y0+.1,hn-.02])rod(-W*.85,y,zF+.14,W*.85,y,zF+.14,.05,gun)}
 if(has.has('rollbar')){for(const x of[-1,1])rod(x*(W-.2),hb,cr-.5,x*(W-.3),rh-.14,cr-.32,.055,k);rod(-W+.3,rh-.14,cr-.32,W-.3,rh-.14,cr-.32,.055,k);for(let i=0;i<4;i++)disc(.085,lamp,-.36+i*.24,rh-.02,cr-.3)}
 const roofZ=(cf+cr)/2;
-if(has.has('rails'))for(const x of[-1,1]){rod(x*W*.5,rh+.13,cf-.05,x*W*.5,rh+.13,cr+.05,.035,chrome,cp);for(const z of[cf-.12,cr+.12])rod(x*W*.5,rh+.02,z,x*W*.5,rh+.13,z,.025,k,cp)}
-if(has.has('rack')){for(const x of[-1,1])rod(x*W*.52,rh+.12,cf-.05,x*W*.52,rh+.12,cr+.05,.028,gun,cp);for(let i=0;i<4;i++){const z=cf-.08+(cr-cf+.16)*i/3;rod(-W*.52,rh+.12,z,W*.52,rh+.12,z,.022,gun,cp)}}
-if(has.has('suitcase')){slab(.7,.26,.5,0x8a5a2b,0,rh+.27,roofZ,cp);for(const x of[-.2,.2])slab(.06,.27,.52,0x3b2616,x,rh+.27,roofZ,cp)}
+const rB=q.m&&!q.gpt&&!q.open?q.g[2][0]:cr,rU=q.m?-.05:0;
+if(has.has('rails'))for(const x of[-1,1]){rod(x*W*.5,rh+.13+rU,cf-.05,x*W*.5,rh+.13+rU,rB+.05,.035,chrome,cp);for(const z of[cf-.12,rB+.12])rod(x*W*.5,rh-.03,z,x*W*.5,rh+.13+rU,z,.025,k,cp)}
+if(has.has('rack')){for(const x of[-1,1])rod(x*W*.52,rh+.12+rU,cf-.05,x*W*.52,rh+.12+rU,rB+.05,.028,gun,cp);for(let i=0;i<4;i++){const z=cf-.08+(rB-cf+.16)*i/3;rod(-W*.52,rh+.12+rU,z,W*.52,rh+.12+rU,z,.022,gun,cp)}}
+if(has.has('suitcase')){slab(.7,.26,.5,0x8a5a2b,0,rh+.27+rU,roofZ,cp);for(const x of[-.2,.2])slab(.06,.27,.52,0x3b2616,x,rh+.27+rU,roofZ,cp)}
 if(has.has('roofbox'))body([[roofZ-.8,.16,rh+.14,rh+.24,2],[roofZ-.3,.44,rh+.12,rh+.44,2.6],[roofZ+.4,.42,rh+.12,rh+.42,2.6],[roofZ+.8,.14,rh+.16,rh+.26,2]],k,0,cp);
 if(has.has('xmas')){const z0=roofZ+.15;mesh(new T.CylinderGeometry(.07,.07,.3,8).rotateX(Math.PI/2),0x5a3b22,0,rh+.34,z0+.72,cp);for(const[r_,h_,dz]of[[.42,.75,.28],[.33,.68,-.14],[.22,.6,-.56]])mesh(new T.ConeGeometry(r_,h_,10).rotateX(-Math.PI/2),0x1b7343,0,rh+.34,z0+dz,cp);for(let i=0;i<10;i++)disc(.04,[0xff3b3b,0xffd23f,0x35b6ff,0xff5ce1][i%4],Math.sin(i*2.4)*(.3-i*.022),rh+.4+Math.cos(i*2.4)*(.26-i*.02),z0+.55-i*.12,1,1,cp);for(const z of[z0+.45,z0-.3])slab(W*1.1,.03,.07,k,0,rh+.6,z,cp)}
 if(has.has('gifts'))for(const[x,z,w_,h_,c1,c2]of[[-.22,.1,.42,.34,0xd7191c,0xffd23f],[.27,-.05,.36,.46,0x1565c0,0xffffff],[.02,-.42,.34,.26,0x2e7d32,0xd7191c]]){slab(w_,h_,w_,c1,x,rh+.05+h_/2,roofZ+z,cp);slab(w_+.02,h_+.02,.08,c2,x,rh+.05+h_/2,roofZ+z,cp);slab(.08,h_+.02,w_+.02,c2,x,rh+.05+h_/2,roofZ+z,cp)}
@@ -1267,7 +1320,7 @@ mesh(torus(.17,.028),k,0,.63,.4,cp);rod(0,.25,.76,0,.6,.42,.025,chrome,cp);box(.
 if(CARS[br].x){const X=new Set(CARS[br].x.split(' '));if(X.has('fin'))mesh(rbox(.035,.5,1.3,.015),acc,0,1.14,-1.55,b);if(X.has('tee')){box(1.3,.035,.2,k,0,1.18,-1.75);box(.04,.34,.1,k,0,1,-1.75)}if(X.has('canards'))for(const x of[-1,1])for(let i=0;i<2;i++)box(.3,.025,.18,acc,x*(sh>=13?.95:.42),.42+i*.12,2.5-i*.2,F).rotation.z=x*.3;if(X.has('pods'))for(const x of[-1,1])box(.05,.3,1.1,acc,x*1.04,.52,-.3);if(X.has('scoop'))mesh(rbox(.24,.22,.5,.08),acc,0,1.28,-.62,b);if(X.has('lights'))for(let i=0;i<4;i++)mesh(new T.CylinderGeometry(.08,.08,.06,12).rotateX(Math.PI/2),lamp,-.33+i*.22,.52,2.74,F,{emissive:lamp})}
 g.seat=[hy,hz];g.head=pilot({suit,suit2,helm,hd,vis,hm,hs,num,name},0,hero);g.head.position.set(0,hy,hz);if(NY.on()&&!(window.GX&&GX.mi>=0))NY.dress(g,CARS[br]);g.add(g.head);
 if(DEC[sh]){if(hero||!LITE)carDecals({c,acc,num,name,stick,hero:hero&&!LITE,car:CARS[br].n},sh,b,F,Rr,rw)}else{const dm=new T.MeshBasicMaterial({transparent:true,map:tex(512,512,x=>{x.scale(4,4);x.textAlign='center';x.fillStyle='#fff';x.strokeStyle='#000';x.lineJoin='round';x.lineWidth=7;x.font="62px 'Russo One',sans-serif";x.strokeText(num,64,84);x.fillText(num,64,84);x.lineWidth=4;x.font="18px 'Russo One',sans-serif";const t=name||CARS[br].n;x.strokeText(t,64,111,122);x.fillText(t,64,111,122);if(stick)sticker(x,stick,64,19)})});dm.userData.own=true;
-if(CARS[br].r&&CARS[br].r.m){const q=CARS[br].r,z=(q.rf+q.rr)/2-.1;top=[mono(q.g)(z)+.012+(o.low==1?-.06:o.low==2?.14:0),z]}
+if(CARS[br].r&&CARS[br].r.m&&!CARS[br].r.open){const q=CARS[br].r,z=(q.rf+q.rr)/2-.1;top=[mono(q.g)(z)+.012+(o.low==1?-.06:o.low==2?.14:0),z]}
 if(roofed&&top[0]>1){cp.add(new T.Mesh(new T.PlaneGeometry(.6,.6).rotateX(-Math.PI/2).rotateY(Math.PI).translate(0,top[0]+.02,top[1]),dm))}
 b.add(new T.Mesh(merge([...(roofed&&top[0]>1?[]:[new T.PlaneGeometry(.6,.6).rotateX(-Math.PI/2).rotateY(Math.PI).translate(0,top[0],top[1])]),...[-1,1].map(x=>new T.PlaneGeometry(sh==11?.38:.55,sh==11?.38:.55).rotateY(x*Math.PI/2).translate(x*(side[0]+.014),side[1],side[2]))]),dm));
 }
