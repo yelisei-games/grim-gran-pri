@@ -98,7 +98,7 @@ renderShow = function (dt, W, H, gar) {
     let x = 0, y = 0, w, h; const wide = gar && W > H;
     if (wide) { w = $('garg').offsetLeft; h = H } else { const el = $(gar ? 'gsp' : 'space'); x = el.offsetLeft; y = el.offsetTop - $(gar ? 'garg' : 'menu').scrollTop; w = el.offsetWidth; h = el.offsetHeight }
     poseStep(dt); w = Math.max(160, w); h = Math.max(130, h);
-    const en = showCar.userData.eng, tn = Math.tan(Math.PI / 12), dd = clamp(Math.max((en ? 5.4 : 7.4) * H / (w * 2 * tn), (en ? 4.2 : 3.5) * H / (h * 2 * tn)), en ? 8 : 10.5, 44) * SAL.zoom;
+    const en = showCar.userData.eng, tn = Math.tan(Math.PI / 12), mn = !gar, dd = clamp(Math.max((en ? 5.4 : mn ? 5.5 : 7.4) * H / (w * 2 * tn), (en ? 4.2 : mn ? 2.5 : 3.5) * H / (h * 2 * tn)), en ? 8 : mn ? 8.8 : 10.5, 44) * SAL.zoom;
     SAL.dk += (SAL.door - SAL.dk) * Math.min(1, dt * 4.5); const u = showCar.userData, rq = u.br != null && CARS[u.br].real;
     if (u.doors && rq) { const k = SAL.dk, L = u.doors.doorL, R_ = u.doors.doorR; if (rq.sc) { if (L) L.rotation.x = k * 1.05; if (R_) R_.rotation.x = k * 1.05 } else { if (L) L.rotation.y = -k * 1.08; if (R_) R_.rotation.y = k * 1.08 } }
     const shk = SAL.eng ? (.0016 + SAL.rpm * .004) * Math.sin(performance.now() * .09) : 0;

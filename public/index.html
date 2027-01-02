@@ -2682,7 +2682,7 @@ $('enter').onclick=()=>{audio();MUS.start();chime();thunder();if(ctl==3)startTil
 /* ---------- клавіатура: усе меню без мишки ---------- */
 const kbOn=()=>PC&&cfg.kb!==false,kbSee=()=>{if(kbOn())document.body.classList.add('kb');document.body.classList.remove('ms')};
 const kbShown=e=>e.getClientRects().length>0;
-function kbLayer(){const s=$('splash');if(!s.hidden&&!s.classList.contains('out'))return s;for(const i of['dlg','gx','ctled','pitm','gridbox','ori','bye','invbox','frs','maps','garg','set','prof'])if(kbShown($(i)))return $(i);return!run&&kbShown($('menu'))?$('menu'):null}
+function kbLayer(){const s=$('splash');if(!s.hidden&&!s.classList.contains('out'))return s;for(const i of['dlg','gx','ctled','pitm','gridbox','ori','bye','invbox','frs','maps','garg','set','prof','msh'])if(kbShown($(i)))return $(i);return!run&&kbShown($('menu'))?$('menu'):null}
 const kbList=l=>[...l.querySelectorAll('button,a[href],input:not([type=file]),.mc,.sw b')].filter(e=>!e.disabled&&kbShown(e)&&getComputedStyle(e).visibility!='hidden');
 const kbFirst=l=>{const e={splash:'enter',ctled:'ed_ok',prof:'pf_x',pitm:'pit_fix',gridbox:'gr_go',bye:'by_no',invbox:'inv_yes',menu:'go',set:'s_go'}[l.id],a=kbList(l);return e&&a.includes($(e))?$(e):a.find(x=>x.matches('.last,.on'))||a.find(x=>x.tagName!='INPUT')||a[0]};
 function kbFocus(e){if(!e)return;if(e.tabIndex<0)e.tabIndex=0;e.focus({preventScroll:true});e.scrollIntoView({block:'nearest',inline:'nearest'})}
@@ -2708,4 +2708,4 @@ $('c').addEventListener('webglcontextlost',e=>{e.preventDefault();if(run&&!pause
 $('c').addEventListener('webglcontextrestored',()=>setTimeout(()=>{setWx();stEnv();reflCar=null;applyQ()},50));
 if(document.fonts&&document.fonts.load)document.fonts.load("62px 'Russo One'").then(()=>{showBuild()}).catch(()=>{});
 keep();showBuild();load(cfg.t);applyQ();reset();R.compile(S,C);R.compile(SS,C2);requestAnimationFrame(loop);setTimeout(()=>{try{INTRO.start()}catch(e){console.warn('заставка',e)}SP.p(100,'Готово');$('splash').classList.add('ready')},900);
-</script><script src="/story.js"></script><script src="/real.js"></script><script src="/tune.js"></script><script src="/salon.js"></script></body></html>
+</script><script src="/story.js"></script><script src="/real.js"></script><script src="/tune.js"></script><script src="/salon.js"></script><script src="/menu.js"></script></body></html>

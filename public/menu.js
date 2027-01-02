@@ -1,0 +1,73 @@
+/* ===== головний екран: машина посередині, кілька кнопок знизу, решта по розділах ===== */
+{
+    const mk = (t, id, h) => { const e = document.createElement(t); e.id = id; if (h) e.innerHTML = h; return e }, menu = $('menu'), bar = $('bar');
+    const svg = p => `<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`, IC = {
+        gar: '<path d="M3 16v-4l2.500-5h13l2.500 5v4M3 12h18M5 16v2M19 16v2M7.500 14.200h.01M16.500 14.200h.01"/>', story: '<path d="M12 6c-2-1.500-5-2-8-2v14c3 0 6 .5 8 2 2-1.500 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/>', ev: '<path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4c0 3 1 5 3.500 5M17 6h3c0 3-1 5-3.500 5M12 14v4M8 20h8"/>',
+        fr: '<path d="M9 11a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7zM2.500 20c.5-4 3-6 6.500-6s6 2 6.500 6M16 4.500a3.500 3.500 0 0 1 0 6.300M18 14.500c2 .8 3.200 2.600 3.500 5.500"/>', set: '<path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 4.500v5M6 14.500v5" stroke-width="2.200"/>', eye: '<path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="2.800"/>'
+    };
+    const st = document.createElement('style'); st.textContent = `
+body #menu{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto minmax(120px,1fr) auto auto auto auto!important;grid-template-areas:"bar" "space" "info" "sum" "go" "tabs"!important;gap:8px!important;overflow:hidden!important}
+body.land #menu{grid-template-columns:minmax(0,1fr) minmax(270px,40%)!important;grid-template-rows:auto minmax(0,1fr) auto auto!important;grid-template-areas:"bar bar" "space space" "info sum" "tabs go"!important;column-gap:14px!important}
+#menu #logo,#menu #txt:empty,#menu #hub,#menu>#chips,#menu #nav,#menu #mu_b,#menu #mu_n,#menu #ny_b,#menu #quit,#menu #onl,#menu #carinfo .stats{display:none!important}
+#menu #txt{grid-area:space;align-self:start;justify-self:center;pointer-events:none;margin:0}
+body:not(.look) #space>#cx{display:none!important}
+#menu #bar{gap:8px!important;justify-content:flex-start}#menu #ava{flex:none;width:42px;height:42px}#menu #me{flex:0 1 auto;font-size:14px;line-height:1.25;text-align:left;white-space:pre-line!important;max-height:2.500em;overflow:hidden;text-shadow:0 1px 4px #000;cursor:pointer}#menu #me b{display:block;font-size:16px}#menu #coins{margin-left:auto;height:42px;padding:0 14px!important;font-size:15px;white-space:nowrap}
+#menu .mic{flex:none;width:46px;height:42px;padding:0!important;display:grid!important;place-items:center}.mic svg,#mtabs svg,#msh .mc2 svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.900;stroke-linecap:round;stroke-linejoin:round}
+#menu .mic,#mtabs button,#msum{background:#1a100be0!important;border:1px solid var(--btb,#8a4a1e)!important;border-radius:12px!important;color:#fff;margin:0;width:auto;min-height:0;box-shadow:none}#menu .mic{width:46px}
+#menu #prev,#menu #next{top:46%!important;width:42px!important;height:54px!important;scale:1!important;translate:0 0!important;background:#1a100bb0!important}
+#menu #carinfo{grid-area:info;align-self:end;text-align:center;margin:0}#menu #carinfo h3{margin:0;font-size:clamp(20px,2.600vw,30px)!important;line-height:1.050}#menu #carinfo h3 small{font-size:12px;opacity:.65}body.land #menu #carinfo{text-align:left;padding-left:2px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}body.land #menu #carinfo button{margin:0;padding:8px 14px}
+#mtabs{grid-area:tabs;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:640px;width:100%}body:not(.land) #mtabs{margin:0 auto}#mtabs button{position:relative;height:58px;padding:6px 2px!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:13px;font-weight:600}#mtabs svg{color:#ff9a3c}#mtabs i{position:absolute;right:6px;top:5px;min-width:17px;height:17px;border-radius:9px;background:#ff2d3d;color:#fff;font:700 11px/17px var(--tx,sans-serif);font-style:normal;text-align:center}#mtabs i[hidden]{display:none}
+#msum{grid-area:sum;position:relative;height:52px;padding:0 40px 0 78px!important;text-align:left;overflow:hidden;font-size:12px;line-height:1.250;color:#ffe3c9!important;background-size:0 0!important}#msum u{position:absolute;left:0;top:0;bottom:0;width:68px;background:center/cover}#msum b{display:block;font-size:16px;color:#fff;white-space:nowrap}#msum span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.85}#msum:after{content:'';position:absolute;right:16px;top:50%;width:8px;height:8px;border:solid #ff9a3c;border-width:2px 2px 0 0;transform:translateY(-50%) rotate(45deg)}
+#menu #go{grid-area:go;width:100%!important;max-width:none!important;height:58px;margin:0!important;padding:0!important;font-size:24px!important}body:not(.land) #menu #go,body:not(.land) #msum{max-width:520px;width:100%!important;margin:0 auto!important}
+@media(min-width:1100px) and (min-height:620px){body.land #menu{grid-template-columns:minmax(0,1fr) 400px!important;padding:18px 22px!important}#mtabs button{height:66px;font-size:15px}#menu #go{height:66px}#msum{height:60px}#msum b{font-size:18px}#msum span{font-size:13px}}
+/* огляд машини: лишається тільки машина й кнопки салону */
+body.look #menu #bar,body.look #menu #carinfo,body.look #mtabs,body.look #msum,body.look #menu #go,body.look #menu #txt,body.look #menu #prev,body.look #menu #next{display:none!important}body.look #menu #space{grid-row:1/-1!important;grid-column:1/-1!important}body.look #cx{bottom:6px!important}#mback{display:none;position:fixed;right:14px;top:calc(12px + env(safe-area-inset-top,0px));z-index:16;width:auto;margin:0;padding:10px 18px;border-radius:12px;border:1px solid var(--btb,#8a4a1e);background:#1a100be8;color:#fff;font-weight:600}body.look #mback{display:block}body.rot #mback{position:absolute}
+/* розділи */
+#msh{justify-content:flex-start!important}#msh .hd{display:flex;align-items:center;gap:12px;width:min(100%,920px);margin:0 auto 4px}#msh .hd h2{flex:1;margin:0!important;width:auto!important;font-size:28px!important}#msh .hd button{flex:none;width:46px;height:42px;padding:0;margin:0;font-size:20px}
+#msh .shv{display:grid;gap:10px;width:min(100%,920px);margin:0 auto;text-align:left}body.land #msh .shv{grid-template-columns:1fr 1fr}#msh section{background:#1b120dcc;border:1px solid #ffffff1a;border-radius:14px;padding:10px 12px 12px}#msh h4{margin:0 0 8px;font-size:13px;font-weight:600;color:#ffb978}#msh .ch{display:flex;flex-wrap:wrap;gap:7px}#msh .ch button{width:auto;min-width:0;min-height:0;margin:0;padding:9px 12px;font-size:14px;border-radius:10px!important;background:#2a1b13!important;border:1px solid #ffffff1f!important;color:#fff;flex:1 0 auto}#msh .ch button.on{background:linear-gradient(160deg,var(--or1,#ffa51f),var(--or2,#ff5f1f))!important;border-color:#ffb978!important;font-weight:700}
+#msh .tr{position:relative;display:block;width:100%;height:112px;margin:0;padding:0;border-radius:12px!important;overflow:hidden;background:center/cover;border:1px solid #ffffff26!important;text-align:left;color:#fff}#msh .tr:after{content:'';position:absolute;inset:0;background:linear-gradient(#0000 30%,#0a0705e0)}#msh .tr b{position:absolute;z-index:1;left:12px;bottom:8px;font:italic 800 23px/1 var(--hd,sans-serif);text-transform:uppercase}#msh .tr span{position:absolute;z-index:1;right:10px;bottom:9px;font-size:13px;color:#ffb978}
+#msh .mc2{display:flex;align-items:center;gap:14px;width:100%;min-height:84px;margin:0;padding:14px 16px;text-align:left;border-radius:14px!important;background:#1b120d!important;border:1px solid var(--btb,#8a4a1e)!important;color:#fff;position:relative}#msh .mc2 svg{flex:none;width:34px;height:34px;color:#ff9a3c}#msh .mc2 b{display:block;font-size:19px}#msh .mc2 small{display:block;opacity:.75;font-size:13px;margin-top:2px;line-height:1.300}#msh .mc2 i{position:absolute;right:12px;top:10px;padding:2px 9px;width:auto!important;height:auto!important;border-radius:9px;background:#ff2d3d;font:700 12px/18px var(--tx,sans-serif)}
+#msh .go2{position:sticky;bottom:-10px;z-index:3;width:min(100%,920px);margin:4px auto 0;box-shadow:0 -10px 24px #0e0a07;flex:none;height:54px;padding:0;font-size:21px;font-weight:800;border:0!important;border-radius:12px!important;color:#fff;background:linear-gradient(100deg,var(--or1,#ffa51f),var(--or2,#ff5f1f))!important}body.land #msh .go2{height:48px}`;
+    document.head.append(st);
+
+    /* верхній рядок */
+    const look = mk('button', 'mlook', svg(IC.eye)), set_ = mk('button', 'mset', svg(IC.set)); look.className = set_.className = 'mic'; look.setAttribute('aria-label', 'Оглянути машину'); set_.setAttribute('aria-label', 'Налаштування'); bar.append(look, set_);
+    /* низ екрана */
+    const tabs = mk('div', 'mtabs', [['gar', 'Гараж'], ['story', 'Сюжет'], ['ev', 'Події'], ['fr', 'Друзі']].map(([k, n]) => `<button data-m="${k}">${svg(IC[k])}<span>${n}</span><i hidden></i></button>`).join('')), sum = mk('button', 'msum'); menu.append(tabs, sum);
+    const back = mk('button', 'mback', '✓ Готово'); document.body.append(back);
+    const sh = mk('div', 'msh'); sh.className = 'ov'; document.body.append(sh); let pg = '';
+
+    const PL = n => n + (n % 10 == 1 && n % 100 != 11 ? ' суперник' : n % 10 > 1 && n % 10 < 5 && (n % 100 < 10 || n % 100 > 20) ? ' суперники' : ' суперників'), DN = ['Легко', 'Нормально', 'Важко', 'Легенда'], solo = () => mode == 1 || mode == 3;
+    const sumUI = () => { sum.innerHTML = `<u style="background-image:url('${picURL(cfg.t)}')"></u><b>${TR[cfg.t][0]}</b><span>${[MD[mode], net ? 'з друзями' : solo() ? 'сам на трасі' : PL(count), DN[int(cfg.dif, 4, 1)]].join(' · ')}</span>`; sum.setAttribute('aria-label', 'Налаштувати гонку: ' + TR[cfg.t][0]); badge() };
+    const badge = () => { const S_ = GX.G, d = S_ && !S_.got ? 1 : 0, e = tabs.querySelector('[data-m=ev] i'); e.hidden = !d; e.textContent = '1'; const f = tabs.querySelector('[data-m=fr] i'), n = parseInt($('onl').textContent.replace(/\D+/g, '')) || 0; f.hidden = !n; f.textContent = n };
+    const ch = (k, L, v) => `<div class="ch">${L.map(([i, n]) => `<button data-${k}="${i}" class="${i === v ? 'on' : ''}">${n}</button>`).join('')}</div>`;
+    const sec = (t, h) => `<section><h4>${t}</h4>${h}</section>`;
+    function page(p) {
+        pg = p; let h = `<div class="hd"><h2>${p == 'race' ? 'Гонка' : 'Події'}</h2><button data-x="1" aria-label="Закрити">✕</button></div>`;
+        if (p == 'race') h += '<div class="shv">' + sec('Траса', `<button class="tr" data-trk="1" style="background-image:url('${picURL(cfg.t)}')"><b>${TR[cfg.t][0]}</b><span>Вибрати іншу ›</span></button>`) + sec('Режим', ch('mode', MD.map((n, i) => [i, MI[i] + ' ' + n]), mode)) + sec('Суперники', net ? '<p style="margin:0">Гра з друзями: гравців видно в розділі «Друзі».</p>' : solo() ? '<p style="margin:0">У цьому режимі ви на трасі самі.</p>' : ch('cnt', CNT.map(n => [n, n]), count)) + sec('Складність', ch('dif', DN.map((n, i) => [i, n]), int(cfg.dif, 4, 1))) + sec('Погода', ch('wx', WX.map((w, i) => [i, w.n]), wx) + `<div class="ch" style="margin-top:7px"><button data-wa="1" class="${cfg.wa !== 0 ? 'on' : ''}">🔄 Міняється сама: ${cfg.wa !== 0 ? 'так' : 'ні'}</button></div>`) + sec('Шини', ch('ty', [[0, 'Сухі'], [1, 'Дощ'], [2, 'Злива']], cfg.ty | 0)) + '</div><button class="go2" data-go="1">▶ На старт</button>';
+        else h += '<div class="shv">' + [['day', '<path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-5 0-5-4-2.500-4S12 7 12 7zm0 0c5 0 5-4 2.500-4S12 7 12 7z"/>', 'Щоденне', 'Подарунок дня і завдання за монети', GX.G && !GX.G.got ? 'Подарунок' : ''], ['sea', '<circle cx="12" cy="15" r="5.500"/><path d="M8.500 10.500L5 3h5l2 4 2-4h5l-3.500 7.500"/>', 'Сезон', 'Ліги, очки й нагороди', ''], ['rec', IC.ev, 'Рекорди', 'Найкращі кола на кожній трасі', '']].map(([k, i, n, d, b]) => `<button class="mc2" data-ev="${k}">${svg(i)}<span><b>${n}</b><small>${d}</small></span>${b ? `<i>${b}</i>` : ''}</button>`).join('') + '</div>';
+        const y = sh.scrollTop; sh.innerHTML = h; sh.style.display = 'flex'; sh.scrollTop = y;
+    }
+    const close = () => { sh.style.display = 'none'; pg = '' };
+    sh.onclick = e => {
+        const b = e.target.closest('button'); if (!b) return; const q = b.dataset; audio();
+        if (q.x) return close(); if (q.ev) { close(); return GX.page(q.ev) } if (q.trk) { close(); return $('trk').click() } if (q.go) { close(); return $('go').click() }
+        if (q.mode) mode = +q.mode; if (q.cnt) { count = +q.cnt; setNum() } if (q.ty) cfg.ty = +q.ty; if (q.wx) { autoW = null; tr = null; wx = +q.wx; setWx() } if (q.wa) cfg.wa = cfg.wa === 0 ? 1 : 0;
+        if (q.dif) { let n = 0; while (int(cfg.dif, 4, 1) != +q.dif && n++ < 4) $('dif').onclick() }
+        keep(); labels(); page('race');
+    };
+    const lookSet = v => { document.body.classList.toggle('look', !!v); SAL.zoom = 1; if (!v) { salPal(false); salSpec(false); if (SAL.eng) salEng(0) } dispatchEvent(new Event('resize')) };
+    look.onclick = () => lookSet(1); back.onclick = () => lookSet(0); set_.onclick = () => $('opt2').click(); sum.onclick = () => { audio(); page('race') };
+    tabs.onclick = e => { const b = e.target.closest('[data-m]'); if (!b) return; audio(); const k = b.dataset.m; if (k == 'gar') $('g_open').click(); else if (k == 'story') GX.page('story'); else if (k == 'ev') page('ev'); else $('f_open').click() };
+    /* підписи оновлюються разом із рештою меню */
+    const lab0 = labels; labels = function () { lab0(); $('me').innerHTML = `<b></b>${rankOf()[0]}`; $('me').firstChild.textContent = cfg.name || 'Профіль'; sumUI() };
+    setInterval(() => { if (!run && menu.style.display != 'none') badge() }, 2500);
+    /* те, що прибрано з екрана, лежить у налаштуваннях */
+    const add = (sp, t, f, top) => { const b = document.createElement('button'); b.className = 'o'; b.textContent = t; b.onclick = f; const p = document.querySelector(`[data-sp=${sp}]`); top ? p.prepend(b) : p.append(b); return b };
+    add('ctl', '🎮 Розташувати кнопки на екрані', () => { closeSet(); $('k_open').click() }, 1); add('more', '🎄 Новорічний режим', () => $('ny_b').click(), 1); add('more', '👤 Профіль', () => { closeSet(); $('p_open').click() }, 1);
+    /* клавіша Esc і кнопка «Назад» закривають розділ або огляд */
+    const esc = () => { if (sh.style.display == 'flex') { close(); return true } if (document.body.classList.contains('look')) { lookSet(0); return true } return false };
+    addEventListener('keydown', e => { if (e.code == 'Escape' && !run && esc()) { e.preventDefault(); e.stopImmediatePropagation() } }, true);
+    window.menuBack = esc; $('go').addEventListener('click', () => { if (document.body.classList.contains('look')) lookSet(0) });
+    labels();
+}
