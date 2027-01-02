@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="uk"><head><meta charset="utf-8">
 <script>/* Гра для комп'ютерів. З телефона пускає лише власника за особистим посиланням (?own=ключ, тут лежить тільки його відбиток) */
-(()=>{const ua=navigator.userAgent,phone=/Android|iPhone|iPad|iPod|Mobile/i.test(ua)||/Macintosh/.test(ua)&&navigator.maxTouchPoints>1;if(!phone||window.claude)return;
-let ok=0;try{ok=localStorage.getItem('gp-own')}catch(e){}if(ok=='1')return;const k=new URLSearchParams(location.search).get('own'),no=()=>location.replace('pc.html');
+(()=>{const ua=navigator.userAgent,phone=/Android|iPhone|iPad|iPod|Mobile/i.test(ua)||/Macintosh/.test(ua)&&navigator.maxTouchPoints>1||navigator.maxTouchPoints>0&&matchMedia('(pointer:coarse) and (hover:none)').matches;if(!phone||window.claude)return;
+let ok=0;try{ok=localStorage.getItem('gp-own')}catch(e){}const H='d6beb8fc077eb38a3e6ee9346e9e3a5f30583621cbee0f53f493d4f1fcf14fc2',pass=H.slice(0,12);if(ok==pass)return;const k=new URLSearchParams(location.search).get('own'),no=()=>location.replace('pc.html');
 if(!k||!window.crypto||!crypto.subtle){document.documentElement.style.display='none';no();return}
-document.documentElement.style.display='none';crypto.subtle.digest('SHA-256',new TextEncoder().encode('perun:'+k)).then(b=>{if([...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')=='98726c16a7d610ab6083b83ec02d7ff78b9bc54d532862d785b4f35437a90d5c'){localStorage.setItem('gp-own','1');location.replace(location.pathname)}else no()}).catch(no)})()</script>
+document.documentElement.style.display='none';crypto.subtle.digest('SHA-256',new TextEncoder().encode('perun:'+k)).then(b=>{if([...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')==H){localStorage.setItem('gp-own',pass);location.replace(location.pathname)}else no()}).catch(no)})()</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ПЕРУН GP</title>
 <link rel="manifest" href="/manifest.webmanifest">
