@@ -207,12 +207,12 @@ if((fT-=dt)<=0){fT=.05;hist.push([t,me.x,me.y||0,me.z,me.h,me.st,u,Math.abs(w),a
 if(pend&&t>pend.at){hi={s:pend.s,f:hist.slice(-150)};pend=null}
 /* комбо */
 const dd=dmg[0]+dmg[1]+dmg[2];if(dd>dmg0+2){if(pts>300)cN='Комбо втрачено';pts=0;mul=1;cT=Math.min(cT,.8);dr_=0}dmg0=dd;
-if(Math.abs(w)>2.5&&u>14&&!me.pit){dr_+=Math.abs(w)*u*dt*.5;ers=Math.min(100,ers+9*dt);cT=Math.max(cT,1.2);ev('drift',Math.abs(w)*u*dt*.5)}else if(dr_>0){drag_+=dt;if(drag_>.45){if(dr_>90)pop('💨 Занос '+Math.round(dr_),Math.round(dr_),6);dr_=0;drag_=0}}
+if(Math.abs(w)>2.5&&u>14&&!me.pit){dr_+=Math.abs(w)*u*dt*.25;ers=Math.min(100,ers+9*dt);cT=Math.max(cT,1.2);ev('drift',Math.abs(w)*u*dt*.25)}else if(dr_>0){drag_+=dt;if(drag_>.45){if(dr_>90)pop('💨 Занос '+Math.round(dr_),Math.round(dr_),6);dr_=0;drag_=0}}
 for(const o of ai){const al=(o.x-me.x)*fx+(o.z-me.z)*fz,ac=Math.abs((o.x-me.x)*fz-(o.z-me.z)*fx),rel=u-o.v;if(!o.nr&&Math.abs(al)<4&&ac>1.9&&ac<4.3&&rel>6&&u>20&&mode!=4){o.nr=4;nears++;pop('😱 Впритул!',100,12);ev('near',1)}else if(o.nr>0)o.nr-=dt}
 const r=rank();pcd-=dt;if(t>3&&r<rkB&&mode!=4&&!net){passes+=rkB-r;ev('pass',rkB-r);pop('🏎 Обгін',80,8);pcd=6;rkB=r}else if(t>3&&r<rk0&&mode!=4&&!net&&pcd<=0){pcd=6;pop('🏎 Обгін',60,8)}rk0=r;
 if(STRIP&&me.y>.4&&!me.on)topD+=dt;else if(topD>.7){pop('✈ Стрибок',Math.round(topD*120),15);topD=0}else topD=0;
 events();
-if(cT>0&&(cT-=dt)<=0){pts=0;mul=1;cN=''}if(fc%4==0){const s=cT>0&&(cN||dr_>60)?`<b>${Math.round(pts+dr_)}</b>${dr_>60?'💨 Дрифт':cN}${mul>1?' ×'+mul:''}`:'';if(cmb.innerHTML!=s)cmb.innerHTML=s}
+if(cT>0&&(cT-=dt)<=0){pts=0;mul=1;cN=''}if(fc%4==0){const s=cT>0&&(cN||dr_>60)?`<b>${Math.round(pts+dr_)}</b>${dr_>60?'💨 Дрифт'+(me.dr?' '+Math.round(Math.abs(me.beta)*57.3)+'°':''):cN}${mul>1?' ×'+mul:''}`:'';if(cmb.innerHTML!=s)cmb.innerHTML=s}
 /* бос підлаштовується, щоб боротьба була до фінішу */
 if(mode==5&&ai[0]&&!net){const o=ai[0],g=(me.prog-o.s)*ds;o.k=o.base+clamp(g*.0011,-.07,.05);o.wear=Math.min(o.wear,40);if(g<0&&g>-26&&o.s>me.prog)o.home=clamp(sd*.5,-7,7)}
 if(q&&q.m==0&&!net)for(const o of ai)if(o.f1<2){const rb=clamp((me.prog-o.s)*ds*.0008-(o.s>me.prog?.01:0),-.07,.05);o.k+=rb-num(o.rb);o.rb=rb;o.wear=Math.min(o.wear,30)}
