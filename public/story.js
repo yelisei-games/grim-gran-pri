@@ -191,7 +191,7 @@ const KF=()=>mi>=0?M[mi]:null;
 function cars(){ /* машини сезону й поліції замість ботів */
 cops=[];if(net)return;const q=KF(),swap_=(o,c,op)=>{S.remove(o.m);trash(o.m);o.m=withProxy(car(c,Object.assign({hero:false,suit:0x111111,suit2:op.acc,helm:op.acc,neon:0},op)),c,op.acc,op.br)};
 ai.forEach((o,i)=>{const f=q?(q.boss?1:i):-1;if((o.f1??-1)===f)return;if(f<0){S.remove(o.m);trash(o.m);o.m=botCar(pool.indexOf(o))}else{const T_=FT[f];swap_(o,T_[1],{num:FNUM[f],br:12,acc:T_[2],liv:T_[3],rim:f%8,name:T_[0].toUpperCase(),fin:f%2?0:2})}o.f1=f;if(MOBILE||LITE)o.m.traverse(m=>{m.castShadow=false})});
-ai.forEach(o=>{const f=o.f1??-1;o.role=f==0?'kram':f==1?'lina':'';o.tc=f<0?0:FT[f][2];o.help=o.atk=0});
+ai.forEach(o=>{const f=o.f1??-1;o.role=f==0?'kram':f==1?'lina':'';o.tc=f<0?0:FT[f][2];o.help=o.atk=0;o.chase=undefined});
 if(mode==4)ai.forEach((o,i)=>{o.f1=-1;S.remove(o.m);trash(o.m);const k=copCar(i);o.m=k.g;S.add(o.m);o.key='gx';cops.push(k.lights);if(MOBILE||LITE)o.m.traverse(m=>{m.castShadow=false})})}
 function bots(n){if(lazy){lazy=0;load(cfg.t);applyQ()}return net?n:mode==4?clamp(KF()?count:3,1,4):mode==5?1:n}
 function laps(l){const q=KF();return net||STRIP?l:q?q.l:mode==4?99:mode==5?2:mode==0?cfg.lp||3:l}
@@ -217,8 +217,11 @@ if(cT>0&&(cT-=dt)<=0){pts=0;mul=1;cN=''}if(fc%4==0){const s=cT>0&&(cN||dr_>60)?`
 if(mode==5&&ai[0]&&!net){const o=ai[0],g=(me.prog-o.s)*ds;o.k=o.base+clamp(g*.0011,-.07,.05);o.wear=Math.min(o.wear,40);if(g<0&&g>-26&&o.s>me.prog)o.home=clamp(sd*.5,-7,7)}
 if(q&&q.m==0&&!net)for(const o of ai)if(o.f1<2){const rb=clamp((me.prog-o.s)*ds*.0008-(o.s>me.prog?.01:0),-.07,.05);o.k+=rb-num(o.rb);o.rb=rb;o.wear=Math.min(o.wear,30)}
 /* погоня */
-if(mode==4&&!net){esc_+=dt;const need_=q?q.g:60;let near=99;ai.forEach((o,i)=>{const g=(me.prog-o.s)*ds;near=Math.min(near,Math.hypot(o.x-me.x,o.z-me.z));o.wear=0;o.pit=0;o.home=clamp(sd+(g<4?0:(i-1)*3.2),-8,8);o.k=g<-6?.55:clamp(.85+dif()[1]*.8+esc_*.0012+g*.0022,.7,1.1)});
-arr=clamp(arr+dt*(near<12?(u<14?.36:q&&q.c<2?.09:.13):-.06),0,1);if((sir-=dt)<0){sir=.34;if(near<120)beep(fc%2?740:560,.16)}cops.forEach((g,i)=>{const b=(t*7+i)%2<1;g.children.forEach((m,k)=>m.visible=(k>>1)==(b?1:0))});
+if(mode==4&&!net){esc_+=dt;const need_=q?q.g:60;let near=99;const pv=me.vx*D[me.i].x+me.vz*D[me.i].z,slow=pv<22,top=82+esc_*.12+dif()[1]*25;
+/* переслідування: патрулі тримаються за вами, пригальмували — притискають, наперед не тікають */
+ai.forEach((o,i)=>{const g=(me.prog-o.s)*ds,keep=(slow?[7,6,13,20]:[10,17,24,31])[i%4];near=Math.min(near,Math.hypot(o.x-me.x,o.z-me.z));o.wear=0;o.pit=0;o.home=clamp(sd+(i%4==0?0:i%2?3.5:-3.5),-11,11);
+o.chase=g<-2?Math.max(0,pv-14):clamp(pv+(g-keep)*.9,0,g>45?top+20:top);if(g>170){o.s=me.prog-70/ds;o.v=Math.max(0,pv)}});
+arr=clamp(arr+dt*(near<8.5?(u<14?.36:q&&q.c<2?.09:.13):-.06),0,1);if((sir-=dt)<0){sir=.34;if(near<120)beep(fc%2?740:560,.16)}cops.forEach((g,i)=>{const b=(t*7+i)%2<1;g.children.forEach((m,k)=>m.visible=(k>>1)==(b?1:0))});
 if(fc%6==0)gh.innerHTML=`🚔 Ще ${Math.max(0,Math.ceil(need_-esc_))} с<div class="pb"><i style="width:${arr*100}%"></i></div><small>арешт</small>`}
 else if(fc%10==0){const kr=q&&by('kram');if(kr&&kr.atk)kr.home=clamp(sd*.6,-7,7);const s=!q?(gho?'👻 '+gtx():''):q.m==0?`🎯 Ціль: ${q.g==1?'перше місце':'топ-'+q.g}`:q.m==1?`🎯 ${fmt(PT[q.t]*q.g)}`:q.m==3?`🎯 ${Math.round(score)} / ${q.g}`:q.m==5?'⚔ Дуель з Ліною':'🎯 Не будьте останнім';if(gh.innerHTML!=s)gh.innerHTML=s}
 if(fc%60==0){ev('top',u*3.6);ev('km',odo/1000-(onKm||0));onKm=odo/1000}
