@@ -101,7 +101,7 @@ function realApply(g, c, o, hi, D) {
     const body = g.canopy; g.userData.rp = []; g.userData.br = o.br | 0;
     g.w.forEach((w, i) => {
         const id = 'wheel' + REAL_W[i], at = (hi ? (D.parts[id] && D.parts[id].userData.at) : (D.sets[id] && D.sets[id].at)); if (!at) return;
-        w.piv.position.copy(at);
+        w.piv.position.copy(at); for (const ch of [...w.piv.children]) if (ch !== w.sp) { w.piv.remove(ch); trash0(ch) }
         if (hi) { realClear(w.sp); w.sp.add(D.parts[id].clone(true)) }
         else { const s = D.sets[id], x = realLoMesh(s, s.c, new T.MeshStandardMaterial({ vertexColors: true, roughness: .55, metalness: .3 })); realClear(w.sp); w.sp.add(x) }
     });
