@@ -92,63 +92,100 @@ const CAR=[
 /* змінений у гаражі двигун (номер у ENG) */
 const SWAP=[null,['i4',900,7500,'t'],['i6',850,7800,''],['v8x',800,7200,''],['v8x',750,6800,'s'],['v10',1000,9000,''],['v12',1000,9200,''],['w12',900,7200,''],['w16',900,6800,'t',{tq:1.4}],
 ['b4',850,7200,''],['b6',900,8500,''],['b12',1100,9000,''],['v4',1100,8000,'t'],['v16',900,8000,''],['r2',1100,9000,''],['i8',800,6000,''],['v12',750,4600,'t',{dz:1}],['turbine'],['ev'],['v8x',850,7500,'',{nz:.6,drive:1.1}],['rad',700,3600,''],['one',2500,14000,'']];
+/* турбіни. f: свист від–до (Гц), wh: його гучність, hiss/hf: шум повітря та його тон, up: як швидко розкручується, thr: з яких обертів, bov/bv: скидання тиску */
+const TURBO={small:{f:[3400,6800],wh:.3,hiss:.8,hf:1900,up:3.6,thr:.12,bov:'sigh',bv:.8},big:{f:[900,5200],wh:1,hiss:1.4,hf:1300,up:1.25,thr:.32,bov:'psh',bv:1.5},
+twin:{f:[2200,5200],wh:.14,hiss:1.2,hf:750,up:2.3,thr:.18,bov:'sigh2',bv:1},jdm:{f:[1900,7600],wh:.7,hiss:.8,hf:2400,up:1.9,thr:.28,bov:'flut',bv:1.25},
+rally:{f:[2800,8200],wh:.75,hiss:.9,hf:3000,up:4.5,thr:.04,bov:'chirp',bv:1.5},porsche:{f:[1600,6200],wh:.55,hiss:1.5,hf:2700,up:2,thr:.22,bov:'psh',bv:1.1},
+diesel:{f:[3200,9200],wh:.65,hiss:.45,hf:3400,up:1.5,thr:.1,bov:'',bv:0},f1:{f:[4200,9800],wh:.45,hiss:.25,hf:5200,up:5,thr:0,bov:'',bv:0},retro:{f:[700,4300],wh:1.15,hiss:1.6,hf:1000,up:1,thr:.42,bov:'flut',bv:1.7}};
+const TT={0:['f1'],4:['retro'],12:['f1',{f:[4800,11000]}],13:['f1',{f:[2800,6800],hiss:.8,bov:'sigh',bv:.8}],16:['rally'],18:['small',{bov:'psh',bv:.7,f:[2900,6200]}],19:['twin',{hf:600,wh:.08}],
+23:['small',{f:[2400,5600],wh:.5,hiss:.6}],24:['retro',{f:[850,3800]}],25:['twin',{hf:520,hiss:1.6,wh:.06}],28:['diesel',{f:[2600,7400]}],30:['small',{bov:'psh',bv:1.2,hf:2600,wh:.45}],32:['jdm'],
+33:['jdm',{f:[2600,8800],bv:1.5}],35:['jdm',{f:[1700,6600],two:1.5,up:2.6}],36:['jdm',{f:[1500,5200],hiss:1.1,bov:'psh',bv:.9}],39:['twin',{f:[2500,6000],hiss:1,wh:.18}],43:['porsche',{wh:.32,bv:.8}],
+44:['porsche',{two:.66,f:[1900,7000],wh:.75}],46:['small',{wh:.14,hiss:.45,bv:.4}],47:['rally',{f:[2400,7200]}],48:['small',{bov:'sigh2',bv:1.1,hf:2300}],49:['twin',{f:[2800,6400],hf:950,bv:.7}],
+50:['small',{bov:'flut',bv:.8,f:[3000,7600]}],51:['rally',{f:[3400,9000],bv:1.2}],53:['big',{f:[1100,4200],wh:.55,hiss:.8,bov:'sigh',bv:.6}],56:['f1',{f:[3600,8600],wh:.7}],58:['f1',{f:[3000,7400],hiss:.5}],
+59:['diesel',{f:[2200,6000],wh:.4,hiss:.9}],61:['big',{two:1.26,hiss:2,hf:800,wh:.6}],63:['twin',{bov:'psh',bv:.8,hf:1100}],64:['twin',{f:[2900,6800],hf:1400,wh:.26}],65:['porsche',{hf:1700,f:[1400,5600],hiss:1.7,bv:1.3}],
+66:['big'],67:['porsche',{wh:.85,hiss:1.9,bv:1.6,hf:3100}]};
+/* довжина вихлопної труби (с) за типом мотора */
+const PIPE={v8x:.0128,w16:.0115,w12:.0105,b4:.011,i8:.012,rad:.012,v4:.01,i6:.0092,i5:.0096,i4:.0084,i3:.0088,v6:.008,b6:.0072,v10:.0062,v12:.0056,v16:.007,v8f:.0054,r2:.0066,r4:.0048,b12:.006,one:.0042};
+const THUMP={v8x:8,w16:7,w12:6,b4:7,i8:5,rad:6,v4:4,i6:3,i5:4,i4:3,i3:3,v6:4,b6:4,b12:3,v10:2,v12:2,v16:4,r2:2};
+/* вирівнювання гучності по машинах */
+const TRIM=[1.39,1.25,1.67,1.48,1.27,1.53,1.0,1.52,0.56,0.72,1.7,1.58,1.26,1.12,0.99,1.21,0.71,0.6,0.97,1.11,0.92,0.92,1.12,0.86,0.73,0.59,1.14,0.84,1.0,0.7,0.97,1.1,1.3,0.93,1.16,0.93,0.62,0.99,0.64,0.8,0.79,0.5,0.61,1.08,0.97,1.09,1.23,0.63,0.77,1.11,1.12,0.76,0.73,0.97,1.14,1.42,1.53,1.38,0.78,1.69,1.55,1.1,0.76,0.61,0.88,1.09,1.16,0.97,0.85,0.74,1.06,0.5];
 function rng(s){s=(s%2147483646)+1;return()=>(s=s*16807%2147483647)/2147483647}
 /* повний опис звуку: машина + двигун + запчастини */
 function spec(br,eng,mask){const own=CAR[br]||['i4',900,7000,'',{}],m=eng>0&&SWAP[eng]||own,lay=m[0],R=rng(br*7919+13),v=k=>1+(R()-.5)*k,o=own[4]||{};
  const P=Object.assign({lay,idle:m[1],red:m[2],asp:m[3]||'',seed:br*31+eng+1,body:220,rasp:1700,lp:4200,drive:1.9,nz:.25,dl:0,bg:1,jit:.08,f1:180,dec:6,pop:0,vol:1,tq:1,sq:1,intake:1},BASE[lay]);
  for(const k of['body','rasp','lp','drive','pop','vol','intake','tq'])if(o[k]!=null)P[k]=o[k];
  if(m===own)Object.assign(P,o);else Object.assign(P,m[4]);
- P.body*=v(.22);P.rasp*=v(.28);P.lp*=v(.14);P.f1*=v(.16);P.det=1+(R()-.5)*.14;
+ if(m===own)P.vol*=TRIM[br]||1;P.body*=v(.22);P.rasp*=v(.28);P.lp*=v(.14);P.f1*=v(.16);P.det=1+(R()-.5)*.14;
  mask|=0;if(mask&1&&!P.asp.includes('t'))P.asp+='t';if(mask&2&&!P.asp.includes('s'))P.asp+='s';if(mask&8)P.intake*=2;if(mask&16){P.lp*=1.35;P.drive*=1.3;P.vol*=1.18;P.pop+=.6}
+ const race=P.red>11000;P.pipe=(race?.0036:PIPE[lay]||.008)*v(.3);P.wet=race?.4:.72;P.thump=race?0:THUMP[lay]||0;P.sr=.4*v(.45);
+ if(P.asp.includes('t')){const d=m===own&&TT[br]||[own[3].includes('t')&&TT[br]?TT[br][0]:mask&1?'big':P.dz?'diesel':{w16:'twin',v4:'retro'}[lay]||'jdm'],T=Object.assign({},TURBO[d[0]],d[1]);
+  const k=v(.16);T.f=[T.f[0]*k,T.f[1]*k];T.up*=v(.3);T.hf*=v(.22);T.k=v(.2);if(mask&1&&own[3].includes('t')){T.wh*=1.3;T.bv*=1.25}P.turbo=T}
  return P}
 /* петля з кількох циклів мотора на заданих обертах */
 function loop(x,P,rpm,low){const sr=22050,cyc=120/rpm,nc=Math.max(low?12:6,Math.round((low?1.5:.7)/cyc)),len=Math.round(nc*cyc*sr),cs=len/nc,d=new Float32Array(len),F=LAY[P.lay],C=rng(P.seed),R=rng(P.seed*101+Math.round(rpm));
- const pulse=f1=>{const dec=P.dec/1000,n=Math.ceil(dec*5*sr),p=new Float32Array(n);for(let j=0;j<n;j++){const t=j/sr;p[j]=(1-Math.exp(-t/.0004))*Math.exp(-t/dec)*(Math.sin(6.283*f1*t)+.5*Math.sin(6.283*f1*2.7*t)+.28*Math.sin(6.283*f1*5.3*t)+.6)}return p},
- pl=[pulse(P.f1),pulse(P.f1*P.det)],cg=F.map(()=>1+(C()-.5)*2*P.jit),nN=Math.ceil(P.dec*.0006*sr);
+ const pulse=f1=>{const dec=P.dec/1000,n=Math.ceil(dec*4.5*sr),p=new Float32Array(n);for(let j=0;j<n;j++){const t=j/sr;p[j]=(1-Math.exp(-t/.0003))*Math.exp(-t/dec)*(.75+.7*Math.sin(6.283*f1*t)+.22*Math.sin(6.283*f1*2.43*t+1))}return p},
+ pl=[pulse(P.f1),pulse(P.f1*P.det)],cg=F.map(()=>1+(C()-.5)*2*P.jit),nN=Math.ceil(P.dec*.0022*sr),env=new Float32Array(nN).map((_,j)=>Math.exp(-3.5*j/nN));
  for(let c=0;c<nc;c++){const lope=low&&P.lope?1+P.lope*Math.sin(6.283*c*3/nc)*(R()*.6+.7):1;F.forEach((f,i)=>{const b=f[1]&1,t=(c+f[0]/720+(b?P.dl:0)+(R()-.5)*P.jit*(low?.05:.015))*cs|0;let a=cg[i]*(b?P.bg:1)*(1+(R()-.5)*P.jit*(low?2.4:.8))*lope;if(low&&P.chop&&R()<P.chop)a*=.22;const p=pl[b];
    for(let j=0;j<p.length;j++)d[(t+j+len)%len]+=p[j]*a;
-   for(let j=0;j<nN;j++)d[(t+j+len)%len]+=(R()*2-1)*P.nz*a*(1-j/nN);
-   if(P.dz){let q=0;for(let j=0;j<40;j++){const w=R()*2-1;d[(t+j+len)%len]+=(w-q)*P.dz*a*(1-j/40);q=w}}})}
+   let q=0;for(let j=0;j<nN;j++){q+=((R()*2-1)-q)*.55;d[(t+j+len)%len]+=q*P.nz*a*1.7*env[j]}
+   if(P.dz){let z=0;for(let j=0;j<40;j++){const w=R()*2-1;d[(t+j+len)%len]+=(w-z)*P.dz*a*(1-j/40);z=w}}})}
  let mean=0,rms=0;for(let i=0;i<len;i++)mean+=d[i];mean/=len;for(let i=0;i<len;i++){d[i]-=mean;rms+=d[i]*d[i]}const k=.26/Math.sqrt(rms/len||1);for(let i=0;i<len;i++)d[i]*=k;
  const b=x.createBuffer(1,len,sr);b.getChannelData(0).set(d);return b}
+/* відгук вихлопної труби: відлуння від її кінців дають той самий гул «з труби» */
+function pipe(x,P){const sr=x.sampleRate,n=Math.round(.075*sr),d=new Float32Array(n),R=rng(P.seed*53+7),
+ tap=(at,a,w)=>{const i=Math.round(at*sr);for(let j=-w;j<=w;j++)if(i+j>=0&&i+j<n)d[i+j]+=a*(1-Math.abs(j)/(w+1))/(w+1)};
+ d[0]=1;for(let k=1;k<=7;k++){tap(k*P.pipe*(1+(R()-.5)*.05),(k&1?-1:1)*P.wet*1.5*Math.pow(.66,k),k+1);tap(k*P.pipe*.62,(k&1?-1:1)*P.wet*.6*Math.pow(.6,k),k)}
+ let q=0;for(let i=1;i<n;i++){q+=((R()*2-1)-q)*.2;d[i]+=q*P.wet*.09*Math.exp(-i/(sr*.018))}
+ let e=0;for(let i=0;i<n;i++)e+=d[i]*d[i];const k=1/Math.sqrt(e);for(let i=0;i<n;i++)d[i]*=k;const b=x.createBuffer(1,n,sr);b.getChannelData(0).set(d);return b}
 const clip=(v,a,b)=>v<a?a:v>b?b:v;
 function Engine(x,noise,dest){
  let P=null,live=[],nodes=[],N={},n=0,load=0,boost=0,cut=0,popT=0,lastGas=false,lastGear=1,seedP=rng(5);
  const G=(v,to)=>{const g=x.createGain();g.gain.value=v;g.connect(to);nodes.push(g);return g},
  B=(type,f,q,to,gain)=>{const b=x.createBiquadFilter();b.type=type;b.frequency.value=f;b.Q.value=q;if(gain!=null)b.gain.value=gain;b.connect(to);nodes.push(b);return b},
  O=(type,f,to,t)=>{const o=x.createOscillator();o.type=type;o.frequency.value=f;o.connect(to);o.start(t);live.push(o);nodes.push(o);return o},
- S=(buf,to,t)=>{const s=x.createBufferSource();s.buffer=buf;s.loop=true;s.connect(to);s.start(t);live.push(s);nodes.push(s);return s},
+ S=(buf,to,t,off=0)=>{const s=x.createBufferSource();s.buffer=buf;s.loop=true;s.connect(to);s.start(t,off);live.push(s);nodes.push(s);return s},
  go=(p,v,t,tc=.03)=>p.setTargetAtTime(v,t,tc);
  function clear(){for(const s of live)try{s.stop()}catch(e){}for(const q of nodes)q.disconnect();live=[];nodes=[];N={}}
  function set(p,t){clear();P=p;n=load=boost=cut=popT=0;lastGas=false;
   N.out=G(1,dest);N.amp=G(0,N.out);
   if(p.lay=='ev'){N.lp=B('lowpass',5200,.4,N.amp);N.e=[[1,'sine',.5],[2.01,'triangle',.16],[6.07,'sine',.1],[.5,'sine',.25]].map(([k,ty,v])=>({k,o:O(ty,100*k,G(v,N.lp),t)}));return}
   if(p.lay=='turbine'){N.bp=B('bandpass',700,1.2,N.amp);S(noise,N.bp,t);N.w=G(0,N.out);N.o1=O('sine',900,N.w,t);N.o2=O('sine',1360,G(.4,N.w),t);return}
-  N.lp=B('lowpass',p.lp,.8,N.amp);const pk2=B('peaking',p.rasp,2.2,N.lp,7),pk1=B('peaking',p.body,1.4,pk2,8);
-  const sh=x.createWaveShaper(),c=new Float32Array(1024),k=p.drive;for(let i=0;i<1024;i++){const u=i/511.5-1;c[i]=Math.tanh(k*u*1.4)/Math.tanh(k*1.4)}sh.curve=c;sh.connect(pk1);nodes.push(sh);
+  const lp2=B('lowpass',Math.min(15000,p.lp*1.9),.5,N.amp);N.lp=B('lowpass',p.lp,.75,lp2);
+  const pk2=B('peaking',p.rasp,1.6,N.lp,4.5),pk1=B('peaking',p.body,1.2,pk2,5),shelf=B('lowshelf',150,0,pk1,p.thump),hp=B('highpass',34,.7,shelf);
+  const ir=pipe(x,p),conv=()=>{const c=x.createConvolver();c.normalize=false;c.buffer=ir;nodes.push(c);return c},cv=conv();cv.connect(hp);
+  N.pc=conv();N.pc.connect(B('lowpass',Math.max(2600,p.lp*.8),.6,N.out));
+  const sh=x.createWaveShaper(),c=new Float32Array(1024),k=p.drive*.75;for(let i=0;i<1024;i++){const u=i/511.5-1;c[i]=Math.tanh(k*u*1.4)/Math.tanh(k*1.4)}sh.curve=c;sh.connect(cv);nodes.push(sh);
   const lo=p.idle*1.25,hi=p.red*.76;N.rp=[lo,Math.sqrt(lo*hi),hi];N.loops=N.rp.map((r,i)=>{const g=G(i?0:1,sh);return{g,s:S(loop(x,p,r,i==0),g,t)}});
-  N.in=G(0,N.out);N.ib=B('bandpass',600,1.1,N.in);S(noise,N.ib,t);
-  if(p.asp.includes('t')){N.tw=G(0,N.out);N.to=O('sine',2000,N.tw,t);N.tn=G(0,N.out);N.tb=B('bandpass',2000,9,N.tn);S(noise,N.tb,t)}
-  if(p.asp.includes('s')){N.sw=G(0,N.out);N.sf=B('lowpass',5200,.5,N.sw);N.so=O('sawtooth',400,G(.5,N.sf),t);N.so2=O('sine',800,N.sf,t)}
+  N.in=G(0,N.out);N.ib=B('bandpass',600,1.1,N.in);S(noise,N.ib,t,.13);
+  const T=p.turbo;if(T){N.tw=G(0,N.out);N.tq=B('bandpass',T.f[0],26,N.tw);S(noise,N.tq,t,.31);N.to=O('sine',T.f[0],G(.03,N.tw),t);
+   if(T.two){N.tq2=B('bandpass',T.f[0]*T.two,22,N.tw);S(noise,N.tq2,t,.57)}N.hg=G(0,N.out);N.hb=B('bandpass',T.hf,.9,N.hg);S(noise,N.hb,t,.71)}
+  if(p.asp.includes('s')){N.sw=G(0,N.out);N.so=O('triangle',400,G(.55,N.sw),t);N.so2=O('sine',800,G(.4,N.sw),t);N.sq=B('bandpass',800,18,N.sw);S(noise,N.sq,t,.43)}
   if(p.asp.includes('h')){N.hw=G(0,N.out);N.ho=O('sine',900,N.hw,t)}}
- /* короткий удар шуму: хлопок у вихлоп, скидання турбіни */
- function burst(t,dur,type,f0,f1,q,vol){const s=x.createBufferSource(),f=x.createBiquadFilter(),g=x.createGain();s.buffer=noise;s.loop=true;f.type=type;f.Q.value=q;f.frequency.setValueAtTime(f0,t);f.frequency.exponentialRampToValueAtTime(f1,t+dur);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(f);f.connect(g);g.connect(N.out);s.start(t,seedP()*.8);s.stop(t+dur+.02)}
- function pop(t,onPop,k=1){const v=(.22+seedP()*.3)*k*Math.min(1.4,.6+P.pop*.35);burst(t,.03+seedP()*.05,'lowpass',1400+seedP()*2600,260,1.5,v);burst(t,.09,'bandpass',P.body,P.body*.7,3,v*1.3);if(onPop)onPop(Math.max(0,(t-x.currentTime)*1000))}
- function blow(t){const v=.05*P.tq*(.5+boost);if(P.flut){for(let i=0;i<7;i++)burst(t+i*.052,.04,'bandpass',2600-i*190,1500-i*100,2.5,v*2.2*(1-i*.11))}else burst(t,.38,'bandpass',4200,900,1.6,v*1.7)}
+ /* короткий удар шуму: хлопок у трубу, скидання тиску турбіни */
+ function burst(t,dur,type,f0,f1,q,vol,to,hold){const s=x.createBufferSource(),f=x.createBiquadFilter(),g=x.createGain();s.buffer=noise;s.loop=true;f.type=type;f.Q.value=q;f.frequency.setValueAtTime(f0,t);f.frequency.exponentialRampToValueAtTime(f1,t+dur);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.004);if(hold)g.gain.setValueAtTime(vol*.8,t+dur*hold);g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(f);f.connect(g);g.connect(to||N.out);s.start(t,seedP()*.8);s.stop(t+dur+.02);s.onended=()=>g.disconnect()}
+ function pop(t,onPop,k=1){const v=(.35+seedP()*.4)*k*Math.min(1.4,.6+P.pop*.35);burst(t,.018+seedP()*.03,'lowpass',2200+seedP()*3000,500,.8,v,N.pc);burst(t,.07,'bandpass',P.body,P.body*.65,2,v*1.6,N.pc);if(onPop)onPop(Math.max(0,(t-x.currentTime)*1000))}
+ function blow(t){const T=P.turbo;if(!T||!T.bov)return;const v=.1*T.bv*(.35+boost),k=T.k;
+  if(T.bov=='psh'){burst(t,.55,'bandpass',5400*k,1500*k,.8,v*1.5,0,.3);burst(t,.3,'highpass',4200*k,3000*k,.7,v*.6,0,.4)}
+  else if(T.bov=='sigh')burst(t,.26,'bandpass',2100*k,620*k,1.1,v*1.3)
+  else if(T.bov=='sigh2'){burst(t,.22,'bandpass',1500*k,520*k,1.2,v*1.3);burst(t+.14,.26,'bandpass',1150*k,380*k,1.2,v)}
+  else{const ch=T.bov=='chirp';let at=t,gap=ch?.03:.045;for(let i=0,m=ch?12:9;i<m;i++){const f=(ch?3300:2000)*k*(1-i*.045);burst(at,gap*.72,'bandpass',f,f*.55,ch?5:3.2,v*(ch?2.6:2.4)*(1-i/(m+1)));at+=gap;gap*=ch?1.05:1.12}}}
  function tick(t,dt,s){if(!P)return;if(!s.on){go(N.out.gain,0,t,.05);lastGas=s.gas;lastGear=s.gear;return}go(N.out.gain,1,t,.02);
   const gas=!!s.gas;let want=clip((s.rpm-.2)/.8,0,1);if(s.free)want=gas?.74+.05*Math.sin(t*19):0;
   n+=(want-n)*Math.min(1,dt*(want>n?(s.free?5:10):(s.free?3:8)));load+=((gas?1:0)-load)*Math.min(1,dt*11);const rpm=P.idle+(P.red-P.idle)*n,turbo=P.asp.includes('t');
-  if(P.loops!==0&&s.gear>lastGear&&!s.free&&N.loops){cut=.1;if(P.pop>.4)pop(t+.07,s.pop,.9);if(turbo&&boost>.35)blow(t+.02)}
-  if(lastGas&&!gas&&N.loops){if(turbo&&boost>.3&&n>.35)blow(t);if(P.pop&&n>.45){const k=Math.round(P.pop*(2+seedP()*3));for(let i=0,at=t+.09;i<k;i++){pop(at,s.pop,1-i/(k+2));at+=.05+seedP()*.17}}}
-  lastGas=gas;lastGear=s.gear;boost+=((gas?Math.min(1,n*1.3):0)-boost)*Math.min(1,dt*(gas?2.4:7));cut-=dt;const dip=cut>0?.3:1;
+  const T=P.turbo;
+  if(s.gear>lastGear&&!s.free&&N.loops){cut=.1;if(P.pop>.4)pop(t+.07,s.pop,.9);if(T&&boost>.35)blow(t+.02)}
+  if(lastGas&&!gas&&N.loops){if(T&&boost>.3&&n>.35)blow(t);if(P.pop&&n>.45){const k=Math.round(P.pop*(2+seedP()*3));for(let i=0,at=t+.09;i<k;i++){pop(at,s.pop,1-i/(k+2));at+=.05+seedP()*.17}}}
+  lastGas=gas;lastGear=s.gear;
+  if(T){const w=gas?clip((n-T.thr)/(1-T.thr)*1.1+.12,0,1)*load:0;boost+=(w-boost)*Math.min(1,dt*(w>boost?T.up:5.5))}cut-=dt;const dip=cut>0?.3:1;
   if(P.lay=='ev'){const f=70+900*n;for(const e of N.e)go(e.o.frequency,f*e.k,t,.05);go(N.amp.gain,(.08+.14*n)*(.55+.45*load),t);return}
   if(P.lay=='turbine'){popT+=((.25+.75*n*(.4+.6*load))-popT)*Math.min(1,dt*1.4);go(N.bp.frequency,380+2600*popT,t,.08);go(N.amp.gain,.08+.22*popT,t);go(N.o1.frequency,700+4200*popT,t,.08);go(N.o2.frequency,1070+6100*popT,t,.08);go(N.w.gain,.006+.02*popT,t);return}
   const L=Math.log(rpm),[a,b,c]=N.rp.map(Math.log),w=[0,0,0];if(L<=a)w[0]=1;else if(L>=c)w[2]=1;else{const i=L<b?0:1,q=(L-(i?b:a))/((i?c-b:b-a));w[i]=Math.cos(q*1.5708);w[i+1]=Math.sin(q*1.5708)}
   N.loops.forEach((l,i)=>{go(l.g.gain,w[i],t);go(l.s.playbackRate,clip(rpm/N.rp[i],.4,2.6),t)});
   go(N.lp.frequency,P.lp*(.3+.42*load+.28*n),t,.04);go(N.amp.gain,.18*P.vol*(.5+.5*load)*(.72+.28*n)*dip,t,.02);
   go(N.ib.frequency,350+2200*n,t);go(N.in.gain,.022*P.intake*load*(.3+n),t);
-  if(N.to){const f=1500+6800*boost*(.8+.2*P.det);go(N.to.frequency,f,t,.08);go(N.tb.frequency,f*.96,t,.08);go(N.tw.gain,.011*P.tq*boost*boost,t,.05);go(N.tn.gain,.05*P.tq*boost,t,.05)}
-  if(N.so){const f=rpm*.4*P.det;go(N.so.frequency,f,t);go(N.so2.frequency,f*2.02,t);go(N.sw.gain,.011*P.sq*(.25+n)*(.35+.65*load)*dip,t)}
+  if(N.tw){const f=(T.f[0]+(T.f[1]-T.f[0])*boost)*(1+.012*Math.sin(t*37)+.008*Math.sin(t*91));go(N.tq.frequency,f,t,.05);go(N.to.frequency,f,t,.05);if(N.tq2)go(N.tq2.frequency,f*T.two,t,.05);
+   go(N.tw.gain,.62*T.wh*Math.pow(boost,1.6),t,.05);go(N.hb.frequency,T.hf*(.6+.8*boost),t,.06);go(N.hg.gain,.13*T.hiss*Math.pow(boost,1.3),t,.06)}
+  if(N.so){const f=rpm*P.sr,g=.012*P.sq*(.25+n)*(.35+.65*load)*dip;go(N.so.frequency,f,t);go(N.so2.frequency,f*2.02,t);go(N.sq.frequency,f*1.5,t);go(N.sw.gain,g,t)}
   if(N.ho){go(N.ho.frequency,500+rpm*.28,t,.05);go(N.hw.gain,.006*(P.hq||1)*(gas?n:.5+n),t,.05)}}
  return{set,tick,clear}}
 let E=null,ctx=null,key='',seen='',wait=0,pv=-1,pvKey='';
