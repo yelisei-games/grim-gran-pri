@@ -17,7 +17,7 @@ function realBake(m, top) {
     return { p, q, u, n, ix };
 }
 const realSRGB = m => { if (m.userData.rs) return; m.userData.rs = 1; if (m.color) m.color.convertLinearToSRGB(); if (m.emissive) m.emissive.convertLinearToSRGB(); for (const k of ['map', 'emissiveMap']) if (m[k]) { m[k].encoding = T.LinearEncoding; m[k].needsUpdate = true } };
-const REAL_PARTS = /^(body|wheel\d|door[LR])$/;
+const REAL_PARTS = /^(body|wheel\d|door[LR]|wing)$/;
 
 function realPrepHi(root) {
     root.updateMatrixWorld(true);
@@ -45,7 +45,7 @@ function realPrepLo(root) {
     root.updateMatrixWorld(true);
     const sets = {}, tops = root.children.filter(o => REAL_PARTS.test(o.name)).concat(root.children.flatMap(o => o.children).filter(o => REAL_PARTS.test(o.name))), ref = new T.Object3D();
     for (const top of tops) {
-        const w = top.name.startsWith('wheel'), key = w ? top.name : 'body', S_ = sets[key] || (sets[key] = { p: [], q: [], c: [], t: [], at: w ? new T.Vector3().setFromMatrixPosition(top.matrixWorld) : new T.Vector3() });
+        const w = top.name.startsWith('wheel'), key = w || top.name === 'wing' ? top.name : 'body', S_ = sets[key] || (sets[key] = { p: [], q: [], c: [], t: [], at: w ? new T.Vector3().setFromMatrixPosition(top.matrixWorld) : new T.Vector3() });
         top.traverse(m => {
             if (!m.isMesh) return; realSRGB(m.material);
             const b = realBake(m, w ? top : ref), k = m.material.color, pt = m.material.name === 'paint' ? 1 : 0, gl = m.material.name === 'glass' || m.material.transparent;
@@ -108,12 +108,18 @@ function realApply(g, c, o, hi, D) {
     if (hi) {
         const B_ = D.parts.body.clone(true); B_.position.copy(D.parts.body.userData.at); body.add(B_); g.userData.rp.push(B_); g.userData.doors = {};
         for (const d of ['doorL', 'doorR']) if (D.parts[d]) { const x = D.parts[d].clone(true); x.position.copy(D.parts[d].userData.at); body.add(x); g.userData.rp.push(x); g.userData.doors[d] = x }
-        g.tail = D.tail; realPaint(g, c, o);
+        if (D.parts.wing && !(o.spl | 0)) { const x = D.parts.wing.clone(true); x.position.copy(D.parts.wing.userData.at); body.add(x); g.userData.rp.push(x) }
+        realKit(g, o, D, true); g.tail = D.tail; realPaint(g, c, o);
     } else {
-        const s = D.sets.body, cc = s.c.slice(), k = new T.Color(c);
-        if (c !== q.sk[0] || M_.pc) for (let i = 0; i < s.t.length; i++) if (s.t[i]) { cc[i * 3] = k.r; cc[i * 3 + 1] = k.g; cc[i * 3 + 2] = k.b }
-        body.add(realLoMesh(s, cc, botMat || new T.MeshStandardMaterial({ vertexColors: true, metalness: .3, roughness: .3 })));
+        const k = new T.Color(c), bm = botMat || new T.MeshStandardMaterial({ vertexColors: true, metalness: .3, roughness: .3 });
+        for (const n of ['body', 'wing']) {
+            const s = D.sets[n]; if (!s || n == 'wing' && o.spl | 0) continue; const cc = s.c.slice();
+            if (c !== q.sk[0]) for (let i = 0; i < s.t.length; i++) if (s.t[i]) { cc[i * 3] = k.r; cc[i * 3 + 1] = k.g; cc[i * 3 + 2] = k.b }
+            body.add(realLoMesh(s, cc, bm));
+        }
+        const kp = realKit(g, o, D, false); if (kp) kp.traverse(m => { if (m.isMesh) m.material.color.set(c) });
     }
+    g.canopy.position.y = realLow(o); if (M_.open) g.head.position.y = 1.02 + realLow(o); realRims(g, o, D, hi);
     for (const k of [g.body, g.canopy, ...g.w.map(w => w.piv)]) k.visible = true;
     g.userData.ready = true;
     if (g.userData.onReal) g.userData.onReal(g);
@@ -133,7 +139,3 @@ car = function (c, o = {}) {
     return g;
 };
 /* у гонці на справжній машині й суперники їдуть на справжніх */
-/* вкладки «Колеса» й «Деталі»: у справжніх моделей усе заводське */
-const realGar0 = garage;
-garage = function () { realGar0(); if (CARS[cur('br')].real && (gtab == 2 || gtab == 3)) $('gar').insertAdjacentHTML('afterbegin', '<p class="rnote">У цієї машини справжня 3D-модель, тому диски й обвіс у неї заводські. Міняти можна колір, покриття, наліпки й двигун.</p>') };
-if (CARS[cfg.br].real) { showBuild(); labels() }

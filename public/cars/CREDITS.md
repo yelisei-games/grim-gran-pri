@@ -1,6 +1,6 @@
 # Автори 3D-моделей машин
 
-Моделі надано авторами за ліцензіями Creative Commons. Зміни: масштаб, поділ на колеса й двері, стиснення геометрії й текстур, полегшені версії для суперників.
+Моделі надано авторами за ліцензіями Creative Commons. Зміни: масштаб, поділ на колеса, двері й спойлер, торці дверей і простий салон там, де його не було, окремі файли дисків (cars/wh), стиснення геометрії й текстур, полегшені версії для суперників.
 
 - **BMW M2**: «BMW M2», автор Manuel Contento, CC BY 4.0. https://sketchfab.com/3d-models/none-394feedd0a0742c595917c7b0f6edcad
 - **Ford Bronco**: «Ford Bronco», автор Casacade Models, CC BY 4.0. https://sketchfab.com/3d-models/09ebc68dcb634807a9dace7404ce5e66
@@ -23,6 +23,7 @@
 - **Subaru Impreza WRX**: «Subaru Impreza WRX STi 2004 Custom», автор MAC ULT ARTS, CC BY 4.0. https://sketchfab.com/3d-models/08296bc950364621b6174a3078bb19e0
 - **Mazda RX-7 FC**: «Mazda RX-7 FC3S ("Akagi's White Comet") [remake]», автор Myedsu, CC BY 4.0. https://sketchfab.com/3d-models/none-de2dd3c49fc8467aa8af0ec934a40c15
 - **Ford Mustang Roush**: «Ford Mustang ROUSH 2019 - Stage 3», автор _the.render.box_, CC BY 4.0. https://sketchfab.com/3d-models/none-c3be292e50774be98bac9de749579d80
+- **Audi RS7**: «Audi RS7, спрощена версія з репозиторію parenok54/rs7-performance-3d-model; оптика фар за моделлю RS7-R+ABT, автор RADMATTER12, CC BY 4.0, https://sketchfab.com/3d-models/rs7-rabt-ef38e725155f428aa2eb2cc55c1bcf9c», автор Pisano Industries, CC BY 4.0. https://sketchfab.com/3d-models/audi-rs7-54001647c1084605aad7525370d93bb8
 - **Chevrolet Corvette C8**: «2019 Chevrolet Corvette C8 Stingray», автор Hari Prasath R, CC BY 4.0. https://sketchfab.com/3d-models/none-790c40ccff6843eab0b7b4bd18421ff8
 - **Porsche 911 Carrera**: «(FREE) Porsche 911 Carrera 4S», автор Lionsharp Studios, CC BY-SA 4.0. https://sketchfab.com/3d-models/none-d01b254483794de3819786d93e0e1ebf
 - **Porsche 959**: «Porsche 959», автор Yakpower, CC BY-SA 4.0. https://sketchfab.com/3d-models/none-0530aa8fa4b74427a71c961a5bdd7087
